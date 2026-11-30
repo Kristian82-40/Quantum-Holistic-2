@@ -5,6 +5,7 @@
 #   bash kimiko/tareas/run.sh --todas     todas tus tareas abiertas
 #   bash kimiko/tareas/run.sh --estado    recuento de la cola por responsable y estado
 #   bash kimiko/tareas/run.sh <ID>        una tarea: abre su página, enseña los pasos y guarda el recibo
+#   bash kimiko/tareas/run.sh --dry-run <ID>   modo CI: corre el módulo sin Supabase, sin guardar nada
 #
 # Habla con la base por `supabase db query --linked` (la sesión del CLI de Supabase del Mac): no pide ni guarda llaves.
 # Si una tarea necesita una llave, su módulo (kimiko/tareas/modulos/<ID>.sh) la pide con `read -s` y la manda
@@ -22,18 +23,34 @@ FICHA="python3 -I kimiko/tareas/ficha.py"
 ABIERTAS="'pendiente','en_curso','esperando_ok'"
 ORDEN="order by (canal = 'mac'), fecha_limite nulls last, orden nulls last, minutos nulls last, id"
 
-command -v supabase >/dev/null || { mal "Falta el CLI de Supabase (brew install supabase/tap/supabase)."; exit 1; }
-
-# Consulta a la base; salida JSON. Los avisos del CLI van a /dev/null.
-sql() { supabase db query --linked --agent=no -o json "$1" 2>/dev/null; }
-literal() { $FICHA literal "$1"; }
-
 # Rechaza notas que parecen llaves (ni el repo ni la base guardan secretos).
 parece_llave() {
   printf '%s' "$1" | grep -qE '(sk|pk|rk)_(live|test)_|whsec_|gh[pousr]_[A-Za-z0-9]{20}|github_pat_|xox[bap]-|AKIA[0-9A-Z]{12}|eyJ[A-Za-z0-9_-]{20}|gsk_|AIza[0-9A-Za-z_-]{20}|[A-Za-z0-9_-]{40,}'
 }
 
 id_valido() { [[ "$1" =~ ^[A-Z][0-9A-Z]{0,3}(-[0-9]{1,3})?$ ]]; }
+
+# Modo seco: corre el módulo sin Supabase (para CI y pruebas). No guarda nada.
+#   bash kimiko/tareas/run.sh --dry-run HOLA   (stdin = valor de prueba)
+if [ "${1:-}" = "--dry-run" ]; then
+  _id="${2:-}"
+  id_valido "$_id" || { mal "ID no válido: $_id"; exit 1; }
+  [ -f "$MODULOS/$_id.sh" ] || { mal "Sin módulo para $_id"; exit 1; }
+  sql()       { echo '[]'; }
+  registrar() { ok "DRY-RUN: $1 → $2 ($3)"; }
+  # shellcheck source=/dev/null
+  source "$MODULOS/$_id.sh"
+  hacer || { mal "hacer() de $_id falló"; exit 1; }
+  comprobar || { mal "comprobar() de $_id falló"; exit 1; }
+  ok "DRY-RUN $_id: OK"
+  exit 0
+fi
+
+command -v supabase >/dev/null || { mal "Falta el CLI de Supabase (brew install supabase/tap/supabase)."; exit 1; }
+
+# Consulta a la base; salida JSON. Los avisos del CLI van a /dev/null.
+sql() { supabase db query --linked --agent=no -o json "$1" 2>/dev/null; }
+literal() { $FICHA literal "$1"; }
 
 mis_tareas() { # $1 = límite (vacío = todas)
   sql "select id, titulo, canal, minutos, etiquetas, estado, fecha_limite from public.kimiko_tareas

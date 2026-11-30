@@ -93,6 +93,30 @@ jobs:
         with: { node-version: 22 }
       - run: node supabase/functions/_kimiko/pruebas.mjs
 
+  sintaxis-sh:
+    # F0-09: scripts bash compatibles con bash 3.2 (macOS, /bin/bash) y el módulo hola corre sin Supabase.
+    if: github.event_name != 'schedule'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash -n (sintaxis)
+        run: |
+          if [ "$(uname)" = "Darwin" ]; then BSH=/bin/bash; else BSH=bash; fi
+          errores=0
+          for f in kimiko/tareas/run.sh kimiko/tareas/modulos/*.sh; do
+            [ -f "$f" ] || continue
+            "$BSH" -n "$f" && echo "OK: $f" || { echo "FALLO sintaxis: $f"; errores=$((errores+1)); }
+          done
+          [ "$errores" -eq 0 ]
+      - name: Módulo hola (--dry-run, sin Supabase)
+        run: |
+          if [ "$(uname)" = "Darwin" ]; then BSH=/bin/bash; else BSH=bash; fi
+          echo "HOLA_PRUEBA" | "$BSH" kimiko/tareas/run.sh --dry-run HOLA
+
   permisos:
     # F0-03: con Supabase local (sin llaves ni datos de producción), supabase/schema/base.sql + las migraciones
     # nuevas deben dejar 0 filas en kimiko_prueba_permisos(). Solo en PR que tocan la base.
