@@ -4,6 +4,8 @@
   position: relative;
   overflow: hidden;
   outline: none;
+  /* Allow vertical page scroll with one finger; JS handles horizontal pan and pinch */
+  touch-action: pan-y;
   /* Fade left/right edges into the dark background */
   -webkit-mask-image: linear-gradient(
     to right,

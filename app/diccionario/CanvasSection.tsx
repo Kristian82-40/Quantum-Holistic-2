@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import InfiniteCanvas from './InfiniteCanvas';
-import type { CanvasPlant } from './InfiniteCanvas';
+import type { CanvasPlant, CanvasHandle } from './InfiniteCanvas';
 import styles from './page.module.css';
 
 export default function CanvasSection({ plants }: { plants: CanvasPlant[] }) {
   const [show, setShow] = useState(true);
+  const canvasRef = useRef<CanvasHandle>(null);
 
   return (
     <section>
@@ -19,8 +20,22 @@ export default function CanvasSection({ plants }: { plants: CanvasPlant[] }) {
         >
           {show ? 'Ver como lista' : 'Ver como mosaico'}
         </button>
+        {show && (
+          <div className={styles.zoomControls} role="group" aria-label="Zoom del lienzo">
+            <button
+              className={styles.btnZoom}
+              onClick={() => canvasRef.current?.zoomOut()}
+              aria-label="Reducir zoom"
+            >−</button>
+            <button
+              className={styles.btnZoom}
+              onClick={() => canvasRef.current?.zoomIn()}
+              aria-label="Aumentar zoom"
+            >+</button>
+          </div>
+        )}
       </div>
-      {show && <InfiniteCanvas plants={plants} />}
+      {show && <InfiniteCanvas ref={canvasRef} plants={plants} />}
     </section>
   );
 }

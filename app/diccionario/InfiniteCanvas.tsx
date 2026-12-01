@@ -6,6 +6,8 @@ import {
   useRef,
   useMemo,
   useCallback,
+  forwardRef,
+  useImperativeHandle,
 } from 'react';
 import Link from 'next/link';
 import styles from './InfiniteCanvas.module.css';
@@ -29,8 +31,8 @@ const GAP = 16;
 const CELL_W = CARD_W + GAP;
 const CELL_H = CARD_H + GAP;
 const COLS = 5;           // logical columns for the repeating pattern
-const MIN_SCALE = 0.35;
-const MAX_SCALE = 2.2;
+const MIN_SCALE = 0.7;
+const MAX_SCALE = 1.6;
 const CANVAS_HEIGHT = 520;
 const FRICTION = 0.91;
 const DRAG_THRESHOLD = 5;  // px before we treat it as a drag (not a click)
@@ -40,7 +42,13 @@ function mod(n: number, m: number): number {
   return ((n % m) + m) % m;
 }
 
-export default function InfiniteCanvas({ plants }: { plants: CanvasPlant[] }) {
+export interface CanvasHandle {
+  zoomIn: () => void;
+  zoomOut: () => void;
+}
+
+const InfiniteCanvas = forwardRef<CanvasHandle, { plants: CanvasPlant[] }>(
+function InfiniteCanvas({ plants }, ref) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState(1200);
   const [transform, setTransform] = useState<Transform>({ x: 0, y: 0, s: 1 });
@@ -185,8 +193,10 @@ export default function InfiniteCanvas({ plants }: { plants: CanvasPlant[] }) {
     const el = containerRef.current;
     if (!el) return;
 
-    // Wheel zoom (must be non-passive to preventDefault)
+    // Wheel zoom: only when ctrl/meta held (trackpad pinch sends ctrlKey=true).
+    // Normal scroll lets the page scroll naturally.
     const handleWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       const { x, y, s } = transformRef.current;
       const rect = el.getBoundingClientRect();
@@ -221,6 +231,7 @@ export default function InfiniteCanvas({ plants }: { plants: CanvasPlant[] }) {
           startX: t.clientX, startY: t.clientY,
           ox: transformRef.current.x, oy: transformRef.current.y,
         };
+        // No preventDefault: let the page scroll vertically with one finger
       } else if (e.touches.length >= 2) {
         const t1 = e.touches[0], t2 = e.touches[1];
         const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
@@ -234,8 +245,8 @@ export default function InfiniteCanvas({ plants }: { plants: CanvasPlant[] }) {
           initOx: transformRef.current.x,
           initOy: transformRef.current.y,
         };
+        e.preventDefault(); // prevent browser pinch-zoom on two fingers
       }
-      e.preventDefault();
     };
 
     const handleTouchMove = (e: TouchEvent) => {
@@ -243,9 +254,10 @@ export default function InfiniteCanvas({ plants }: { plants: CanvasPlant[] }) {
       if (td.type === 'pan' && e.touches.length === 1) {
         const t = e.touches[0];
         const dx = t.clientX - td.startX;
-        const dy = t.clientY - td.startY;
         const pan = td as Extract<typeof td, { type: 'pan' }>;
-        setTransform(prev => ({ ...prev, x: pan.ox + dx, y: pan.oy + dy }));
+        // Only pan horizontally; vertical scroll handled natively by the page
+        setTransform(prev => ({ ...prev, x: pan.ox + dx }));
+        // No preventDefault: vertical scroll passes through to the page
       } else if (td.type === 'pinch' && e.touches.length >= 2) {
         const t1 = e.touches[0], t2 = e.touches[1];
         const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
@@ -258,8 +270,8 @@ export default function InfiniteCanvas({ plants }: { plants: CanvasPlant[] }) {
         const gx = (pinch.initMidX - pinch.initOx) / pinch.initScale;
         const gy = (pinch.initMidY - pinch.initOy) / pinch.initScale;
         setTransform({ x: midX - gx * newS, y: midY - gy * newS, s: newS });
+        e.preventDefault();
       }
-      e.preventDefault();
     };
 
     const handleTouchEnd = () => { td = null; };
@@ -318,6 +330,12 @@ export default function InfiniteCanvas({ plants }: { plants: CanvasPlant[] }) {
       hasDraggedRef.current = false;
     }
   }, []);
+
+  // ── Zoom controls exposed to parent ─────────────────────────────────────
+  useImperativeHandle(ref, () => ({
+    zoomIn: () => setTransform(prev => ({ ...prev, s: Math.min(MAX_SCALE, prev.s * 1.2) })),
+    zoomOut: () => setTransform(prev => ({ ...prev, s: Math.max(MIN_SCALE, prev.s / 1.2) })),
+  }));
 
   // ── Compute visible cells ────────────────────────────────────────────────
   const visibleCells = useMemo(() => {
@@ -419,4 +437,5 @@ export default function InfiniteCanvas({ plants }: { plants: CanvasPlant[] }) {
       </div>
     </div>
   );
-}
+});
+export default InfiniteCanvas;
