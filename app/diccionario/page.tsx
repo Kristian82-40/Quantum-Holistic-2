@@ -37,10 +37,15 @@ interface Plant {
 
 async function getPlants(): Promise<Plant[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return [];
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url) {
+    console.error('[diccionario] NEXT_PUBLIC_SUPABASE_URL no definida');
+    return [];
+  }
+  if (!key) {
+    console.error('[diccionario] NEXT_PUBLIC_SUPABASE_ANON_KEY no definida');
+    return [];
+  }
   try {
     const res = await fetch(
       `${url}/rest/v1/plants?select=id,slug,nombre_es,nombre_latino,image_cientifica_url,ficha_verificada,publicada&order=nombre_es`,
@@ -49,10 +54,14 @@ async function getPlants(): Promise<Plant[]> {
         cache: 'no-store',
       }
     );
-    if (!res.ok) return [];
+    if (!res.ok) {
+      console.error(`[diccionario] Supabase respondió ${res.status} ${res.statusText}`);
+      return [];
+    }
     const data: Plant[] = await res.json();
     return data.filter(p => p.publicada && !PLANTAS_PELIGROSAS.has(p.slug));
-  } catch {
+  } catch (err) {
+    console.error('[diccionario] Error al obtener plantas:', err);
     return [];
   }
 }
