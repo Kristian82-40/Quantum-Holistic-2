@@ -102,19 +102,3 @@ Formato de cada entrada:
 > El grep de términos prohibidos siempre corre desde la raíz del repo (`.`) con `--exclude-dir=node_modules --exclude-dir=.next --exclude="package-lock.json"` e incluye `*.ts *.tsx *.js *.mjs *.json`. El informe entrega la salida completa sin filtrar; la clasificación (interno / user-facing) va debajo como análisis, no como sustitución de la salida. El script canónico está en `.claude/skills/qh-seguridad/`.
 
 ---
-
-## F-011 · Preview sin variables de entorno + afirmar sin comprobar · 1-dic-2026
-
-**Qué falló:** La preview del PR #126 (`claude/diccionario-v2`) mostraba "0 plantas" porque `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` existían solo en Production en Vercel. Además, el agente afirmó "se verían las 11 plantas" antes de verificar la preview real.
-
-**Causa:** Dos errores encadenados:
-1. Al crear las variables de entorno en Vercel para el diccionario, solo se configuraron para Production. Las ramas `claude/*` despliegan en entorno Preview, que no heredaba las variables.
-2. El código usaba `SUPABASE_SERVICE_ROLE_KEY || NEXT_PUBLIC_SUPABASE_ANON_KEY` como fallback; en Preview falla silenciosamente devolviendo `[]` sin ningún log de error, lo que enmascaró el problema.
-3. El agente informó de un resultado ("11 plantas") basándose en el código y los datos de BD, sin comprobar la URL real de preview.
-
-**Arreglo:** PR #126 — añadidas `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` a Vercel Preview (rama `claude/diccionario-v2`). `getPlants()` reescrita para usar solo la anon key con `console.error` explícito cuando faltan variables o la respuesta no es ok. Commit `0763431`.
-
-**Regla / receta:**
-> Cualquier variable `NEXT_PUBLIC_*` necesaria en production debe añadirse también a Preview antes de abrir el PR. Al anunciar un resultado visual ("se ven N elementos"), verificar la URL de preview antes de escribirlo. Afirmar sin comprobar es un fallo de tipo F-011. El PR lleva etiqueta `no-fusionar` hasta que Kristian lo confirme.
-
----
