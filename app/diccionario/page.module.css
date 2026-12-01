@@ -1,164 +1,138 @@
-/* ─── Diccionario: listing page ─── */
+/* ─── Diccionario v2 — lab dark style ─── */
 
 .main {
-  background: #F4EDE0;
+  background: #2A2342;
   min-height: 100vh;
   padding-top: 80px;
+  color: #F4EEF8;
 }
 
-.inner {
-  padding: 4.5rem var(--section-px) 6rem;
+/* ── Hero header ── */
+.hero {
+  padding: 4.5rem var(--section-px, 3.75rem) 1.5rem;
+  text-align: center;
+  max-width: var(--max-width, 1200px);
+  margin: 0 auto;
 }
 
 @media (max-width: 560px) {
-  .inner { padding: 2.5rem 1.25rem 4rem; }
+  .hero { padding: 2.5rem 1.25rem 1rem; }
 }
 
-/* ── Header ── */
-.header {
-  text-align: center;
-  margin-bottom: 4rem;
-}
-
-.label {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  letter-spacing: 0.28em;
+.eyebrow {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: #8A9A7B;
-  margin: 0 0 0.75rem;
+  color: #E8714F;
+  margin: 0 0 1rem;
 }
 
 .title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 5vw, 3.8rem);
-  font-weight: 300;
-  color: #3D4A3A;
-  margin: 0 0 1rem;
-  line-height: 1.08;
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  color: #F4EEF8;
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.01em;
 }
 
 .title em {
   font-style: italic;
-  color: #B8935A;
+  font-weight: 400;
+  color: #E8714F;
 }
 
 .subtitle {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans, 'DM Sans', sans-serif);
   font-size: 0.95rem;
-  color: #5c6e57;
+  color: rgba(244, 238, 248, 0.6);
   max-width: 480px;
   margin: 0 auto;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
-/* ── Grid ── */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+/* ── Toggle button ── */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.75rem 0 0;
 }
 
-@media (max-width: 920px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
+/* Cut-corner pill: 999px 12px 999px 999px per spec */
+.btnToggle {
+  font-family: var(--font-sans, 'DM Sans', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #E8714F;
+  background: transparent;
+  border: 1.5px solid rgba(232, 113, 79, 0.45);
+  border-radius: 999px 12px 999px 999px;
+  padding: 0.5rem 1.3rem;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
 }
 
-@media (max-width: 560px) {
-  .grid { grid-template-columns: 1fr; gap: 1rem; }
+.btnToggle:hover {
+  background: rgba(232, 113, 79, 0.1);
+  border-color: #E8714F;
 }
 
-/* ── Card ── */
-.card {
-  display: block;
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-  border: 1px solid rgba(138, 154, 123, 0.14);
-  transition: transform 0.25s var(--ease-out, ease), box-shadow 0.25s var(--ease-out, ease);
+.btnToggle:focus-visible {
+  outline: 2px solid #E8714F;
+  outline-offset: 3px;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 36px rgba(61, 74, 58, 0.12);
+.zoomControls {
+  display: flex;
+  gap: 0.25rem;
 }
 
-/* ── Card image ── */
-.imageWrap {
-  position: relative;
-  aspect-ratio: 4/3;
-  overflow: hidden;
-  background: #ede5d8;
-}
-
-.image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s var(--ease-out, ease);
-  display: block;
-}
-
-.card:hover .image {
-  transform: scale(1.04);
-}
-
-.placeholder {
-  width: 100%;
-  height: 100%;
+.btnZoom {
+  font-family: var(--font-sans, 'DM Sans', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #E8714F;
+  background: transparent;
+  border: 1.5px solid rgba(232, 113, 79, 0.45);
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #e8dfd2 0%, #d4c9bb 100%);
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+  flex-shrink: 0;
 }
 
-.placeholder span {
-  font-family: var(--font-serif);
-  font-size: 4.5rem;
-  font-weight: 300;
-  color: #8A9A7B;
-  opacity: 0.55;
-  line-height: 1;
-  user-select: none;
+.btnZoom:hover {
+  background: rgba(232, 113, 79, 0.1);
+  border-color: #E8714F;
 }
 
-/* ── Category badge ── */
-.cat {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  font-family: var(--font-sans);
-  font-size: 0.58rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 20px;
-  font-weight: 500;
+.btnZoom:focus-visible {
+  outline: 2px solid #E8714F;
+  outline-offset: 3px;
 }
 
-.catMaestras { background: rgba(61, 74, 58, 0.82); color: #F4EDE0; }
-.catSagradas { background: rgba(184, 147, 90, 0.88); color: #fff; }
-.catMagicas  { background: rgba(138, 154, 123, 0.88); color: #fff; }
-
-/* ── Card body ── */
-.cardBody {
-  padding: 1rem 1.25rem 1.25rem;
+/* ── Canvas section ── */
+.canvasSection {
+  margin-top: 2rem;
 }
 
-.plantName {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-weight: 400;
-  color: #3D4A3A;
-  margin: 0 0 0.2rem;
-  line-height: 1.2;
+/* ── Name list section ── */
+.listSection {
+  max-width: var(--max-width, 1200px);
+  margin: 2rem auto 0;
+  padding: 3.5rem var(--section-px, 3.75rem) 6rem;
+  border-top: 1px solid rgba(232, 113, 79, 0.12);
 }
 
-.latin {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  color: #8A9A7B;
-  font-style: italic;
-  margin: 0;
+@media (max-width: 560px) {
+  .listSection { padding: 2.5rem 1.25rem 4rem; }
 }

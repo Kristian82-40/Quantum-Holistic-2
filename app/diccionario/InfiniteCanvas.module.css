@@ -1,0 +1,150 @@
+/* ─── Infinite Canvas ─── */
+
+.canvasOuter {
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  /* Allow vertical page scroll with one finger; JS handles horizontal pan and pinch */
+  touch-action: pan-y;
+  /* Fade left/right edges into the dark background */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 4%,
+    black 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 4%,
+    black 96%,
+    transparent 100%
+  );
+}
+
+.canvasOuter:focus-visible {
+  -webkit-mask-image: none;
+  mask-image: none;
+  outline: 2px solid #E8714F;
+  outline-offset: -2px;
+}
+
+/* World: zero-size anchor that all cards are absolutely positioned from */
+.canvasWorld {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* ── Individual card ── */
+.canvasCard {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(232, 113, 79, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #F4EEF8;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: background 0.18s, border-color 0.18s;
+  pointer-events: auto;
+}
+
+.canvasCard:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(232, 113, 79, 0.55);
+}
+
+.canvasCard:focus-visible {
+  outline: 2px solid #E8714F;
+  outline-offset: 2px;
+}
+
+.cardImg {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cardImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.cardMeta {
+  padding: 0.6rem 0.75rem 0.7rem;
+  flex-shrink: 0;
+}
+
+.cardName {
+  display: block;
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #F4EEF8;
+  line-height: 1.2;
+  margin-bottom: 0.12rem;
+}
+
+.cardLatin {
+  display: block;
+  font-family: var(--font-sans, 'DM Sans', sans-serif);
+  font-size: 0.63rem;
+  font-style: italic;
+  color: rgba(232, 113, 79, 0.7);
+  line-height: 1.3;
+}
+
+/* ── prefers-reduced-motion: static CSS grid ── */
+.staticGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+  padding: 1.5rem var(--section-px, 2rem);
+}
+
+.staticCard {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(232, 113, 79, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #F4EEF8;
+  aspect-ratio: 3/4;
+  transition: border-color 0.18s;
+}
+
+.staticCard:hover {
+  border-color: rgba(232, 113, 79, 0.55);
+}
+
+.staticCard .cardImg {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.staticCard .cardImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.staticCard .cardMeta {
+  padding: 0.6rem 0.75rem 0.7rem;
+}

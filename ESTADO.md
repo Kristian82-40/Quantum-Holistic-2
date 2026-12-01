@@ -1,6 +1,6 @@
 # ESTADO.md — qué funciona hoy y con qué prueba
 
-**Última revisión:** 26-nov-2026 (Madrid) · Claude (Code): **PR #120 abierto** (deps seguridad, no fusionar). Anterior: PR #118 fusionado y en producción (commit `49d6981`, main). `/terapeutas/papu` es ahora enlace clicable en el chat flotante y en la página de chat: `lib/render-links.tsx` centraliza `renderText`, usado en `ChatBot.tsx` y `app/chat/page.tsx` solo en mensajes del asistente; regex bloquea `//dominio`. Verificado: `curl -sI` → `age: 0` + `x-vercel-id` presente. Pruebas 16/16 seguridad + 4/4 renderText ✅. **Pasiflora: no existe en `plants`** (0 filas); el chat no la nombra por eso. Anterior: PR #109 fusionado y verificado. Historial: `git log -p ESTADO.md` · reglas en [`CLAUDE.md`](CLAUDE.md)
+**Última revisión:** 1-dic-2026 (Madrid) · Claude (Code): **PRs abiertos y en espera de Kristian: #120** (deps seguridad), **#126** (diccionario v2, commit `9d483ab`, verificado en preview Vercel), **#127** (F-011). Los tres con label `no-fusionar`. **Pendiente de Kristian:** revisar imagen de árnica antes de publicar su ficha. Anterior: PR #118 fusionado y en producción (commit `49d6981`, main). `/terapeutas/papu` es ahora enlace clicable en el chat flotante y en la página de chat: `lib/render-links.tsx` centraliza `renderText`, usado en `ChatBot.tsx` y `app/chat/page.tsx` solo en mensajes del asistente; regex bloquea `//dominio`. Verificado: `curl -sI` → `age: 0` + `x-vercel-id` presente. Pruebas 16/16 seguridad + 4/4 renderText ✅. **Pasiflora: no existe en `plants`** (0 filas); el chat no la nombra por eso. Anterior: PR #109 fusionado y verificado. Historial: `git log -p ESTADO.md` · reglas en [`CLAUDE.md`](CLAUDE.md)
 
 Leyenda: ✅ funciona (probado) · ⚠️ funciona a medias · ❌ roto · ❓ sin verificar
 
@@ -8,6 +8,8 @@ Leyenda: ✅ funciona (probado) · ⚠️ funciona a medias · ❌ roto · ❓ s
 | | Qué | Prueba |
 |---|---|---|
 | ✅ | **PR #108** (infraestructura agentes v2) + **PR #109** (Step 0 — quitar promesas): fusionados en main. Portada verificada: «Quantum Crypto», «Generar mi plan» y «La IA analiza» **no aparecen** en producción | `curl … grep … wc -l` → 0 · 26-nov-2026 |
+| ⏳ | **PR #126** (diccionario v2 — lienzo infinito): rueda sin zoom forzado (solo Ctrl/Meta), MIN\_SCALE 0,7, MAX\_SCALE 1,6, móvil `touch-action: pan-y` (un dedo scrollea la página; dos dedos pellizcan), botones +/− junto a «Ver como lista». Commit `9d483ab`. **No fusionar hasta que Kristian dé el OK** | Verificado en preview de Vercel: rueda baja la página, Ctrl+rueda hace zoom, botones accesibles funcionan (1-dic-2026) |
+| ⏳ | **PR #127** (docs F-011 — preview sin variables y afirmar sin comprobar): registra el fallo de usar preview antes de tener variables de entorno y el de afirmar «funciona» sin comprobarlo | `no-fusionar`; solo documentación, 0 impacto en producción |
 | ⏳ | **PR #110** (Step 2 — propuesta diseño): esquema portada, mapa 7 áreas, 3 direcciones (A/B/C) → **PARAR, esperando elección de Kristian** | rama `claude/v2-f1-step-2-propuesta` |
 | ✅ | Producción desplegada desde `main` (commit `c4523d2`, PRs #9–#20 fusionados el 8-oct 11:40) | estado `Vercel=success` del commit en la API de GitHub |
 | ✅ | Rutas `/`, `/blog`, `/diccionario`, `/terapeutas`, `/login` responden 200 | Chequeo de `kimiko-diario` del 8-oct 08:13 UTC (`kimiko_updates` tipo `chequeo`) |
