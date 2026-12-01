@@ -1,0 +1,133 @@
+/* ─── Plant Name List ─── */
+
+.listWrap {
+  position: relative;
+}
+
+.listEyebrow {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(232, 113, 79, 0.75);
+  margin: 0 0 2rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.listItem {
+  border-bottom: 1px solid rgba(244, 238, 248, 0.07);
+}
+
+.listItem:first-child {
+  border-top: 1px solid rgba(244, 238, 248, 0.07);
+}
+
+/* ── Desktop/hover link ── */
+.plantLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0;
+  text-decoration: none;
+  color: #F4EEF8;
+  transition: color 0.15s;
+  position: relative;
+}
+
+.plantLink:hover {
+  color: #E8714F;
+}
+
+.plantLink:focus-visible {
+  outline: 2px solid #E8714F;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.plantNameText {
+  font-family: var(--font-condensed, 'Barlow Condensed', sans-serif);
+  font-size: clamp(2rem, 4.5vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.plantArrow {
+  font-size: 1.3rem;
+  opacity: 0.35;
+  flex-shrink: 0;
+  transition: opacity 0.15s, transform 0.15s;
+  /* don't inherit font so the arrow stays simple */
+  font-family: sans-serif;
+}
+
+.plantLink:hover .plantArrow {
+  opacity: 1;
+  transform: translateX(5px);
+}
+
+/* ── Mobile inline lamina ── */
+.inlineLamina {
+  overflow: hidden;
+  margin: 0 0 0.75rem;
+  border-radius: 10px;
+  max-width: 320px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 113, 79, 0.25);
+  animation: slideDown 0.22s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.inlineLamina img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.goToFicha {
+  display: block;
+  padding: 0.65rem 1rem;
+  font-family: var(--font-sans, 'DM Sans', sans-serif);
+  font-size: 0.85rem;
+  color: #E8714F;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.goToFicha:hover {
+  text-decoration: underline;
+}
+
+/* ── Desktop floating lamina ── */
+.floatingLamina {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  width: 200px;
+  height: 268px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(232, 113, 79, 0.3);
+  transform: translateY(-50%);
+  /* Offset from cursor: 20px right, vertically centered */
+}
+
+.floatingLamina img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
