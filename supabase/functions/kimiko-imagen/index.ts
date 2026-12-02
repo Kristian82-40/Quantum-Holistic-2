@@ -30,12 +30,14 @@ const ESTILO: Record<string, (latino: string) => string> = {
 
 // Rasgos botánicos visuales por slug (fuente: config/rasgos-plantas.json).
 // Se añaden al prompt para que el modelo dibuje con precisión taxonómica.
-const RASGOS: Record<string, string> = {
-  'manzanilla': 'Pinnate feathery leaves with very fine thread-like segments. Flowers with white reflexed ray florets bending backward and a prominent convex yellow disc centre. Branching stems, daisy-like composite flowerhead.',
-  'romero':     'Needle-like leathery leaves, dark glossy green above, whitish-grey beneath, margins rolled under. Small bilabiate flowers in pale blue-violet, clustered in short axillary racemes. Woody branching stems.',
-  'lavanda':    'Narrow lanceolate grey-green tomentose leaves with entire margins. Tiny violet-blue flowers densely packed in an upright spike on a long slender bare stem. Silver-grey foliage contrasts with purple flower spike.',
-  'menta':      'Oval to lanceolate leaves with sharply serrated margins, wrinkled dark-green surface, prominent veins, very short petiole. Pale lilac-pink tiny flowers arranged in whorled rings around the square stem at leaf axils.',
-  'hinojo':     'Finely divided feathery leaves with filiform thread-like segments, sheathing base clasping the hollow stem. Bright yellow tiny flowers in large flat compound umbels. Tall robust green stem, anise-scented.',
+// verificada:false → la imagen generada no es fiel; kimiko-imagen la bloquea hasta que se revise el rasgo.
+// Las plantas sin entrada en este objeto se generan siempre (sin rasgo ni bloqueo).
+const RASGOS: Record<string, { detalle: string; verificada: boolean }> = {
+  'manzanilla': { verificada: true,  detalle: 'Pinnate feathery leaves with very fine thread-like segments. Flowers with white reflexed ray florets bending backward and a prominent convex yellow disc centre. Branching stems, daisy-like composite flowerhead.' },
+  'romero':     { verificada: false, detalle: 'Needle-like leathery leaves, dark glossy green above, whitish-grey beneath, margins rolled under. Small bilabiate flowers in pale blue-violet, clustered in short axillary racemes. Woody branching stems.' },
+  'lavanda':    { verificada: true,  detalle: 'Narrow lanceolate grey-green tomentose leaves with entire margins. Tiny violet-blue flowers densely packed in an upright spike on a long slender bare stem. Silver-grey foliage contrasts with purple flower spike.' },
+  'menta':      { verificada: true,  detalle: 'Oval to lanceolate leaves with sharply serrated margins, wrinkled dark-green surface, prominent veins, very short petiole. Pale lilac-pink tiny flowers arranged in whorled rings around the square stem at leaf axils.' },
+  'hinojo':     { verificada: false, detalle: 'Finely divided feathery leaves with filiform thread-like segments, sheathing base clasping the hollow stem. Bright yellow tiny flowers in large flat compound umbels. Tall robust green stem, anise-scented.' },
 };
 
 // Elimina términos de estilo de acuarela que puedan llegar desde otros sitios en el campo "escena".
@@ -112,7 +114,11 @@ Deno.serve(async (req) => {
   if (!cuenta || !token) return json({ error: 'faltan CF_ACCOUNT_ID o CF_AI_TOKEN en los secretos de la función' }, 500);
 
   const escenaLimpia = limpiarEscena(escena);
-  const rasgo = RASGOS[slug] ?? '';
+  const fichaRasgo = RASGOS[slug];
+  if (fichaRasgo && !fichaRasgo.verificada) {
+    return json({ ok: false, estado: 'revision_pendiente', motivo: 'ficha no verificada' });
+  }
+  const rasgo = fichaRasgo?.detalle ?? '';
   const prompt = [ESTILO[tipo](latino), rasgo, escenaLimpia].filter(Boolean).join(' ').slice(0, 2048);
 
   const ai = await fetch(`https://api.cloudflare.com/client/v4/accounts/${cuenta}/ai/run/${MODELO}`, {
