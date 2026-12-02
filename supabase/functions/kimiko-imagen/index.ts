@@ -14,16 +14,23 @@
 const MODELO = '@cf/black-forest-labs/flux-1-schnell';
 const BUCKET = 'kimiko';
 
-const ESTILO: Record<string, string> = {
-  cientifica:
-    'botanical scientific watercolor plate, 19th century herbarium illustration, semi-translucent watercolor washes with ' +
-    'realistic subtle details, accurate leaves, flowers and stems, soft cream background #F4EDE0, muted sage green and ' +
-    'soft gold tones, centered composition, no text, no letters, no labels, no people',
-  mistica:
-    'ethereal semi-translucent watercolor, realistic subtle botanical details, soft glowing light, cream background, ' +
-    'sage green, warm gold and terracotta accents, serene and sacred mood, no text, no letters, no people',
-  libre: 'semi-translucent watercolor with realistic subtle details, cream background, sage green and soft gold palette, no text, no people',
+// Estilo fotorrealista (2-dic-2026). Mismo prompt base para los tres tipos.
+const PROMPT_FOTO = (latino: string) =>
+  `Photorealistic macro photograph of ${latino}, the real botanical species. ` +
+  `Single isolated specimen showing its most characteristic parts (leaves, flowers, stems or fruits, as the species has them), ` +
+  `centered, sharp focus, true-to-life colors and fine natural detail. ` +
+  `Soft natural daylight. Plain soft cream background. ` +
+  `Professional editorial botanical photography. Nothing else in frame. No text, no people.`;
+
+const ESTILO: Record<string, (latino: string) => string> = {
+  cientifica: PROMPT_FOTO,
+  mistica: PROMPT_FOTO,
+  libre: PROMPT_FOTO,
 };
+
+// Elimina términos de estilo de acuarela que puedan llegar desde otros sitios en el campo "escena".
+const RE_ACUARELA = /\b(watercolou?r|acuarela|aquarelle|herbari(um|o)|botanical\s+plate|watercolor\s+plate|19th[- ]century|washes?|translucent|semitraslúcida|sage\s+green|soft\s+gold|muted\s+gold|terracota\s+accent|serene\s+and\s+sacred|glowing\s+light)\b/gi;
+const limpiarEscena = (s: string) => s.replace(RE_ACUARELA, '').replace(/\s{2,}/g, ' ').trim();
 
 const json = (d: unknown, status = 200) =>
   new Response(JSON.stringify(d), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
@@ -85,8 +92,8 @@ Deno.serve(async (req) => {
   const token = Deno.env.get('CF_AI_TOKEN') ?? '';
   if (!cuenta || !token) return json({ error: 'faltan CF_ACCOUNT_ID o CF_AI_TOKEN en los secretos de la función' }, 500);
 
-  const prompt = [latino && `${latino} (the real plant species, botanically accurate)`, escena, ESTILO[tipo]]
-    .filter(Boolean).join('. ').slice(0, 2048);
+  const escenaLimpia = limpiarEscena(escena);
+  const prompt = [ESTILO[tipo](latino), escenaLimpia].filter(Boolean).join(' ').slice(0, 2048);
 
   const ai = await fetch(`https://api.cloudflare.com/client/v4/accounts/${cuenta}/ai/run/${MODELO}`, {
     method: 'POST',
