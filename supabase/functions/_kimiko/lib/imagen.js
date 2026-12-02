@@ -36,8 +36,14 @@ export function fichaSVG({ titulo, subtitulo = '', pie = 'quantum-holistic.com',
     + '</svg>';
 }
 
+// Nombres latinos (normalizados) cuya imagen flux no es fiel: se salta Workers AI y va directo a ficha SVG.
+// Fuente: config/rasgos-plantas.json verificada:false. Añadir aquí cuando se confirme que flux falla.
+const IMAGEN_NO_VERIFICADA = new Set(['salvia rosmarinus', 'foeniculum vulgare']);
+
 // ruta sin extensión, p. ej. "blog/qh/2026-10-06-manzanilla". Devuelve { ruta, url, origen, neuronas, aviso }.
 export async function imagenDelPost({ ai, db, prompt, ficha, ruta, forzarFicha = false }) {
+  const latinaNorm = String(ficha?.subtitulo ?? '').toLowerCase().replace(/[×]/g, 'x').trim();
+  if (IMAGEN_NO_VERIFICADA.has(latinaNorm)) forzarFicha = true;
   let aviso = null;
   if (!forzarFicha) {
     try {
@@ -47,7 +53,7 @@ export async function imagenDelPost({ ai, db, prompt, ficha, ruta, forzarFicha =
     } catch (e) {
       aviso = `flux falló, uso la ficha PNG: ${e.message.slice(0, 160)}`;
     }
-  } else aviso = 'ficha PNG: sin tiempo para la acuarela (o prueba forzada)';
+  } else aviso = IMAGEN_NO_VERIFICADA.has(latinaNorm) ? `ficha PNG: imagen de ${ficha?.subtitulo ?? 'planta'} no verificada con flux` : 'ficha PNG: sin tiempo para la acuarela (o prueba forzada)';
   const r = await db.fichaPNG(fichaSVG(ficha), `${ruta}.png`); // si esto también falla, lanza: el post no se crea
   return { ruta: r, url: db.urlPublica(BUCKET_BLOG, r), origen: 'ficha', neuronas: 0, aviso };
 }
