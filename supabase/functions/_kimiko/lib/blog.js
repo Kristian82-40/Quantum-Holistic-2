@@ -108,6 +108,7 @@ const limpiarEscena = (s) => s.replace(RE_ACUARELA, '').replace(/\s{2,}/g, ' ').
 const RASGOS_LATINOS = {
   'matricaria chamomilla': 'Pinnate feathery leaves with very fine thread-like segments. Flowers with white reflexed ray florets bending backward and a prominent convex yellow disc centre. Branching stems, daisy-like composite flowerhead.',
   'salvia rosmarinus':     'Needle-like leathery leaves, dark glossy green above, whitish-grey beneath, margins rolled under. Small bilabiate flowers in pale blue-violet, clustered in short axillary racemes. Woody branching stems.',
+  'rosmarinus officinalis':'Needle-like leathery leaves, dark glossy green above, whitish-grey beneath, margins rolled under. Small bilabiate flowers in pale blue-violet, clustered in short axillary racemes. Woody branching stems.',
   'lavandula angustifolia':'Narrow lanceolate grey-green tomentose leaves with entire margins. Tiny violet-blue flowers densely packed in an upright spike on a long slender bare stem. Silver-grey foliage contrasts with purple flower spike.',
   'mentha x piperita':     'Oval to lanceolate leaves with sharply serrated margins, wrinkled dark-green surface, prominent veins, very short petiole. Pale lilac-pink tiny flowers arranged in whorled rings around the square stem at leaf axils.',
   'foeniculum vulgare':    'Finely divided feathery leaves with filiform thread-like segments, sheathing base clasping the hollow stem. Bright yellow tiny flowers in large flat compound umbels. Tall robust green stem, anise-scented.',
