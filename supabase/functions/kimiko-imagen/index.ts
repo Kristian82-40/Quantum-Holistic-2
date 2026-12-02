@@ -55,10 +55,25 @@ function llaveSecreta(): string {
 }
 
 async function autorizado(req: Request): Promise<boolean> {
+  // 1. Secreto de cron (x-kimiko-secreto): para pg_cron y Edge Functions internas.
   const secreto = Deno.env.get('KIMIKO_CRON_SECRETO') ?? '';
   const cab = req.headers.get('x-kimiko-secreto') ?? '';
   if (secreto && cab && (await igualSeguro(cab, secreto))) return true;
 
+  // 2. Nuevas llaves sb_secret_ (x-kimiko-apikey): el gateway no las acepta como apikey
+  //    estándar, así que se envían en esta cabecera propia y se validan contra
+  //    SUPABASE_SECRET_KEYS, que Supabase inyecta automáticamente en la función.
+  const cabApi = req.headers.get('x-kimiko-apikey') ?? '';
+  if (cabApi.length >= 20) {
+    try {
+      const m = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}');
+      for (const v of Object.values(m)) {
+        if (typeof v === 'string' && v && (await igualSeguro(cabApi, v))) return true;
+      }
+    } catch { /* continúa al siguiente método */ }
+  }
+
+  // 3. Llaves JWT legacy (service_role): para compatibilidad si se reactivan.
   const llave = req.headers.get('apikey') ?? (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
   if (!llave || llave.length < 20) return false;
   // Solo una llave secreta o de servicio puede leer el endpoint de admin de Auth.
