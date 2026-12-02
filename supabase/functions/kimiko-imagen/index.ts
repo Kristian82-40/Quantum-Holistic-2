@@ -28,6 +28,16 @@ const ESTILO: Record<string, (latino: string) => string> = {
   libre: PROMPT_FOTO,
 };
 
+// Rasgos botánicos visuales por slug (fuente: config/rasgos-plantas.json).
+// Se añaden al prompt para que el modelo dibuje con precisión taxonómica.
+const RASGOS: Record<string, string> = {
+  'manzanilla': 'Pinnate feathery leaves with very fine thread-like segments. Flowers with white reflexed ray florets bending backward and a prominent convex yellow disc centre. Branching stems, daisy-like composite flowerhead.',
+  'romero':     'Needle-like leathery leaves, dark glossy green above, whitish-grey beneath, margins rolled under. Small bilabiate flowers in pale blue-violet, clustered in short axillary racemes. Woody branching stems.',
+  'lavanda':    'Narrow lanceolate grey-green tomentose leaves with entire margins. Tiny violet-blue flowers densely packed in an upright spike on a long slender bare stem. Silver-grey foliage contrasts with purple flower spike.',
+  'menta':      'Oval to lanceolate leaves with sharply serrated margins, wrinkled dark-green surface, prominent veins, very short petiole. Pale lilac-pink tiny flowers arranged in whorled rings around the square stem at leaf axils.',
+  'hinojo':     'Finely divided feathery leaves with filiform thread-like segments, sheathing base clasping the hollow stem. Bright yellow tiny flowers in large flat compound umbels. Tall robust green stem, anise-scented.',
+};
+
 // Elimina términos de estilo de acuarela que puedan llegar desde otros sitios en el campo "escena".
 const RE_ACUARELA = /\b(watercolou?r|acuarela|aquarelle|herbari(um|o)|botanical\s+plate|watercolor\s+plate|19th[- ]century|washes?|translucent|semitraslúcida|sage\s+green|soft\s+gold|muted\s+gold|terracota\s+accent|serene\s+and\s+sacred|glowing\s+light)\b/gi;
 const limpiarEscena = (s: string) => s.replace(RE_ACUARELA, '').replace(/\s{2,}/g, ' ').trim();
@@ -102,7 +112,8 @@ Deno.serve(async (req) => {
   if (!cuenta || !token) return json({ error: 'faltan CF_ACCOUNT_ID o CF_AI_TOKEN en los secretos de la función' }, 500);
 
   const escenaLimpia = limpiarEscena(escena);
-  const prompt = [ESTILO[tipo](latino), escenaLimpia].filter(Boolean).join(' ').slice(0, 2048);
+  const rasgo = RASGOS[slug] ?? '';
+  const prompt = [ESTILO[tipo](latino), rasgo, escenaLimpia].filter(Boolean).join(' ').slice(0, 2048);
 
   const ai = await fetch(`https://api.cloudflare.com/client/v4/accounts/${cuenta}/ai/run/${MODELO}`, {
     method: 'POST',
