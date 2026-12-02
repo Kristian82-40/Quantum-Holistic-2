@@ -101,8 +101,25 @@ export function promptSistema(proyecto, pilar, variacion, aprendizajes, reciente
   ].filter(Boolean).join('\n');
 }
 
-export const promptImagen = (proyecto, d, variacion) =>
-  `${d.prompt_imagen_en.replace(/\.$/, '')}. Botanical subject: ${d.nombre_botanico}. Style: semi-translucent watercolor illustration with subtle realistic details, modern clean contours, soft paper texture, generous negative space. Color palette: ${variacion.paleta}. No people, no faces, no hands, no text, no letters, no watermark. Botanical still life only.`;
+const RE_ACUARELA = /\b(watercolou?r|acuarela|aquarelle|herbari(um|o)|botanical\s+plate|watercolor\s+plate|19th[- ]century|washes?|translucent|sage\s+green|soft\s+gold|muted\s+gold|serene|sacred)\b/gi;
+const limpiarEscena = (s) => s.replace(RE_ACUARELA, '').replace(/\s{2,}/g, ' ').trim();
+
+// Rasgos botánicos visuales por nombre latino normalizado (fuente: config/rasgos-plantas.json).
+const RASGOS_LATINOS = {
+  'matricaria chamomilla': 'Pinnate feathery leaves with very fine thread-like segments. Flowers with white reflexed ray florets bending backward and a prominent convex yellow disc centre. Branching stems, daisy-like composite flowerhead.',
+  'salvia rosmarinus':     'Needle-like leathery leaves, dark glossy green above, whitish-grey beneath, margins rolled under. Small bilabiate flowers in pale blue-violet, clustered in short axillary racemes. Woody branching stems.',
+  'rosmarinus officinalis':'Needle-like leathery leaves, dark glossy green above, whitish-grey beneath, margins rolled under. Small bilabiate flowers in pale blue-violet, clustered in short axillary racemes. Woody branching stems.',
+  'lavandula angustifolia':'Narrow lanceolate grey-green tomentose leaves with entire margins. Tiny violet-blue flowers densely packed in an upright spike on a long slender bare stem. Silver-grey foliage contrasts with purple flower spike.',
+  'mentha x piperita':     'Oval to lanceolate leaves with sharply serrated margins, wrinkled dark-green surface, prominent veins, very short petiole. Pale lilac-pink tiny flowers arranged in whorled rings around the square stem at leaf axils.',
+  'foeniculum vulgare':    'Finely divided feathery leaves with filiform thread-like segments, sheathing base clasping the hollow stem. Bright yellow tiny flowers in large flat compound umbels. Tall robust green stem, anise-scented.',
+};
+const rasgoLatino = (nombreBotanico) => RASGOS_LATINOS[(nombreBotanico || '').toLowerCase().replace(/[×]/g, 'x').trim()] ?? '';
+
+export const promptImagen = (proyecto, d, variacion) => {
+  const escena = limpiarEscena(d.prompt_imagen_en.replace(/\.$/, ''));
+  const rasgo = rasgoLatino(d.nombre_botanico);
+  return `Photorealistic macro photograph of ${d.nombre_botanico}, the real botanical species. Single isolated specimen showing its most characteristic parts (leaves, flowers, stems or fruits, as the species has them), centered, sharp focus, true-to-life colors and fine natural detail. Soft natural daylight. Plain soft cream background. Professional editorial botanical photography.${rasgo ? ` ${rasgo}` : ''}${escena ? ` ${escena}.` : ''} Nothing else in frame. No text, no people.`;
+};
 
 const normalizarHashtags = (hs = []) => [...new Set(hs.map((h) => `#${String(h).replace(/^#+/, '').replace(/\s+/g, '')}`))].slice(0, 15);
 

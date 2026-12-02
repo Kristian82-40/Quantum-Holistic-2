@@ -47,7 +47,7 @@ export function articuloSinIA({ planta, proyecto }) {
     contenidoHtml: markdownAHtml(conAvisoBlog(md)),
     etiquetas: [slugificar(nombre).replace(/-/g, ' '), 'ficha', 'herbología'],
     planta: nombre, nombreBotanico: latino,
-    promptImagen: `${latino} botanical plate. Style: semi-translucent watercolor illustration, soft paper texture, cream background. No people, no text.`,
+    promptImagen: `Photorealistic macro photograph of ${latino}, the real botanical species. Single isolated specimen showing its most characteristic parts (leaves, flowers, stems or fruits, as the species has them), centered, sharp focus, true-to-life colors and fine natural detail. Soft natural daylight. Plain soft cream background. Professional editorial botanical photography. Nothing else in frame. No text, no people.`,
     social: {
       titular: `${nombre}, en ficha`, copy: conAviso(`Hoy repasamos ${nombre} (${latino}): qué es, qué parte se usa y sus precauciones.`),
       hashtags: ['#herbologia', '#plantasmedicinales', `#${slugificar(nombre).replace(/-/g, '')}`], texto_alternativo: `Ilustración botánica de ${nombre}`,

@@ -1,0 +1,35 @@
+{
+  "_descripcion": "Rasgos botánicos visuales para guiar al modelo de imagen. detalle_visual se inyecta en el prompt de Workers AI.",
+  "plantas": {
+    "manzanilla": {
+      "nombre_latino": "Matricaria chamomilla",
+      "nombres_es": ["manzanilla", "manzanilla alemana", "camomila"],
+      "verificada": true,
+      "detalle_visual": "Pinnate feathery leaves with very fine thread-like segments. Flowers with white reflexed ray florets bending backward and a prominent convex yellow disc centre. Branching stems, daisy-like composite flowerhead."
+    },
+    "romero": {
+      "nombre_latino": "Salvia rosmarinus",
+      "nombres_es": ["romero"],
+      "verificada": false,
+      "detalle_visual": "Needle-like leathery leaves, dark glossy green above, whitish-grey beneath, margins rolled under. Small bilabiate flowers in pale blue-violet, clustered in short axillary racemes. Woody branching stems."
+    },
+    "lavanda": {
+      "nombre_latino": "Lavandula angustifolia",
+      "nombres_es": ["lavanda", "espliego", "lavándula"],
+      "verificada": true,
+      "detalle_visual": "Narrow lanceolate grey-green tomentose leaves with entire margins. Tiny violet-blue flowers densely packed in an upright spike on a long slender bare stem. Silver-grey foliage contrasts with purple flower spike."
+    },
+    "menta": {
+      "nombre_latino": "Mentha x piperita",
+      "nombres_es": ["menta", "menta piperita"],
+      "verificada": true,
+      "detalle_visual": "Oval to lanceolate leaves with sharply serrated margins, wrinkled dark-green surface, prominent veins, very short petiole. Pale lilac-pink tiny flowers arranged in whorled rings around the square stem at leaf axils."
+    },
+    "hinojo": {
+      "nombre_latino": "Foeniculum vulgare",
+      "nombres_es": ["hinojo"],
+      "verificada": false,
+      "detalle_visual": "Finely divided feathery leaves with filiform thread-like segments, sheathing base clasping the hollow stem. Bright yellow tiny flowers in large flat compound umbels. Tall robust green stem, anise-scented."
+    }
+  }
+}

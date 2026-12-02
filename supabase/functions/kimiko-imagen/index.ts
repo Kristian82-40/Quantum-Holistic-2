@@ -14,16 +14,35 @@
 const MODELO = '@cf/black-forest-labs/flux-1-schnell';
 const BUCKET = 'kimiko';
 
-const ESTILO: Record<string, string> = {
-  cientifica:
-    'botanical scientific watercolor plate, 19th century herbarium illustration, semi-translucent watercolor washes with ' +
-    'realistic subtle details, accurate leaves, flowers and stems, soft cream background #F4EDE0, muted sage green and ' +
-    'soft gold tones, centered composition, no text, no letters, no labels, no people',
-  mistica:
-    'ethereal semi-translucent watercolor, realistic subtle botanical details, soft glowing light, cream background, ' +
-    'sage green, warm gold and terracotta accents, serene and sacred mood, no text, no letters, no people',
-  libre: 'semi-translucent watercolor with realistic subtle details, cream background, sage green and soft gold palette, no text, no people',
+// Estilo fotorrealista (2-dic-2026). Mismo prompt base para los tres tipos.
+const PROMPT_FOTO = (latino: string) =>
+  `Photorealistic macro photograph of ${latino}, the real botanical species. ` +
+  `Single isolated specimen showing its most characteristic parts (leaves, flowers, stems or fruits, as the species has them), ` +
+  `centered, sharp focus, true-to-life colors and fine natural detail. ` +
+  `Soft natural daylight. Plain soft cream background. ` +
+  `Professional editorial botanical photography. Nothing else in frame. No text, no people.`;
+
+const ESTILO: Record<string, (latino: string) => string> = {
+  cientifica: PROMPT_FOTO,
+  mistica: PROMPT_FOTO,
+  libre: PROMPT_FOTO,
 };
+
+// Rasgos botánicos visuales por slug (fuente: config/rasgos-plantas.json).
+// Se añaden al prompt para que el modelo dibuje con precisión taxonómica.
+// verificada:false → la imagen generada no es fiel; kimiko-imagen la bloquea hasta que se revise el rasgo.
+// Las plantas sin entrada en este objeto se generan siempre (sin rasgo ni bloqueo).
+const RASGOS: Record<string, { detalle: string; verificada: boolean }> = {
+  'manzanilla': { verificada: true,  detalle: 'Pinnate feathery leaves with very fine thread-like segments. Flowers with white reflexed ray florets bending backward and a prominent convex yellow disc centre. Branching stems, daisy-like composite flowerhead.' },
+  'romero':     { verificada: false, detalle: 'Needle-like leathery leaves, dark glossy green above, whitish-grey beneath, margins rolled under. Small bilabiate flowers in pale blue-violet, clustered in short axillary racemes. Woody branching stems.' },
+  'lavanda':    { verificada: true,  detalle: 'Narrow lanceolate grey-green tomentose leaves with entire margins. Tiny violet-blue flowers densely packed in an upright spike on a long slender bare stem. Silver-grey foliage contrasts with purple flower spike.' },
+  'menta':      { verificada: true,  detalle: 'Oval to lanceolate leaves with sharply serrated margins, wrinkled dark-green surface, prominent veins, very short petiole. Pale lilac-pink tiny flowers arranged in whorled rings around the square stem at leaf axils.' },
+  'hinojo':     { verificada: false, detalle: 'Finely divided feathery leaves with filiform thread-like segments, sheathing base clasping the hollow stem. Bright yellow tiny flowers in large flat compound umbels. Tall robust green stem, anise-scented.' },
+};
+
+// Elimina términos de estilo de acuarela que puedan llegar desde otros sitios en el campo "escena".
+const RE_ACUARELA = /\b(watercolou?r|acuarela|aquarelle|herbari(um|o)|botanical\s+plate|watercolor\s+plate|19th[- ]century|washes?|translucent|semitraslúcida|sage\s+green|soft\s+gold|muted\s+gold|terracota\s+accent|serene\s+and\s+sacred|glowing\s+light)\b/gi;
+const limpiarEscena = (s: string) => s.replace(RE_ACUARELA, '').replace(/\s{2,}/g, ' ').trim();
 
 const json = (d: unknown, status = 200) =>
   new Response(JSON.stringify(d), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
@@ -48,10 +67,19 @@ function llaveSecreta(): string {
 }
 
 async function autorizado(req: Request): Promise<boolean> {
+  // 1. Secreto de cron (x-kimiko-secreto): para pg_cron y Edge Functions internas.
   const secreto = Deno.env.get('KIMIKO_CRON_SECRETO') ?? '';
   const cab = req.headers.get('x-kimiko-secreto') ?? '';
   if (secreto && cab && (await igualSeguro(cab, secreto))) return true;
 
+  // 2. API key externa (x-kimiko-apikey): acepta el secreto KIMIKO_API_KEY
+  //    para llamadas desde scripts y herramientas externas. El gateway no acepta
+  //    las sb_secret_ de usuario en apikey, por eso se envía en esta cabecera propia.
+  const apiKey = Deno.env.get('KIMIKO_API_KEY') ?? '';
+  const cabApi = req.headers.get('x-kimiko-apikey') ?? '';
+  if (apiKey && cabApi.length >= 20 && (await igualSeguro(cabApi, apiKey))) return true;
+
+  // 3. Llaves JWT legacy (service_role): para compatibilidad si se reactivan.
   const llave = req.headers.get('apikey') ?? (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
   if (!llave || llave.length < 20) return false;
   // Solo una llave secreta o de servicio puede leer el endpoint de admin de Auth.
@@ -85,8 +113,13 @@ Deno.serve(async (req) => {
   const token = Deno.env.get('CF_AI_TOKEN') ?? '';
   if (!cuenta || !token) return json({ error: 'faltan CF_ACCOUNT_ID o CF_AI_TOKEN en los secretos de la función' }, 500);
 
-  const prompt = [latino && `${latino} (the real plant species, botanically accurate)`, escena, ESTILO[tipo]]
-    .filter(Boolean).join('. ').slice(0, 2048);
+  const escenaLimpia = limpiarEscena(escena);
+  const fichaRasgo = RASGOS[slug];
+  if (fichaRasgo && !fichaRasgo.verificada) {
+    return json({ ok: false, estado: 'revision_pendiente', motivo: 'ficha no verificada' });
+  }
+  const rasgo = fichaRasgo?.detalle ?? '';
+  const prompt = [ESTILO[tipo](latino), rasgo, escenaLimpia].filter(Boolean).join(' ').slice(0, 2048);
 
   const ai = await fetch(`https://api.cloudflare.com/client/v4/accounts/${cuenta}/ai/run/${MODELO}`, {
     method: 'POST',
