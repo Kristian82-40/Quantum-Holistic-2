@@ -101,8 +101,13 @@ export function promptSistema(proyecto, pilar, variacion, aprendizajes, reciente
   ].filter(Boolean).join('\n');
 }
 
-export const promptImagen = (proyecto, d, variacion) =>
-  `${d.prompt_imagen_en.replace(/\.$/, '')}. Botanical subject: ${d.nombre_botanico}. Style: semi-translucent watercolor illustration with subtle realistic details, modern clean contours, soft paper texture, generous negative space. Color palette: ${variacion.paleta}. No people, no faces, no hands, no text, no letters, no watermark. Botanical still life only.`;
+const RE_ACUARELA = /\b(watercolou?r|acuarela|aquarelle|herbari(um|o)|botanical\s+plate|watercolor\s+plate|19th[- ]century|washes?|translucent|sage\s+green|soft\s+gold|muted\s+gold|serene|sacred)\b/gi;
+const limpiarEscena = (s) => s.replace(RE_ACUARELA, '').replace(/\s{2,}/g, ' ').trim();
+
+export const promptImagen = (proyecto, d, variacion) => {
+  const escena = limpiarEscena(d.prompt_imagen_en.replace(/\.$/, ''));
+  return `Photorealistic macro photograph of ${d.nombre_botanico}, the real botanical species. Single isolated specimen showing its most characteristic parts (leaves, flowers, stems or fruits, as the species has them), centered, sharp focus, true-to-life colors and fine natural detail. Soft natural daylight. Plain soft cream background. Professional editorial botanical photography.${escena ? ` ${escena}.` : ''} Nothing else in frame. No text, no people.`;
+};
 
 const normalizarHashtags = (hs = []) => [...new Set(hs.map((h) => `#${String(h).replace(/^#+/, '').replace(/\s+/g, '')}`))].slice(0, 15);
 
