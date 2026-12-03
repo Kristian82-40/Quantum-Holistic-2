@@ -9,14 +9,17 @@
  * Checks:
  * 1. Build: vercel deployment status
  * 2-4. Rutas: GET /diccionario, /producto/ritual-descanso, /regalo/primera-noche (no 5xx)
- * 5-6. Integridad Supabase: 52 plantas, 9 sin imagen (peligrosas), imágenes resolables
+ * 5-6. Integridad Supabase: el diccionario tiene plantas visibles (sin número fijo) y ninguna de las
+ *      9 peligrosas es visible ni tiene imagen (función qa_peligrosas_con_imagen; ver checkSupabase)
+ * 6b. Las 9 peligrosas en la web: /diccionario/<slug> da 404, no salen en /diccionario y no hay
+ *      lámina <slug>-*.jpg ni en el repo ni servida en producción
  * 7-9. Assets: Brand Bible, PDFs en assets/
  * 10. middleware.ts en raíz del repo (no en app/) + redirect 307 en /admin sin sesión
  * 11. canonical y og:url en producción == quantum-holistic.com (con guion)
  * + Bitácora: log de resultado en Notion
  */
 
-import { existsSync, appendFileSync, mkdirSync } from 'fs';
+import { existsSync, appendFileSync, mkdirSync, readdirSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -47,6 +50,12 @@ const NOTION_TOKEN = process.env.NOTION_API_KEY;
 // Parent = "📓 Bitácora Quantum Holistic" (índice). Cada corrida crea una página hija nueva —
 // una bitácora por sesión, nunca se sobrescribe ni se acumula en una sola página.
 const NOTION_BITACORA_PARENT = '34137a0e-7b45-812e-9b1b-f866f38fd44e';
+// Plantas peligrosas (tóxicas o psicoactivas): deben seguir ocultas y sin imagen.
+// Lista fija a propósito: si alguna aparece en la web o recibe imagen, la QA falla.
+const PLANTAS_PELIGROSAS = [
+  'beleno-negro', 'hierba-mora', 'tejo', 'aconito', 'cornezuelo-centeno',
+  'cannabis', 'datura', 'datura-metel', 'amanita-muscaria'
+];
 
 // ===== RESULT LOG =====
 const result = {
@@ -127,46 +136,83 @@ async function checkSupabase() {
     return;
   }
 
+  const headers = { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` };
+  const visibles = 'publicada=eq.true&ficha_verificada=eq.true';
+  const peligrosas = `slug=in.(${PLANTAS_PELIGROSAS.join(',')})`;
+
   try {
-    // Count plants — PostgREST tiene deshabilitadas las funciones agregado (count());
+    // Plantas visibles — sin número fijo: el total cambia al publicar fichas.
+    // PostgREST tiene deshabilitadas las funciones agregado (count());
     // el conteo exacto se pide via header Prefer + Content-Range de la respuesta.
-    const countRes = await fetch(`${SUPABASE_URL}/rest/v1/plants?select=id&limit=1`, {
+    const countRes = await fetch(`${SUPABASE_URL}/rest/v1/plants?select=id&${visibles}&limit=1`, {
       signal: AbortSignal.timeout(5000),
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Authorization': `Bearer ${SUPABASE_KEY}`,
-        'Prefer': 'count=exact'
-      }
+      headers: { ...headers, 'Prefer': 'count=exact' }
     });
 
     if (!countRes.ok) {
-      logCheck('Plant count', false, `status ${countRes.status}`);
+      logCheck('Plantas visibles', false, `status ${countRes.status}`);
       return;
     }
 
     const contentRange = countRes.headers.get('content-range') || '';
     const count = parseInt(contentRange.split('/')[1], 10) || 0;
-    logCheck('Plant count', count === 52, `${count}/52`);
+    logCheck('Plantas visibles', count > 0, `${count} en el diccionario`);
 
-    // Check dangerous plants have placeholder
-    const dangerousRes = await fetch_safe(
-      `${SUPABASE_URL}/rest/v1/plants?image_cientifica_url=is.null&select=slug`,
-      {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`
-        }
-      }
-    );
+    // Ninguna peligrosa visible para el público
+    const visRes = await fetch_safe(`${SUPABASE_URL}/rest/v1/plants?${peligrosas}&${visibles}&select=slug`, { headers });
+    const visSlugs = Array.isArray(visRes.data) ? visRes.data.map(p => p.slug) : null;
+    logCheck('Peligrosas ocultas (Supabase)', visRes.ok && visSlugs?.length === 0,
+      visRes.ok ? (visSlugs.length ? `visibles: ${visSlugs.join(', ')}` : '0 visibles') : `status ${visRes.status}`);
 
-    if (dangerousRes.ok && dangerousRes.data.length === 9) {
-      logCheck('Dangerous plants (placeholder)', true, `${dangerousRes.data.length}/9 sin imagen`);
-    } else {
-      logCheck('Dangerous plants (placeholder)', false, `${dangerousRes.data?.length ?? 'n/a'}/9 sin imagen`);
-    }
+    // Imagen en la base: anon no ve plantas ocultas, así que se pregunta a la función
+    // qa_peligrosas_con_imagen() (migración 20261203130000), que solo devuelve dos números.
+    const imgRes = await fetch_safe(`${SUPABASE_URL}/rest/v1/rpc/qa_peligrosas_con_imagen`, {
+      method: 'POST',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: '{}'
+    });
+    const fila = Array.isArray(imgRes.data) ? imgRes.data[0] : null;
+    logCheck('Peligrosas sin imagen (Supabase)',
+      imgRes.ok && fila?.encontradas === PLANTAS_PELIGROSAS.length && fila?.con_imagen === 0,
+      !imgRes.ok ? `status ${imgRes.status}${imgRes.status === 404 ? ' (¿migración sin aplicar?)' : ''}`
+        : `${fila?.con_imagen} con imagen · ${fila?.encontradas}/${PLANTAS_PELIGROSAS.length} encontradas`);
   } catch (err) {
     logCheck('Supabase check', false, err.message);
   }
+}
+
+async function checkPlantasPeligrosasWeb() {
+  console.log('\n[PLANTAS PELIGROSAS — WEB]');
+
+  // Ficha: debe dar 404 (0 = sin respuesta, también falla)
+  const fichas = await Promise.all(PLANTAS_PELIGROSAS.map(async slug =>
+    [slug, (await fetch_safe(`${PRODUCTION_URL}/diccionario/${slug}`)).status]));
+  const fichasMal = fichas.filter(([, status]) => status !== 404);
+  logCheck('Peligrosas: ficha da 404', fichasMal.length === 0,
+    fichasMal.length ? fichasMal.map(([s, st]) => `${s} ${st}`).join(', ') : `${fichas.length}/${fichas.length}`);
+
+  // Listado: ningún enlace a sus fichas
+  try {
+    const res = await fetch(`${PRODUCTION_URL}/diccionario`, { signal: AbortSignal.timeout(5000) });
+    const html = await res.text();
+    const enListado = PLANTAS_PELIGROSAS.filter(slug => html.includes(`/diccionario/${slug}"`));
+    logCheck('Peligrosas: fuera de /diccionario', res.ok && enListado.length === 0,
+      res.ok ? (enListado.length ? enListado.join(', ') : '0 enlaces') : `status ${res.status}`);
+  } catch (err) {
+    logCheck('Peligrosas: fuera de /diccionario', false, err.message);
+  }
+
+  // Lámina: lib/imagen-planta.ts usa /images/plants/<slug>-cientifica.jpg si existe.
+  // Se mira cualquier <slug>-*.jpg en el repo y la ruta de reserva servida en producción.
+  const dirImagenes = path.join(projectRoot, 'public', 'images', 'plants');
+  const archivos = existsSync(dirImagenes) ? readdirSync(dirImagenes) : [];
+  const enRepo = archivos.filter(f => PLANTAS_PELIGROSAS.some(slug => f.startsWith(`${slug}-`)));
+  const servidas = (await Promise.all(PLANTAS_PELIGROSAS.map(async slug =>
+    [slug, (await fetch_safe(`${PRODUCTION_URL}/images/plants/${slug}-cientifica.jpg`)).status])))
+    .filter(([, status]) => status === 200).map(([slug]) => slug);
+  logCheck('Peligrosas: sin lámina (repo y web)', enRepo.length === 0 && servidas.length === 0,
+    [enRepo.length && `repo: ${enRepo.join(', ')}`, servidas.length && `web: ${servidas.join(', ')}`]
+      .filter(Boolean).join(' · ') || '0 láminas');
 }
 
 async function checkAssets() {
@@ -287,6 +333,7 @@ async function main() {
   await checkBuild();
   await checkRoutes();
   await checkSupabase();
+  await checkPlantasPeligrosasWeb();
   await checkAssets();
   await checkMiddleware();
   await checkCanonical();
