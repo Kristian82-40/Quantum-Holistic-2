@@ -165,7 +165,7 @@ async function checkSupabase() {
       visRes.ok ? (visSlugs.length ? `visibles: ${visSlugs.join(', ')}` : '0 visibles') : `status ${visRes.status}`);
 
     // Imagen en la base: anon no ve plantas ocultas, así que se pregunta a la función
-    // qa_peligrosas_con_imagen() (migración 20261203130000), que solo devuelve dos números.
+    // qa_peligrosas_con_imagen() (migración 20261203113958), que solo devuelve dos números.
     const imgRes = await fetch_safe(`${SUPABASE_URL}/rest/v1/rpc/qa_peligrosas_con_imagen`, {
       method: 'POST',
       headers: { ...headers, 'Content-Type': 'application/json' },
