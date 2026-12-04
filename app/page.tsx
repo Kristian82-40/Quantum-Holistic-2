@@ -3,7 +3,8 @@ import Link from 'next/link';
 import QhShell from '@/components/qh/Shell';
 import Foto from '@/components/qh/Foto';
 import DiccionarioHover from '@/components/qh/DiccionarioHover';
-import { getPlantasWeb, getPlantaWeb, getPostsWeb, plantaDelTexto } from '@/lib/plantas-web';
+import TarjetaPost from '@/components/qh/TarjetaPost';
+import { getPlantasWeb, getPlantaWeb, getPostsWeb, fotoPost } from '@/lib/plantas-web';
 
 export const dynamic = 'force-dynamic';
 
@@ -109,15 +110,10 @@ export default async function HomePage() {
         <h2 style={h2}>Lo último del herbolario</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 28 }}>
           {posts.map((post) => {
-            const planta = plantaDelTexto(post.title, plantas);
+            const { planta, src } = fotoPost(post, plantas);
             return (
-              <Link key={post.id} href={`/blog/${post.slug}`} className="card" style={{ display: 'block', background: '#F6EFE4', color: '#1C1306', borderRadius: '20px 20px 20px 80px', overflow: 'hidden' }}>
-                <Foto src={planta?.imagen} alt={planta?.nombre_es ?? post.title} style={{ height: 320, objectFit: 'contain', background: '#F6EFE4' }} />
-                <div style={{ padding: '24px 28px 32px' }}>
-                  <p style={{ margin: '0 0 6px', fontSize: 13, color: '#7a2a1c', fontWeight: 600, textTransform: 'uppercase' }}>{[post.category, planta?.nombre_es].filter(Boolean).join(' · ')}</p>
-                  <h3 style={{ margin: 0, fontSize: 26 }}>{post.title}</h3>
-                </div>
-              </Link>
+              <TarjetaPost key={post.id} href={`/blog/${post.slug}`} titulo={post.title} src={src} alt={planta?.nombre_es ?? post.title}
+                etiqueta={[post.category, planta?.nombre_es].filter(Boolean).join(' · ')} />
             );
           })}
         </div>

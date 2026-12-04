@@ -4,10 +4,11 @@ import Link from 'next/link';
 import QhShell from '@/components/qh/Shell';
 import Foto from '@/components/qh/Foto';
 import CopiarEnlace from '@/components/qh/CopiarEnlace';
+import TarjetaPost from '@/components/qh/TarjetaPost';
 import AdminPostControls from '@/components/ui/AdminPostControls';
 import { requireAdmin } from '@/lib/require-admin';
 import { getPostBySlug } from '@/lib/posts';
-import { getPostWeb, getPostsWeb, getPlantasWeb, getPlantaWeb, plantaDelTexto, fechaCorta } from '@/lib/plantas-web';
+import { getPostWeb, getPostsWeb, getPlantasWeb, getPlantaWeb, fotoPost, fechaCorta } from '@/lib/plantas-web';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,9 +47,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const isAdmin = supa ? Boolean(await requireAdmin().catch(() => null)) : false;
 
   // La foto es la de la planta de la que habla el post (por su título). Si no habla de ninguna, la del post o el hueco.
-  const planta = plantaDelTexto(title, plantas);
+  const { planta, src: foto } = fotoPost({ title, image_url: supa?.image_url }, plantas);
   const ficha = planta ? await getPlantaWeb(planta.slug) : null;
-  const foto = planta?.imagen ?? (supa?.image_url?.startsWith('http') ? supa.image_url : null);
 
   const imagenSeo = supa?.image_url?.startsWith('http') ? supa.image_url : `${SITE_URL}/images/og-default.jpg`;
   const jsonLd = JSON.stringify({
@@ -74,9 +74,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <h1 style={{ margin: '0 0 20px', fontSize: 64, lineHeight: 1.05 }}>{title}</h1>
           {excerpt && <p style={{ margin: '0 0 48px', fontSize: 20, lineHeight: 1.6, color: '#EDE3E0' }}>{excerpt}</p>}
         </div>
-        <div style={{ maxWidth: 1100, margin: '0 auto', borderRadius: '24px 24px 0 0', overflow: 'hidden', background: '#F6EFE4' }}>
-          <Foto src={foto} alt={planta ? planta.nombre_es : title} className="alta" style={{ height: 520, objectFit: planta ? 'contain' : 'cover' }} />
-        </div>
+        {foto ? (
+          <div style={{ maxWidth: 1100, margin: '0 auto', borderRadius: '24px 24px 0 0', overflow: 'hidden', background: '#F6EFE4' }}>
+            <Foto src={foto} alt={planta ? planta.nombre_es : title} className="alta" style={{ height: 520, objectFit: planta ? 'contain' : 'cover' }} />
+          </div>
+        ) : <div style={{ height: 24 }} />}
       </section>
 
       {/* CUERPO */}
@@ -114,13 +116,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <h2 style={{ margin: '0 0 32px', fontSize: 40 }}>Sigue leyendo</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 24 }}>
             {relacionados.map((r) => {
-              const pr = plantaDelTexto(r.title, plantas);
-              return (
-                <Link key={r.id} href={`/blog/${r.slug}`} style={{ display: 'block', background: '#F6EFE4', color: '#1C1306', borderRadius: '20px 20px 20px 70px', overflow: 'hidden' }}>
-                  <Foto src={pr?.imagen} alt={pr?.nombre_es ?? r.title} style={{ height: 240, objectFit: 'contain' }} />
-                  <p className="serif" style={{ margin: 0, padding: '16px 24px 24px', fontSize: 22 }}>{r.title}</p>
-                </Link>
-              );
+              const { planta: pr, src } = fotoPost(r, plantas);
+              return <TarjetaPost key={r.id} href={`/blog/${r.slug}`} titulo={r.title} src={src} alt={pr?.nombre_es ?? r.title} alto={240} />;
             })}
           </div>
         </section>

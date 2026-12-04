@@ -124,3 +124,10 @@ export function plantaDelTexto(texto: string, plantas: PlantaWeb[]): PlantaWeb |
 export function fechaCorta(iso: string) {
   return new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 }
+
+// Foto de un post: la de su planta (por el título); si no, su propia imagen si es una URL; si no, ninguna.
+export function fotoPost(post: { title: string; image_url?: string | null }, plantas: PlantaWeb[]) {
+  const planta = plantaDelTexto(post.title, plantas);
+  const src = planta?.imagen ?? (post.image_url?.startsWith('http') ? post.image_url : null);
+  return { planta, src };
+}
