@@ -56,7 +56,7 @@ insert into plants (id, grok_id, slug, nombre_es, nombre_latino, image_cientific
   (78, 46, 'vid-roja', 'Vid Roja', 'Vitis vinifera', '/images/plants/grok/vid-roja-id46.jpg'),
   (79, 47, 'yacon', 'Yacón', 'Smallanthus sonchifolius', '/images/plants/grok/yacon-id47.jpg'),
   (80, 48, 'yerba-mate', 'Yerba Mate', 'Ilex paraguariensis', '/images/plants/grok/yerba-mate-id48.jpg'),
-  (81, 51, 'zarzaparrilla', 'Zarzaparrilla', '', '/images/plants/grok/zarzaparrilla-id51.jpg');
+  (81, 51, 'zarzaparrilla', 'Zarzaparrilla', '', null); -- sin latín ni foto hasta que Kristian confirme (¿Smilax aspera?)
 
 
 -- VUELTA ATRÁS (no se ejecuta). Las URL anteriores están en el PR, en la tabla del informe.
