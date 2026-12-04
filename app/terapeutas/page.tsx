@@ -1,90 +1,35 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import styles from './page.module.css';
-
-export const dynamic = 'force-dynamic';
+import QhShell from '@/components/qh/Shell';
+import TerapeutasLista from '@/components/qh/TerapeutasLista';
+import FormularioMaqueta from '@/components/qh/FormularioMaqueta';
 
 export const metadata: Metadata = {
   title: 'Terapeutas',
-  description: 'Directorio de terapeutas verificados: nutrición, herbología, MTC, Ayurveda y bienestar holístico.',
+  description: 'Red de profesionales que trabajan con plantas, medicina tradicional china, Ayurveda y nutrición.',
   alternates: { canonical: '/terapeutas' },
-  openGraph: {
-    title: 'Terapeutas',
-    description: 'Directorio de terapeutas verificados: nutrición, herbología, MTC, Ayurveda y bienestar holístico.',
-    url: '/terapeutas',
-  },
+  openGraph: { title: 'Terapeutas', description: 'Red de profesionales que trabajan con plantas y medicina tradicional.', url: '/terapeutas' },
+  robots: { index: false, follow: true }, // maqueta con huecos hasta que haya terapeutas verificados
 };
 
-interface Terapeuta {
-  id: string;
-  full_name: string | null;
-  especialidades: string[] | null;
-  bio: string | null;
-}
+const campo = { font: 'inherit', padding: '14px 18px', borderRadius: 14, border: '2px solid #1C1306', background: '#F6EFE4', color: '#1C1306' } as const;
 
-async function getTerapeutas(): Promise<Terapeuta[]> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return [];
-  try {
-    const res = await fetch(
-      `${url}/rest/v1/profiles?select=id,full_name,especialidades,bio&role=eq.terapeuta&verified=eq.true&order=full_name`,
-      { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: 'no-store' }
-    );
-    if (!res.ok) return [];
-    return res.json();
-  } catch {
-    return [];
-  }
-}
-
-export default async function TerapeutasPage() {
-  const terapeutas = await getTerapeutas();
-
+// Terapeutas (docs/diseno-web-4-dic/Terapeutas.dc.html). Maqueta: hoy no hay terapeutas verificados en profiles.
+export default function TerapeutasPage() {
   return (
-    <>
-      <Navbar />
-      <main className={styles.main}>
-        <div className={`container ${styles.inner}`}>
-          <div className={styles.header}>
-            <p className={styles.label}>Directorio</p>
-            <h1 className={styles.title}>Nuestros <em>terapeutas</em></h1>
-            <p className={styles.subtitle}>
-              Profesionales verificados en nutrición, herbología, medicina tradicional china,
-              ayurveda y bienestar holístico.
-            </p>
-          </div>
-
-          <div className={styles.grid}>
-            <Link href="/terapeutas/papu" className={styles.founderCard}>
-              <span className={styles.badge}>Fundador</span>
-              <h2 className={styles.name}>Papu</h2>
-              <p className={styles.especialidad}>Eco-chef medicinal · MTC · Ayurveda · Nutrición herborista</p>
-              <p className={styles.bio}>
-                Fundador de Quantum Holistic. Cocina medicinal, herbología aplicada y nutrición km0
-                al servicio del bienestar real.
-              </p>
-            </Link>
-
-            {terapeutas.map((t) => (
-              <div key={t.id} className={styles.card}>
-                <h2 className={styles.name}>{t.full_name}</h2>
-                {t.especialidades && t.especialidades.length > 0 && (
-                  <p className={styles.especialidad}>{t.especialidades.join(' · ')}</p>
-                )}
-                {t.bio && <p className={styles.bio}>{t.bio}</p>}
-              </div>
-            ))}
-          </div>
-
-          {terapeutas.length === 0 && (
-            <p className={styles.empty}>Más terapeutas verificados próximamente.</p>
-          )}
+    <QhShell activa="terapeutas" fondo="#310D4F">
+      <TerapeutasLista />
+      <section style={{ background: '#7E7041', color: '#17120A', padding: '80px 64px', display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'flex-start', justifyContent: 'space-between' }}>
+        <div style={{ flex: '1 1 420px', minWidth: 0 }}>
+          <h2 style={{ margin: '0 0 12px', fontSize: 44 }}>¿Eres terapeuta?</h2>
+          <p style={{ margin: 0, fontSize: 19, lineHeight: 1.6 }}>Únete a la red de Quantum Holistic y aparece en el directorio.</p>
         </div>
-      </main>
-      <Footer />
-    </>
+        <div style={{ flex: '1 1 420px', minWidth: 0 }}>
+          <FormularioMaqueta titulo="Quiero aparecer" boton="Quiero aparecer">
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 8, fontWeight: 500 }}>Nombre<input type="text" name="nombre" autoComplete="name" style={campo} /></label>
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 8, fontWeight: 500 }}>Correo electrónico<input type="email" name="correo" autoComplete="email" style={campo} /></label>
+          </FormularioMaqueta>
+        </div>
+      </section>
+    </QhShell>
   );
 }
