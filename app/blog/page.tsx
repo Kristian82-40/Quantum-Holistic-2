@@ -1,12 +1,10 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
+import QhShell from '@/components/qh/Shell';
+import TarjetaPost from '@/components/qh/TarjetaPost';
+import { POSTS } from '@/lib/posts';
+import { getPostsWeb, getPlantasWeb, fotoPost } from '@/lib/plantas-web';
 
-export const dynamic = 'force-dynamic';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import CuentaScrollModal from '@/components/ui/CuentaScrollModal';
-import { POSTS, cleanPostTitle } from '@/lib/posts';
-import styles from './page.module.css';
+export const dynamic = 'force-dynamic'; // Publicar/Retirar desde Telegram se ve al momento (9-oct)
 
 export const metadata: Metadata = {
   title: 'Blog — Nutrición KM0, Herbología & Bienestar',
@@ -19,110 +17,30 @@ export const metadata: Metadata = {
   },
 };
 
-interface SupabasePost {
-  id: string;
-  title: string;
-  excerpt: string;
-  slug: string;
-  category: string;
-  created_at: string;
-}
+const etiqueta = { margin: '0 0 12px', fontSize: 14, letterSpacing: '.18em', textTransform: 'uppercase', color: '#FFB4A6', fontWeight: 600 } as const;
 
-async function getPublishedPosts(): Promise<SupabasePost[]> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return [];
-  try {
-    const res = await fetch(
-      `${url}/rest/v1/blog_posts?select=id,title,excerpt,slug,category,created_at&status=eq.published&order=created_at.desc`,
-      {
-        headers: { apikey: key, Authorization: `Bearer ${key}` },
-        cache: 'no-store', // Publicar/Retirar desde Telegram se ve al momento (9-oct)
-      }
-    );
-    if (!res.ok) return [];
-    return res.json();
-  } catch {
-    return [];
-  }
-}
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
-}
-
+// Lista del blog con el diseño 4-dic (rejilla de "Lo último del herbolario"). Solo posts con published = true.
 export default async function BlogPage() {
-  const supabasePosts = await getPublishedPosts();
-
-  const posts =
-    supabasePosts.length > 0
-      ? supabasePosts.map((p) => ({
-          slug: p.slug,
-          cat: p.category,
-          title: cleanPostTitle(p.title),
-          excerpt: p.excerpt,
-          date: formatDate(p.created_at),
-          readingTime: '5 min',
-        }))
-      : POSTS;
+  const [supa, plantas] = await Promise.all([getPostsWeb(200), getPlantasWeb()]);
+  const posts = supa.length > 0
+    ? supa.map((p) => ({ ...fotoPost(p, plantas), slug: p.slug, title: p.title, excerpt: p.excerpt, cat: p.category }))
+    : POSTS.map((p) => ({ ...fotoPost(p, plantas), slug: p.slug, title: p.title, excerpt: p.excerpt, cat: p.cat }));
 
   return (
-    <>
-      <Navbar />
-      <main className={styles.main}>
-        <div className={`container ${styles.inner}`}>
-          {/* Header */}
-          <div className={styles.header}>
-            <p className={styles.label}>Conocimiento libre</p>
-            <h1 className={styles.title}>
-              Aprende. Aplica. <em>Transforma.</em>
-            </h1>
-            <p className={styles.subtitle}>
-              Artículos sobre nutrición km0, herbología y bienestar holístico —
-              sobre nutrición km0, herbología y bienestar, escritos con fuentes citadas.
-            </p>
-          </div>
-
-          {/* Posts grid */}
-          <div className={styles.grid}>
-            {posts.map((post) => (
-              <article key={post.slug} className={styles.card}>
-                <div className={styles.thumb}>
-                  <LeafSVG />
-                  <span className={styles.cat}>{post.cat}</span>
-                </div>
-                <div className={styles.body}>
-                  <div className={styles.meta}>
-                    <span>{post.date}</span>
-                    <span className={styles.dot}>·</span>
-                    <span>{post.readingTime} lectura</span>
-                  </div>
-                  <h2 className={styles.postTitle}>{post.title}</h2>
-                  <p className={styles.excerpt}>{post.excerpt}</p>
-                  <Link href={`/blog/${post.slug}`} className={styles.read}>
-                    Leer artículo →
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+    <QhShell activa="blog" fondo="#564A48">
+      <section style={{ background: '#564A48', padding: '72px 64px 96px' }}>
+        <p style={etiqueta}>Blog</p>
+        <h1 style={{ margin: '0 0 16px', fontSize: 64, lineHeight: 1.05 }}>Lo último del herbolario</h1>
+        <p style={{ margin: '0 0 48px', fontSize: 19, lineHeight: 1.6, maxWidth: 640, color: '#EDE3E0' }}>
+          Artículos sobre plantas, nutrición km0 y bienestar, escritos con fuentes citadas.
+        </p>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 28, alignItems: 'start' }}>
+          {posts.map((p) => (
+            <TarjetaPost key={p.slug} href={`/blog/${p.slug}`} titulo={p.title} resumen={p.excerpt} src={p.src}
+              alt={p.planta?.nombre_es ?? p.title} etiqueta={[p.cat, p.planta?.nombre_es].filter(Boolean).join(' · ')} />
+          ))}
         </div>
-      </main>
-      <Footer />
-      <CuentaScrollModal />
-    </>
-  );
-}
-
-function LeafSVG() {
-  return (
-    <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden>
-      <path d="M40 72V20" stroke="#6B7C5E" strokeWidth="1.4"/>
-      <path d="M40 55C40 55 20 44 12 30" stroke="#A8B89A" strokeWidth="1"/>
-      <path d="M40 55C40 55 60 44 68 30" stroke="#A8B89A" strokeWidth="1"/>
-      <path d="M40 40C40 40 25 33 18 22" stroke="#A8B89A" strokeWidth=".7"/>
-      <path d="M40 40C40 40 55 33 62 22" stroke="#A8B89A" strokeWidth=".7"/>
-      <ellipse cx="40" cy="72" rx="10" ry="3.5" stroke="#6B7C5E" strokeWidth=".6"/>
-    </svg>
+      </section>
+    </QhShell>
   );
 }
