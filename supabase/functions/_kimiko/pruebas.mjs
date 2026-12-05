@@ -25,6 +25,7 @@ import config from './config/projects.json' with { type: 'json' };
 import { decidirCierre, cerrarOrden, motivoCierre } from '../../../kimiko/cierre/cerrar-orden.mjs';
 import { decidirRuta, reglasDuras, respuestaSegura } from './lib/orden-interna.js';
 import { generarJSONMotores, motoresConLlave } from './lib/motores.js';
+import { evaluar, licenciaLibre, buscarFotos, proponerFotos } from './lib/commons.js';
 
 let n = 0;
 const prueba = async (nombre, fn) => { await fn(); n++; console.log(`✓ ${nombre}`); };
@@ -895,6 +896,94 @@ await prueba('freno: el tope de gasto pausa a Kimiko si gasto_mes_eur pasa de to
   assert.equal(await aplicarTope(db([{ servicio: 'gemini', tope_mensual_eur: 0, gasto_mes_eur: 1.2 }])), 'tope de gasto superado: gemini 1.2 € de 0 €');
   assert.deepEqual([cambios[0].t, cambios[0].c.pausado, cambios[0].c.motivo], ['kimiko_autonomia', true, 'tope de gasto superado: gemini 1.2 € de 0 €']);
   assert.match(await aplicarTope(db(new Error('Supabase 404'))), /no pude leer los topes de gasto \(Supabase 404\)/); assert.equal(cambios[1].c.pausado, true);
+});
+
+// ── Fotos de Commons (5-dic) ──
+const meta = (o = {}) => ({ License: { value: 'cc-by-sa-4.0' }, LicenseShortName: { value: 'CC BY-SA 4.0' }, LicenseUrl: { value: 'https://creativecommons.org/licenses/by-sa/4.0' }, Artist: { value: '<a href="//x">Ana Pérez</a>' }, ImageDescription: { value: 'Tilia cordata in flower, leaves' }, Categories: { value: 'Tilia cordata (flowers)|Quality images' }, ...o });
+const archivo = (o = {}, m = {}) => ({ title: 'File:Tilia cordata 01.jpg', imageinfo: [{ mime: 'image/jpeg', width: 4000, height: 3000, thumburl: 'https://thumb.wikimedia.org/x/1280px-T.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Tilia_cordata_01.jpg', extmetadata: meta(m), ...o }] });
+await prueba('commons: solo CC0, dominio público, CC BY y CC BY-SA', async () => {
+  assert.equal(licenciaLibre(meta()), 'CC BY-SA 4.0');
+  assert.equal(licenciaLibre({ License: { value: 'cc-by-2.0' } }), 'CC BY 2.0');
+  assert.equal(licenciaLibre({ License: { value: 'cc0' } }), 'CC0');
+  assert.equal(licenciaLibre({ License: { value: 'pd' }, LicenseShortName: { value: 'Public domain' } }), 'Dominio público');
+  for (const v of ['cc-by-nc-4.0', 'cc-by-nd-2.0', 'cc-by-nc-sa-3.0', 'gfdl', '']) assert.equal(licenciaLibre({ License: { value: v } }), null, v);
+});
+await prueba('commons: descarta dibujos, láminas, texto, paisajes, especie dudosa y solo fruto; acepta una foto buena', async () => {
+  const ok = evaluar(archivo(), 'Tilia cordata');
+  assert.equal(ok.ok, true); assert.equal(ok.opcion.autor, 'Ana Pérez'); assert.equal(ok.opcion.licencia, 'CC BY-SA 4.0');
+  const motivo = (a) => evaluar(a, 'Tilia cordata').motivo;
+  assert.match(motivo(archivo({ mime: 'image/png' })), /JPEG/);
+  assert.match(motivo(archivo({}, { ImageDescription: { value: 'Tilia cordata, Köhler Medizinal-Pflanzen plate' } })), /dibujo/);
+  assert.match(motivo(archivo({}, { Categories: { value: 'Tilia cordata|Images with watermarks' } })), /marca de agua/);
+  assert.match(motivo(archivo({}, { ImageDescription: { value: 'Tilia cordata avenue in the park' } })), /paisaje/);
+  assert.match(motivo(archivo({}, { Categories: { value: 'Tilia platyphyllos' } })), /especie no identificada/);
+  assert.match(motivo(archivo({}, { Categories: { value: 'Tilia cordataxeuchlora' } })), /especie no identificada/);
+  assert.match(motivo(archivo({}, { License: { value: 'cc-by-nc-4.0' } })), /licencia/);
+  assert.match(motivo(archivo({ width: 800 })), /pequeña/);
+  assert.match(motivo(archivo({ thumburl: 'https://evil.example/x.jpg' })), /URL/);
+  assert.match(motivo(archivo({}, { ImageDescription: { value: 'Tilia cordata dried for tea' }, Categories: { value: 'Tilia cordata' } })), /fruto, raíz, seco/);
+});
+await prueba('commons: con menos de 3 fotos buenas manda las que hay y lo dice; no repite si hay pendientes', async () => {
+  const paginas = [archivo(), archivo({ mime: 'image/png' }), { ...archivo({}, { Artist: { value: 'Luis' } }), title: 'File:Tilia cordata 02.jpg' }];
+  const red5 = async () => ({ ok: true, status: 200, json: async () => ({ query: { pages: paginas } }) });
+  const r = await buscarFotos('Tilia cordata', { fetchImpl: red5, tandas: 1, pausa: 0 });
+  assert.equal(r.opciones.length, 2); assert.equal(r.descartes['no es JPEG (dibujo o esquema probable)'], 1);
+  const filas = []; const fotos = []; const textos = [];
+  const db = {
+    seleccionar: async (tb) => (tb === 'plants' ? [{ id: 75, slug: 'tila', nombre_es: 'Tila', nombre_latino: 'Tilia cordata' }] : filas.filter((f) => f.estado === 'pendiente')),
+    insertar: async (tb, f) => { const fila = { id: `bbbbbbbb-0000-4000-8000-00000000000${filas.length}`, estado: 'pendiente', ...f }; filas.push(fila); return fila; },
+    actualizar: async () => {},
+  };
+  const informe = await proponerFotos({ db, token: 't', chatId: '42', latinos: ['Tilia cordata'], fetchImpl: red5,
+    enviarFoto: async (o) => { fotos.push(o); return { ok: true, resultado: { message_id: 9 } }; }, enviarMensaje: async (o) => { textos.push(o.texto); return { ok: true }; } });
+  assert.equal(fotos.length, 2); assert.match(fotos[0].pie, /Tila \(Tilia cordata\) · opción 1 de 2\nAutor: Ana Pérez\nLicencia: CC BY-SA 4.0/);
+  assert.deepEqual(fotos[0].teclado.inline_keyboard[0].map((b) => b.callback_data), [`fca:${filas[0].id}`, `fcr:${filas[0].id}`]);
+  assert.match(textos[0], /solo 2 fotos .* No relleno/); assert.equal(informe[0].enviadas, 2);
+  const otra = await proponerFotos({ db, token: 't', chatId: '42', latinos: ['Tilia cordata'], fetchImpl: red5, enviarFoto: async () => assert.fail('no debe mandar más'), enviarMensaje: async () => ({ ok: true }) });
+  assert.match(otra[0].omitida, /pendientes/);
+});
+await prueba('commons: ✅ no cambia nada si la ficha en producción no enseña el crédito; con la marca sube y aplica; ✖ no toca plants', async () => {
+  const env = { TELEGRAM_BOT_TOKEN: 'tok', TELEGRAM_CHAT_ID: '42' };
+  const s = await secretoWebhook('tok');
+  const id = 'cccccccc-0000-4000-8000-000000000001'; const id2 = 'cccccccc-0000-4000-8000-000000000002';
+  const props = [{ id, plant_id: 75, estado: 'pendiente', url_miniatura: 'https://thumb.wikimedia.org/x/1280px-T.jpg' }, { id: id2, plant_id: 75, estado: 'pendiente', url_miniatura: 'https://thumb.wikimedia.org/x/2.jpg' }];
+  const hechos = [];
+  const db = {
+    insertarSiNuevo: async (tb, f) => f,
+    seleccionar: async (tb, q) => (tb === 'kimiko_autonomia' ? [EN_MARCHA] : tb === 'plants' ? [{ slug: 'tila', nombre_es: 'Tila' }] : props.filter((p) => q.includes(`id=eq.${p.id}`))),
+    actualizar: async (tb, filtro, c) => { hechos.push({ tb, filtro, c }); for (const p of props) if (filtro.includes(`id=eq.${p.id}`)) Object.assign(p, c); },
+    subirStream: async (ruta, cuerpo, mime, bucket) => { hechos.push({ subir: `${bucket}/${ruta}`, mime }); return `${bucket}/${ruta}`; },
+    rpc: async (n, a) => { hechos.push({ rpc: n, a }); props[0].estado = 'aprobada'; return 'tila'; },
+    urlPublica: (b, r) => `https://abc.supabase.co/storage/v1/object/public/${b}/${r}`,
+  };
+  let html = '<figure>sin marca</figure>'; const tg = [];
+  const red6 = async (url, o = {}) => {
+    const u = String(url);
+    if (u.includes('api.telegram.org')) { tg.push({ metodo: u.split('/').pop(), cuerpo: JSON.parse(o.body) }); return { ok: true, json: async () => ({ ok: true, result: {} }) }; }
+    if (u === 'https://quantum-holistic.com/diccionario/tila/') return { ok: true, status: 200, text: async () => html };
+    if (u.startsWith('https://thumb.wikimedia.org/')) { assert.match(o.headers['user-agent'], /kimiko-fotos/); return { ok: true, status: 200, headers: new Headers({ 'content-type': 'image/jpeg', 'content-length': '200000' }), body: 'flujo' }; }
+    throw new Error(`red inesperada ${u}`);
+  };
+  const boton = (uid, data) => new Request('https://k/telegram', { method: 'POST', headers: { 'x-telegram-bot-api-secret-token': s }, body: JSON.stringify({ update_id: uid, callback_query: { id: 'c', data, message: { message_id: 6, chat: { id: 42 } } } }) });
+  await atenderTelegram({ request: boton(30, `fca:${id}`), env, db, fetchImpl: red6 });
+  assert.equal(hechos.length, 0, 'sin la marca no se sube ni se cambia nada'); assert.equal(props[0].estado, 'pendiente');
+  assert.match(tg.find((x) => x.metodo === 'answerCallbackQuery').cuerpo.text, /aún no muestra autor y licencia/);
+  html = '<figure data-qh-credito-foto="v1"></figure>';
+  await atenderTelegram({ request: boton(31, `fca:${id}`), env, db, fetchImpl: red6 });
+  assert.deepEqual(hechos[0], { subir: 'kimiko/plantas/commons/tila-cccccccc.jpg', mime: 'image/jpeg' });
+  assert.deepEqual(hechos[1], { rpc: 'kimiko_aplicar_foto_commons', a: { p_propuesta: id, p_url: 'https://abc.supabase.co/storage/v1/object/public/kimiko/plantas/commons/tila-cccccccc.jpg' } });
+  assert.ok(tg.some((x) => x.metodo === 'sendMessage' && /Foto nueva en Tila, con autor y licencia/.test(x.cuerpo.text)));
+  hechos.length = 0;
+  await atenderTelegram({ request: boton(32, `fca:${id}`), env, db, fetchImpl: red6 });
+  assert.equal(hechos.length, 0, 'un segundo ✅ no repite');
+  await atenderTelegram({ request: boton(33, `fcr:${id2}`), env, db, fetchImpl: red6 });
+  assert.deepEqual(hechos.map((h) => h.tb), ['kimiko_fotos_propuestas']); assert.equal(props[1].estado, 'rechazada');
+  assert.ok(!hechos.some((h) => h.tb === 'plants' || h.rpc || h.subir), '✖ no toca plants ni Storage');
+  // Un chat ajeno no puede aprobar.
+  props[1].estado = 'pendiente'; hechos.length = 0;
+  const ajeno = new Request('https://k/telegram', { method: 'POST', headers: { 'x-telegram-bot-api-secret-token': s }, body: JSON.stringify({ update_id: 34, callback_query: { id: 'c', data: `fca:${id2}`, message: { message_id: 6, chat: { id: 99 } } } }) });
+  await atenderTelegram({ request: ajeno, env, db, fetchImpl: red6 });
+  assert.equal(hechos.length, 0);
 });
 
 console.log(`\n${n} pruebas en verde`);
