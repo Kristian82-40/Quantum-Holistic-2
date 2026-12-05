@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Quantum Holistic · Portada</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#2A2342}
+a{color:inherit;text-decoration:none}
+.cut{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.nav a:hover{color:#FF8A75}
+.row{transition:background .2s,padding .2s}
+.row:hover{background:rgba(255,138,117,.14)}
+.card{transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.hex{width:170px;height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px;box-sizing:border-box;font-family:'Fraunces',serif;font-size:21px;color:#F6EFE4;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:transform .25s}
+.hex:hover{transform:scale(1.08)}
+.ico{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1.5px solid #5b4f7a;border-radius:999px 0 999px 999px;color:#F6EFE4}
+.ico:hover{background:#FF8A75;color:#1C1306;border-color:#FF8A75}
+.card img{transition:clip-path .5s}
+.card:hover img{clip-path:inset(0 0 12% 0)}
+@media (max-width:700px){
+header,section,footer{padding-left:20px!important;padding-right:20px!important}
+section{padding-top:56px!important;padding-bottom:56px!important}
+h1{font-size:44px!important}
+h2{font-size:32px!important;margin-bottom:28px!important}
+header nav{gap:16px!important;font-size:15px!important;width:100%;order:3}
+section>div{flex-basis:100%!important}
+.heroimg{min-height:420px!important}
+.heroimg img{height:400px!important}
+.hex{width:140px;height:156px;font-size:18px}
+img[style*="height:580px"],img[style*="height:560px"]{height:360px!important}
+}
+@media (prefers-reduced-motion:reduce){.card,.row,.hex,.card img{transition:none}.card:hover{transform:none}}
+</style>
+</helmet>
+<div style="width:100%;color:#F6EFE4">
+
+<!-- NAV -->
+<header style="background:#2A2342;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 64px">
+<a href="#" style="font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:#F6EFE4">Quantum Holistic</a>
+<nav class="nav" style="display:flex;flex-wrap:wrap;gap:28px;font-size:16px;font-weight:500;color:#F6EFE4">
+<a href="#diccionario">Diccionario</a><a href="#proceso">Elaboración</a><a href="#blog">Blog</a><a href="#terapeutas">Terapeutas</a><a href="#talleres">Talleres</a>
+</nav>
+<a href="Diccionario.dc.html" class="cut" style="background:#FF8A75;color:#1C1306;font-weight:600;padding:12px 24px;border-radius:999px 0 999px 999px;min-height:20px">Entrar al diccionario</a>
+</header>
+
+<!-- HERO -->
+<section style="background:#2A2342;padding:40px 64px 96px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 480px;min-width:0">
+<p style="margin:0 0 16px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#FF8A75;font-weight:600">Plantas · Tradición · Ciencia</p>
+<h1 style="margin:0;font-family:'Fraunces',serif;font-weight:400;font-size:76px;line-height:1.02">La planta, reconocida <em style="color:#FF8A75">pieza a pieza</em></h1>
+<p style="margin:24px 0 36px;font-size:20px;line-height:1.55;max-width:520px;color:#E6DDF0">Un diccionario de plantas medicinales con sus rasgos propios, para que sepas inequívocamente cuál tienes delante. Sabiduría ancestral, mirada de hoy.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<a href="#diccionario" class="cut" style="background:#FF8A75;color:#1C1306;font-weight:600;padding:16px 32px;border-radius:999px 0 999px 999px">Explorar el diccionario</a>
+<a href="#blog" class="cut" style="border:2px solid #F6EFE4;color:#F6EFE4;font-weight:600;padding:14px 30px;border-radius:999px 0 999px 999px">Leer el blog</a>
+</div>
+</div>
+<div class="heroimg" style="flex:1 1 420px;min-width:0;position:relative;display:flex;justify-content:center;min-height:560px">
+<div style="position:absolute;right:8%;top:30px;width:62%;height:500px;background:#310D4F;border-radius:200px 200px 24px 24px"></div>
+<img src="FOTO-PENDIENTE" alt="Albahaca, ilustración botánica" style="position:absolute;left:2%;top:80px;width:34%;height:420px;object-fit:cover;border-radius:16px;background:#F6EFE4;transform:rotate(-4deg)">
+<img src="FOTO-PENDIENTE" alt="Caléndula en flor" style="position:relative;width:58%;height:540px;object-fit:cover;border-radius:24px 24px 24px 120px;background:#F6EFE4;box-shadow:0 30px 60px rgba(0,0,0,.35)">
+</div>
+</section>
+
+<!-- DICCIONARIO -->
+<section id="diccionario" style="background:#1C1306;padding:96px 64px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<div style="flex:1 1 460px;min-width:0">
+<p style="margin:0 0 12px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#FF8A75;font-weight:600">Diccionario</p>
+<h2 style="margin:0 0 32px;font-family:'Fraunces',serif;font-weight:400;font-size:52px;line-height:1.05">Pasa el cursor, descubre la planta</h2>
+<div style="border-top:1px solid #4a3a22">
+<sc-for list="{{plantas}}" as="p" hint-placeholder-count="8">
+<div class="row" onMouseEnter="{{ p.ver }}" onClick="{{ p.ver }}" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 12px;border-bottom:1px solid #4a3a22;cursor:pointer">
+<span style="font-family:'Fraunces',serif;font-size:30px">{{p.nombre}}</span>
+<span style="font-size:15px;font-style:italic;color:#D9CDB4">{{p.latin}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="flex:1 1 420px;min-width:0;display:flex;justify-content:center">
+<div style="width:100%;max-width:520px;background:#F6EFE4;border-radius:24px 24px 24px 120px;padding:24px;box-sizing:border-box">
+<img src="{{actual.img}}" alt="{{actual.nombre}}" style="width:100%;height:580px;object-fit:contain;display:block">
+<p style="margin:12px 0 0;text-align:center;font-family:'Fraunces',serif;font-size:26px;color:#1C1306">{{actual.nombre}} <span style="font-size:16px;font-style:italic;color:#5b4a30">· {{actual.latin}}</span></p>
+</div>
+</div>
+</section>
+
+<!-- PIEZA A PIEZA -->
+<section style="background:#310D4F;padding:96px 64px">
+<p style="margin:0 0 12px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#FF8A75;font-weight:600">Planta destacada</p>
+<h2 style="margin:0 0 48px;font-family:'Fraunces',serif;font-weight:400;font-size:52px">Caléndula, pieza a pieza</h2>
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 380px;min-width:0;background:#F6EFE4;border-radius:24px;padding:20px;box-sizing:border-box;max-width:520px">
+<img src="FOTO-PENDIENTE" alt="Caléndula" style="width:100%;height:560px;object-fit:contain;display:block">
+</div>
+<div style="flex:1 1 420px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+<div class="cut" style="background:#4A1B72;padding:28px"><h3 style="margin:0 0 8px;font-family:'Fraunces',serif;font-size:26px;color:#FFB4A6">Flor</h3><p style="margin:0;line-height:1.55;color:#EDE3F7">Capítulo anaranjado de pétalos en varias filas, con el centro más oscuro.</p></div>
+<div class="cut" style="background:#4A1B72;padding:28px"><h3 style="margin:0 0 8px;font-family:'Fraunces',serif;font-size:26px;color:#FFB4A6">Hoja</h3><p style="margin:0;line-height:1.55;color:#EDE3F7">Alargada, de borde ligeramente dentado, verde mate.</p></div>
+<div class="cut" style="background:#4A1B72;padding:28px"><h3 style="margin:0 0 8px;font-family:'Fraunces',serif;font-size:26px;color:#FFB4A6">Tallo</h3><p style="margin:0;line-height:1.55;color:#EDE3F7">Erguido y ramificado, con botones florales en las puntas.</p></div>
+<div class="cut" style="background:#4A1B72;padding:28px"><h3 style="margin:0 0 8px;font-family:'Fraunces',serif;font-size:26px;color:#FFB4A6">Usos y precauciones</h3><p style="margin:0;line-height:1.55;color:#EDE3F7">[Texto revisado por la ficha verificada de la planta]</p></div>
+</div>
+</div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" style="background:#7E7041;padding:96px 64px;color:#17120A">
+<p style="margin:0 0 12px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#2A1F05">De la planta a la preparación</p>
+<h2 style="margin:0 0 48px;font-family:'Fraunces',serif;font-weight:400;font-size:52px">Tres formas de trabajar la planta</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+<div class="cut" style="background:#F6EFE4;padding:36px;min-height:220px"><p style="margin:0 0 12px;font-family:'Fraunces',serif;font-size:44px;color:#B23A27">01</p><h3 style="margin:0 0 10px;font-family:'Fraunces',serif;font-size:30px">Hidrolato</h3><p style="margin:0;line-height:1.55">Destilación suave del agua de la planta.</p></div>
+<div class="cut" style="background:#F6EFE4;padding:36px;min-height:220px"><p style="margin:0 0 12px;font-family:'Fraunces',serif;font-size:44px;color:#B23A27">02</p><h3 style="margin:0 0 10px;font-family:'Fraunces',serif;font-size:30px">Infusión</h3><p style="margin:0;line-height:1.55">Agua caliente, tiempo y planta seca o fresca.</p></div>
+<div class="cut" style="background:#F6EFE4;padding:36px;min-height:220px"><p style="margin:0 0 12px;font-family:'Fraunces',serif;font-size:44px;color:#B23A27">03</p><h3 style="margin:0 0 10px;font-family:'Fraunces',serif;font-size:30px">Crema</h3><p style="margin:0;line-height:1.55">Maceración en aceite y cera para la piel.</p></div>
+</div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" style="background:#564A48;padding:96px 64px">
+<p style="margin:0 0 12px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#FFB4A6;font-weight:600">Blog</p>
+<h2 style="margin:0 0 48px;font-family:'Fraunces',serif;font-weight:400;font-size:52px">Lo último del herbolario</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px">
+<a href="Articulo.dc.html" class="card" style="display:block;background:#F6EFE4;color:#1C1306;border-radius:20px 20px 20px 80px;overflow:hidden"><img src="FOTO-PENDIENTE" alt="Árnica" style="width:100%;height:320px;object-fit:contain;background:#F6EFE4;display:block"><div style="padding:24px 28px 32px"><p style="margin:0 0 6px;font-size:13px;color:#7a2a1c;font-weight:600">FICHA · ÁRNICA</p><h3 style="margin:0;font-family:'Fraunces',serif;font-size:26px">[Título del artículo]</h3></div></a>
+<a href="Articulo.dc.html" class="card" style="display:block;background:#F6EFE4;color:#1C1306;border-radius:20px 20px 20px 80px;overflow:hidden"><img src="FOTO-PENDIENTE" alt="Ganoderma" style="width:100%;height:320px;object-fit:contain;background:#F6EFE4;display:block"><div style="padding:24px 28px 32px"><p style="margin:0 0 6px;font-size:13px;color:#7a2a1c;font-weight:600">FICHA · GANODERMA</p><h3 style="margin:0;font-family:'Fraunces',serif;font-size:26px">[Título del artículo]</h3></div></a>
+<a href="Articulo.dc.html" class="card" style="display:block;background:#F6EFE4;color:#1C1306;border-radius:20px 20px 20px 80px;overflow:hidden"><img src="FOTO-PENDIENTE" alt="Ginkgo" style="width:100%;height:320px;object-fit:contain;background:#F6EFE4;display:block"><div style="padding:24px 28px 32px"><p style="margin:0 0 6px;font-size:13px;color:#7a2a1c;font-weight:600">FICHA · GINKGO</p><h3 style="margin:0;font-family:'Fraunces',serif;font-size:26px">[Título del artículo]</h3></div></a>
+</div>
+</section>
+
+<!-- TERAPEUTAS / TALLERES -->
+<section id="terapeutas" style="background:#2A2342;padding:96px 64px;display:flex;flex-wrap:wrap;gap:32px">
+<div class="cut" style="flex:1 1 400px;min-width:0;background:#310D4F;padding:48px">
+<h2 style="margin:0 0 16px;font-family:'Fraunces',serif;font-weight:400;font-size:40px">Terapeutas</h2>
+<p style="margin:0 0 28px;line-height:1.6;font-size:18px;color:#E6DDF0">Una red de profesionales que trabajan con plantas y medicina tradicional.</p>
+<a href="Terapeutas.dc.html" class="cut" style="display:inline-block;background:#FF8A75;color:#1C1306;font-weight:600;padding:14px 28px;border-radius:999px 0 999px 999px">Ver terapeutas</a>
+</div>
+<div id="talleres" class="cut" style="flex:1 1 400px;min-width:0;background:#4A1B72;padding:48px">
+<h2 style="margin:0 0 16px;font-family:'Fraunces',serif;font-weight:400;font-size:40px">Talleres en directo</h2>
+<p style="margin:0 0 28px;line-height:1.6;font-size:18px;color:#EDE3F7">Aprende a preparar tus remedios, en grupo y paso a paso.</p>
+<a href="Talleres.dc.html" class="cut" style="display:inline-block;background:#FF8A75;color:#1C1306;font-weight:600;padding:14px 28px;border-radius:999px 0 999px 999px">Ver próximos talleres</a>
+</div>
+</section>
+
+<!-- PANAL: TODO LO QUE HAY EN QUANTUM -->
+<section style="background:#1C1306;padding:96px 64px">
+<p style="margin:0 0 12px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#FF8A75;font-weight:600">Mapa</p>
+<h2 style="margin:0 0 48px;font-family:'Fraunces',serif;font-weight:400;font-size:52px">Todo lo que hay en Quantum</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:1100px;margin:0 auto">
+<a href="Diccionario.dc.html" class="hex" style="background:#310D4F">Diccionario</a>
+<a href="#blog" class="hex" style="background:#564A48">Blog</a>
+<a href="#proceso" class="hex" style="background:#7E7041;color:#17120A">Elaboración</a>
+<a href="Terapeutas.dc.html" class="hex" style="background:#2A2342">Terapeutas</a>
+<a href="Talleres.dc.html" class="hex" style="background:#4A1B72">Talleres en directo</a>
+<a href="#" class="hex" style="background:#FF8A75;color:#1C1306">Podcast</a>
+<a href="#" class="hex" style="background:#310D4F">Libros</a>
+<a href="#" class="hex" style="background:#564A48">Juegos</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#150F26;padding:48px 64px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+<a href="#" style="font-family:'Fraunces',serif;font-size:22px;color:#F6EFE4">Quantum Holistic</a>
+<nav style="display:flex;flex-wrap:wrap;gap:14px">
+<a href="#" class="ico" aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg></a>
+<a href="#" class="ico" aria-label="YouTube"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 9l5 3-5 3z"></path></svg></a>
+<a href="#" class="ico" aria-label="Pinterest"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M11 8c3-1 5 1 4 4s-3 3-4 2M11 10l-2 10"></path></svg></a>
+<a href="#" class="ico" aria-label="Podcast"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0014 0M12 18v3"></path></svg></a>
+<a href="#talleres" class="ico" aria-label="Talleres en directo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3"></path></svg></a>
+</nav>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4900}}'>
+class Component extends DCLogic {
+constructor(props){super(props);this.state={sel:0};}
+renderVals() {
+const L=[
+['Albahaca','Ocimum basilicum','FOTO-PENDIENTE'],
+['Árnica','Arnica montana','FOTO-PENDIENTE'],
+['Bardana','Arctium lappa','FOTO-PENDIENTE'],
+['Caléndula','Calendula officinalis','FOTO-PENDIENTE'],
+['Diente de León','Taraxacum officinale','FOTO-PENDIENTE'],
+['Equinácea','Echinacea purpurea','FOTO-PENDIENTE'],
+['Ganoderma (Reishi)','Ganoderma lucidum','FOTO-PENDIENTE'],
+['Ginkgo','Ginkgo biloba','FOTO-PENDIENTE']];
+const plantas=L.map((x,i)=>({nombre:x[0],latin:x[1],ver:()=>this.setState({sel:i})}));
+const a=L[this.state.sel];
+return {plantas,actual:{nombre:a[0],latin:a[1],img:a[2]}};
+}
+}
+</script>
+</body>
+</html>

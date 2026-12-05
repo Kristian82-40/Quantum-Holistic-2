@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Quantum Holistic · Diccionario de plantas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#1C1306}
+a{color:inherit;text-decoration:none}
+.cut{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.nav a:hover{color:#FF8A75}
+.pc{transition:transform .3s}.pc:hover{transform:translateY(-6px)}
+@media (max-width:700px){header,section,footer{padding-left:20px!important;padding-right:20px!important}h1{font-size:44px!important}}
+@media (prefers-reduced-motion:reduce){.pc{transition:none}.pc:hover{transform:none}}
+</style>
+</helmet>
+<div style="width:100%;color:#F6EFE4">
+
+<header style="background:#2A2342;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 64px">
+<a href="Main.dc.html" style="font-family:'Fraunces',serif;font-size:24px;font-weight:600">Quantum Holistic</a>
+<nav class="nav" style="display:flex;flex-wrap:wrap;gap:28px;font-size:16px;font-weight:500">
+<a href="Diccionario.dc.html" style="color:#FF8A75">Diccionario</a><a href="Main.dc.html">Elaboración</a><a href="Articulo.dc.html">Blog</a><a href="Main.dc.html">Terapeutas</a><a href="Main.dc.html">Talleres</a>
+</nav>
+</header>
+
+<section style="background:#2A2342;padding:56px 64px 64px">
+<p style="margin:0 0 12px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#FF8A75;font-weight:600">Diccionario</p>
+<h1 style="margin:0 0 16px;font-family:'Fraunces',serif;font-weight:400;font-size:72px;line-height:1">Plantas medicinales</h1>
+<p style="margin:0 0 36px;font-size:19px;line-height:1.6;max-width:620px;color:#E6DDF0">Cada ficha muestra los rasgos para reconocer la planta sin dudas, sus usos y sus precauciones.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+<label style="display:flex;flex:1 1 320px;max-width:460px">
+<span style="position:absolute;left:-9999px">Buscar planta</span>
+<input type="search" placeholder="Buscar por nombre o nombre latino" value="{{q}}" onInput="{{buscar}}" style="flex:1;font:inherit;font-size:17px;padding:14px 22px;border-radius:999px;border:2px solid #5b4f7a;background:#1C1306;color:#F6EFE4;min-height:24px">
+</label>
+<sc-for list="{{filtros}}" as="f" hint-placeholder-count="3">
+<button onClick="{{f.pick}}" class="cut" style="font:inherit;font-weight:600;font-size:16px;padding:12px 24px;border:none;cursor:pointer;border-radius:999px 0 999px 999px;background:{{f.bg}};color:{{f.fg}}">{{f.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<section style="padding:64px">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px">
+<sc-for list="{{lista}}" as="p" hint-placeholder-count="8">
+<a href="Planta.dc.html" class="pc" style="display:block;background:#F6EFE4;color:#1C1306;border-radius:20px 20px 20px 80px;overflow:hidden">
+<img src="{{p.img}}" alt="{{p.nombre}}" style="width:100%;height:300px;object-fit:contain;display:block">
+<div style="padding:16px 24px 28px">
+<p style="margin:0 0 4px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#7a2a1c">{{p.cat}}</p>
+<p style="margin:0;font-family:'Fraunces',serif;font-size:26px">{{p.nombre}}</p>
+<p style="margin:2px 0 0;font-style:italic;color:#5b4a30">{{p.latin}}</p>
+</div>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{vacio}}" hint-placeholder-val="{{ false }}">
+<p style="margin:24px 0;font-size:19px;color:#D9CDB4">No hay plantas con ese nombre todavía.</p>
+</sc-if>
+</section>
+
+<footer style="background:#150F26;padding:40px 64px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between">
+<a href="Main.dc.html" style="font-family:'Fraunces',serif;font-size:22px">Quantum Holistic</a>
+<span style="font-size:15px;color:#cfc6e0">Instagram · YouTube · Pinterest · Podcast · Talleres en directo</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+constructor(props){super(props);this.state={cat:'Todas',q:''};}
+renderVals() {
+const L=[
+['Albahaca','Ocimum basilicum','Mágicas','FOTO-PENDIENTE'],
+['Árnica','Arnica montana','Mágicas','FOTO-PENDIENTE'],
+['Bardana','Arctium lappa','Maestras','FOTO-PENDIENTE'],
+['Caléndula','Calendula officinalis','Maestras','FOTO-PENDIENTE'],
+['Diente de León','Taraxacum officinale','Maestras','FOTO-PENDIENTE'],
+['Equinácea','Echinacea purpurea','Mágicas','FOTO-PENDIENTE'],
+['Ganoderma (Reishi)','Ganoderma lucidum','Maestras','FOTO-PENDIENTE'],
+['Ginkgo','Ginkgo biloba','Maestras','FOTO-PENDIENTE']];
+const s=this.state, q=s.q.toLowerCase();
+const lista=L.filter(x=>(s.cat==='Todas'||x[2]===s.cat)&&(!q||x[0].toLowerCase().includes(q)||x[1].toLowerCase().includes(q)))
+.map(x=>({nombre:x[0],latin:x[1],cat:x[2],img:x[3]}));
+const filtros=['Todas','Maestras','Mágicas'].map(c=>({label:c,pick:()=>this.setState({cat:c}),bg:c===s.cat?'#FF8A75':'#310D4F',fg:c===s.cat?'#1C1306':'#F6EFE4'}));
+return {lista,filtros,q:s.q,vacio:lista.length===0,buscar:(e)=>this.setState({q:e.target.value})};
+}
+}
+</script>
+</body>
+</html>
