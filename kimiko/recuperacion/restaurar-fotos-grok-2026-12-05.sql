@@ -1,0 +1,31 @@
+-- 5-dic-2026 · Copia de las fotos ANTES de aplicar 20261204120000_fotos_grok_por_id.sql (28 plantas).
+-- Deshacer: ejecutar estos UPDATE y después borrar las 20 nuevas:
+-- delete from plants where id between 62 and 81 and publicada = false;
+update plants set grok_id = null, image_cientifica_url = '/images/plants/arnica-cientifica.jpg' where id = 3 and slug = 'arnica';
+update plants set grok_id = null, image_cientifica_url = '/images/plants/boldo-cientifica.jpg' where id = 6 and slug = 'boldo';
+update plants set grok_id = 30, image_cientifica_url = 'https://vctetjugbvyllwjpxcxh.supabase.co/storage/v1/object/public/kimiko/plantas/grok/grok-30-olivo.jpg' where id = 7 and slug = 'olivo';
+update plants set grok_id = 9, image_cientifica_url = '/images/plants/castano-de-indias-grok.jpg' where id = 9 and slug = 'castano-de-indias';
+update plants set grok_id = 37, image_cientifica_url = 'https://vctetjugbvyllwjpxcxh.supabase.co/storage/v1/object/public/kimiko/plantas/grok/grok-37-salvia.jpg' where id = 10 and slug = 'salvia';
+update plants set grok_id = 23, image_cientifica_url = 'https://vctetjugbvyllwjpxcxh.supabase.co/storage/v1/object/public/kimiko/plantas/grok/grok-23-lavanda.jpg' where id = 11 and slug = 'lavanda';
+update plants set grok_id = null, image_cientifica_url = 'https://vctetjugbvyllwjpxcxh.supabase.co/storage/v1/object/public/kimiko/plantas/tomillo-cientifica-muzpau4x.jpg' where id = 12 and slug = 'tomillo';
+update plants set grok_id = null, image_cientifica_url = 'https://vctetjugbvyllwjpxcxh.supabase.co/storage/v1/object/public/kimiko/plantas/valeriana-cientifica-muzpau4x.jpg' where id = 14 and slug = 'valeriana';
+update plants set grok_id = 38, image_cientifica_url = 'https://vctetjugbvyllwjpxcxh.supabase.co/storage/v1/object/public/kimiko/plantas/grok/grok-38-sauco.jpg' where id = 16 and slug = 'sauco';
+update plants set grok_id = 29, image_cientifica_url = 'https://vctetjugbvyllwjpxcxh.supabase.co/storage/v1/object/public/kimiko/plantas/grok/grok-29-muerdago.jpg' where id = 17 and slug = 'muerdago';
+update plants set grok_id = 24, image_cientifica_url = 'https://vctetjugbvyllwjpxcxh.supabase.co/storage/v1/object/public/kimiko/plantas/grok/grok-24-llantan.jpg' where id = 24 and slug = 'llantan';
+update plants set grok_id = 2, image_cientifica_url = '/images/plants/aloe-vera-grok.jpg' where id = 31 and slug = 'aloe-vera';
+update plants set grok_id = null, image_cientifica_url = 'https://vctetjugbvyllwjpxcxh.supabase.co/storage/v1/object/public/kimiko/plantas/jengibre-cientifica-muzpau52.jpg' where id = 37 and slug = 'jengibre';
+update plants set grok_id = 50, image_cientifica_url = '/images/plants/brahmi-grok.jpg' where id = 40 and slug = 'brahmi';
+update plants set grok_id = 42, image_cientifica_url = 'https://vctetjugbvyllwjpxcxh.supabase.co/storage/v1/object/public/kimiko/plantas/grok/grok-42-tulsi.jpg' where id = 41 and slug = 'tulsi';
+update plants set grok_id = null, image_cientifica_url = '/images/plants/ginseng-grok.jpg' where id = 49 and slug = 'ginseng';
+update plants set grok_id = null, image_cientifica_url = '/images/plants/tribulus-cientifica.jpg' where id = 50 and slug = 'tribulus';
+update plants set grok_id = 26, image_cientifica_url = 'https://vctetjugbvyllwjpxcxh.supabase.co/storage/v1/object/public/kimiko/plantas/grok/grok-26-manzanilla.jpg' where id = 51 and slug = 'manzanilla';
+update plants set grok_id = 12, image_cientifica_url = '/images/plants/equinacea-cientifica.jpg' where id = 52 and slug = 'equinacea';
+update plants set grok_id = 10, image_cientifica_url = 'https://vctetjugbvyllwjpxcxh.supabase.co/storage/v1/object/public/kimiko/plantas/grok/grok-10-cola-de-caballo.jpg' where id = 53 and slug = 'cola-de-caballo';
+update plants set grok_id = 5, image_cientifica_url = '/images/plants/bardana-grok.jpg' where id = 54 and slug = 'bardana';
+update plants set grok_id = 7, image_cientifica_url = '/images/plants/calendula-grok.jpg' where id = 55 and slug = 'calendula';
+update plants set grok_id = 8, image_cientifica_url = '/images/plants/cardo-mariano-grok.jpg' where id = 56 and slug = 'cardo-mariano';
+update plants set grok_id = 11, image_cientifica_url = '/images/plants/diente-de-leon-grok.jpg' where id = 57 and slug = 'diente-de-leon';
+update plants set grok_id = 16, image_cientifica_url = '/images/plants/ganoderma-grok.jpg' where id = 58 and slug = 'ganoderma';
+update plants set grok_id = 17, image_cientifica_url = '/images/plants/ginkgo-grok.jpg' where id = 59 and slug = 'ginkgo';
+update plants set grok_id = 19, image_cientifica_url = '/images/plants/gordolobo-grok.jpg' where id = 60 and slug = 'gordolobo';
+update plants set grok_id = 20, image_cientifica_url = '/images/plants/hamamelis-grok.jpg' where id = 61 and slug = 'hamamelis';
