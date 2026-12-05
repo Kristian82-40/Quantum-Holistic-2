@@ -6,7 +6,8 @@ import { ejecutarDia } from '../_kimiko/src/runner.js';
 import { crearDb } from '../_kimiko/lib/db.js';
 import { iaRest } from '../_kimiko/lib/ia-rest.js';
 import { fichaSVG, BUCKET_BLOG } from '../_kimiko/lib/imagen.js';
-import { enviarMensaje, BOTONES_PR, enviarVideo, pieReel } from '../_kimiko/lib/telegram.js';
+import { enviarMensaje, BOTONES_PR, enviarVideo, pieReel, enviarFoto } from '../_kimiko/lib/telegram.js';
+import { proponerFotos } from '../_kimiko/lib/commons.js';
 import { chequeoDiario, textoChequeo } from '../_kimiko/lib/chequeo.js';
 import { auditar, textoAuditoria } from '../_kimiko/lib/auditoria.js';
 import { leerRunbook, tareaActiva } from '../_kimiko/lib/runbook.js';
@@ -96,6 +97,12 @@ Deno.serve(async (req) => {
     const r = await enviarMensaje({ token: env.TELEGRAM_BOT_TOKEN, chatId: env.TELEGRAM_CHAT_ID, texto, teclado: o.status === 'pr_abierto' && o.pr_numero ? BOTONES_PR(o.id, o.pr_numero) : undefined });
     await db.actualizar('kimiko_drafts', `id=eq.${o.id}`, { avisado_at: new Date().toISOString() });
     return json({ telegram: r.ok ? 'enviado' : r.error });
+  }
+  // Fotos reales de Commons (5-dic): hasta 3 por planta a Telegram con ✅ / ✖. No cambia plants: eso solo con el ✅.
+  if (p.accion === 'fotos-commons') {
+    const latinos = Array.isArray(p.latinos) ? p.latinos.filter((l) => typeof l === 'string' && /^[A-Z][a-z]+ [a-z-]+$/.test(l)).slice(0, 12) : undefined;
+    const informe = await proponerFotos({ db, token: env.TELEGRAM_BOT_TOKEN, chatId: env.TELEGRAM_CHAT_ID, latinos, enviarFoto, enviarMensaje });
+    return json({ informe });
   }
   if (p.accion === 'diag') {
     let formato = 'ausente';

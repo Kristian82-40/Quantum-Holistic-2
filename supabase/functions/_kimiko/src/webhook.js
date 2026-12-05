@@ -6,6 +6,8 @@
 //  · Notas de voz (13-oct): la Edge Function kimiko-voz las pasa a texto; Kimiko enseña lo entendido y espera ✅ (vok) o ✖ (vno).
 //    Lo que no sabe leer (sticker, vídeo, documento sin texto…) ya no se ignora en silencio: lo dice.
 //  · Botones de PR de Kimiko Cloud: Fusionar / Cerrar (Kimiko Cloud nunca toca main por su cuenta).
+//  · Fotos de Commons (5-dic): ✅ (fca) sube la foto al bucket y cambia esa planta; ✖ (fcr) no toca nada.
+//    El ✅ no hace nada mientras la ficha en producción no muestre autor y licencia (marca data-qh-credito-foto).
 //  · Comandos /estado, /auditar, /manual, /hoy, /pausa y /reanudar (ver comandos.js).
 //  · Freno (F0-08): con Kimiko en pausa solo responden /estado y /reanudar; lo demás se contesta sin hacer nada.
 // Solo obedece al TELEGRAM_CHAT_ID; cualquier otro remitente se ignora y queda en kimiko_updates (ok=false).
@@ -16,6 +18,7 @@ import { publicarPieza, retirarPieza, estaPublicada, urlPost, urlFicha, urlImage
 import { despertarKimikoCloud, fusionarPR, cerrarPR, pedirReel } from '../lib/github.js';
 import { atenderComando } from './comandos.js';
 import { leerFreno, SIGUE_EN_PAUSA, textoEnPausa } from '../lib/freno.js';
+import { UA as UA_COMMONS, HOST_FOTO } from '../lib/commons.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const ENTERO = /^[0-9]{1,9}$/;
@@ -75,6 +78,47 @@ async function botonPieza({ env, db, cq, accion, tipo, id, fetchImpl }) {
     await enviarMensaje({ token, chatId: chat, texto: r.ok ? `🗑 Retirado ${nombre}: vuelve a borrador y la web ya no lo muestra.` : `⚠️ Retirado ${nombre} en Supabase, sin confirmar en la web.\n👉 ${r.accion || (r.motivos || []).join(', ')}`, teclado: BOTONES_PIEZA(tipo, id, false), fetchImpl });
   }
   return r;
+}
+
+// Foto de Commons propuesta por Kimiko. Con ✅: comprueba que la ficha ya enseña el crédito en producción,
+// baja la miniatura en streaming (poca CPU en Workers Free), la sube a kimiko/plantas/commons/ y aplica el cambio
+// con kimiko_aplicar_foto_commons (foto + autor + licencia a la vez; guarda la URL anterior para deshacer).
+export const MARCA_CREDITO = 'data-qh-credito-foto';
+async function botonFoto({ env, db, cq, codigo, id, fetchImpl }) {
+  const token = env.TELEGRAM_BOT_TOKEN; const chat = cq.message.chat.id; const mid = cq.message.message_id;
+  const [f] = await db.seleccionar('kimiko_fotos_propuestas', `id=eq.${id}&select=id,plant_id,estado,url_miniatura`);
+  if (f?.estado !== 'pendiente') {
+    await responderBoton(token, cq.id, f ? (f.estado === 'descartada' ? 'Ya elegiste otra foto para esta planta' : `Ya estaba ${f.estado}`) : 'No encuentro esa foto', fetchImpl);
+    if (f) await cambiarBotones(token, chat, mid, f.estado === 'aprobada' ? '✅ En la web' : '✖ Sin usar', fetchImpl);
+    return;
+  }
+  if (codigo === 'fcr') {
+    await db.actualizar('kimiko_fotos_propuestas', `id=eq.${id}&estado=eq.pendiente`, { estado: 'rechazada', decidida_at: new Date().toISOString() });
+    await responderBoton(token, cq.id, '✖ Descartada: no cambio nada', fetchImpl);
+    await cambiarBotones(token, chat, mid, '✖ Descartada', fetchImpl);
+    return;
+  }
+  const [planta] = await db.seleccionar('plants', `id=eq.${f.plant_id}&select=slug,nombre_es`);
+  if (!planta) { await responderBoton(token, cq.id, 'No encuentro la planta', fetchImpl); return; }
+  // Condición de Kristian: la ficha con autor y licencia tiene que estar en producción antes del primer ✅.
+  const ficha = await fetchImpl(urlFicha(planta.slug), { headers: { 'cache-control': 'no-cache' }, signal: AbortSignal.timeout(15000) }).catch(() => null);
+  if (!ficha?.ok || !(await ficha.text()).includes(MARCA_CREDITO)) {
+    await responderBoton(token, cq.id, '⏳ La ficha de la web aún no muestra autor y licencia: no cambio nada. Vuelve a pulsar cuando esté.', fetchImpl);
+    return;
+  }
+  if (!HOST_FOTO.test(f.url_miniatura)) { await responderBoton(token, cq.id, 'URL de foto no válida', fetchImpl); return; }
+  await responderBoton(token, cq.id, '⏳ Subo la foto y cambio la ficha…', fetchImpl);
+  const foto = await fetchImpl(f.url_miniatura, { headers: { 'user-agent': UA_COMMONS }, signal: AbortSignal.timeout(20000) });
+  const tipo = foto.headers.get('content-type') || '';
+  if (!foto.ok || !tipo.startsWith('image/jpeg') || Number(foto.headers.get('content-length') || 0) > 10e6) {
+    await foto.body?.cancel();
+    throw new Error(`Commons no dio una JPEG válida (${foto.status} ${tipo})`);
+  }
+  const ruta = `plantas/commons/${planta.slug}-${id.slice(0, 8)}.jpg`;
+  await db.subirStream(ruta, foto.body, 'image/jpeg', 'kimiko');
+  await db.rpc('kimiko_aplicar_foto_commons', { p_propuesta: id, p_url: db.urlPublica('kimiko', ruta) });
+  await cambiarBotones(token, chat, mid, '✅ En la web', fetchImpl);
+  await enviarMensaje({ token, chatId: chat, texto: `✅ Foto nueva en ${planta.nombre_es}, con autor y licencia.\n${urlFicha(planta.slug)}\nLa anterior queda guardada para deshacer.`, fetchImpl });
 }
 
 // 13-oct: el reel ya no espera a los horarios de GitHub (se saltan pases): sale al publicar el post que lleva pieza de redes.
@@ -258,6 +302,7 @@ export async function atenderTelegram({ request, env, db, fetchImpl = fetch }) {
       if (ACCIONES[codigo]) await botonBorrador({ env, db, cq, codigo, id, fetchImpl });
       else if (codigo === 'prm' || codigo === 'prc') await botonPR({ env, db, cq, codigo, id, fetchImpl });
       else if (codigo === 'vok' || codigo === 'vno') await botonVoz({ env, db, cq, codigo, id, fetchImpl });
+      else if (codigo === 'fca' || codigo === 'fcr') await botonFoto({ env, db, cq, codigo, id, fetchImpl });
       else await responderBoton(env.TELEGRAM_BOT_TOKEN, cq.id, 'Botón desconocido', fetchImpl);
     } else if (msg && /^\/pieza(@\S+)?(\s|$)/i.test(String(msg.text || ''))) {
       await pedirPieza({ env, db, msg, fetchImpl });
