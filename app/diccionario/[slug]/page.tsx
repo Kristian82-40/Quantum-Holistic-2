@@ -66,9 +66,19 @@ export default async function PlantaPage({ params }: { params: Promise<{ slug: s
           </div>
         </div>
         <div style={{ flex: '1 1 400px', minWidth: 0, display: 'flex', justifyContent: 'center' }}>
-          <div style={{ background: '#F6EFE4', borderRadius: '24px 24px 24px 140px', padding: 24, maxWidth: 480, width: '100%' }}>
-            <Foto src={p.imagen} alt={p.nombre_es} className="alta" style={{ height: 600, objectFit: 'contain' }} />
-          </div>
+          {/* data-qh-credito-foto: Kimiko solo aplica una foto de Commons si ve esta marca en producción (webhook.js). */}
+          <figure data-qh-credito-foto="v1" style={{ margin: 0, maxWidth: 480, width: '100%' }}>
+            <div style={{ background: '#F6EFE4', borderRadius: '24px 24px 24px 140px', padding: 24 }}>
+              <Foto src={p.imagen} alt={p.nombre_es} className="alta" style={{ height: 600, objectFit: 'contain' }} />
+            </div>
+            {p.credito && (
+              <figcaption style={{ marginTop: 12, fontSize: 14, lineHeight: 1.5, color: '#EDE3F7' }}>
+                Foto: {p.credito.autor} ·{' '}
+                {p.credito.licencia_url ? <a href={p.credito.licencia_url} rel="license noopener" target="_blank" style={{ color: 'inherit' }}>{p.credito.licencia}</a> : p.credito.licencia}
+                {p.credito.fuente_url && <> · <a href={p.credito.fuente_url} rel="noopener" target="_blank" style={{ color: 'inherit' }}>Wikimedia Commons</a></>}
+              </figcaption>
+            )}
+          </figure>
         </div>
       </section>
 
