@@ -80,14 +80,30 @@ export async function getPlantasWeb(): Promise<PlantaWeb[]> {
     .sort((a, b) => a.nombre_es.localeCompare(b.nombre_es, 'es'));
 }
 
-export async function getPlantaWeb(slug: string): Promise<(PlantaWeb & { fc: FichaCientifica | null; fm: FichaMistica | null }) | null> {
+/** Autor y licencia de una foto de Wikimedia Commons (5-dic-2026). */
+export interface CreditoFoto { autor: string; licencia: string; licencia_url: string | null; fuente_url: string | null }
+interface FilaCredito { image_cientifica_url: string | null; foto_autor: string | null; foto_licencia: string | null; foto_licencia_url: string | null; foto_fuente_url: string | null }
+const httpsOnull = (u: string | null) => (u && u.startsWith('https://') ? u : null);
+
+// Consulta aparte: si las columnas aún no existen (migración sin aplicar), la ficha sale igual, sin crédito.
+// Solo se enseña si la foto actual es de Commons (kimiko/plantas/commons/), para no atribuir otra foto por error.
+async function getCredito(get: NonNullable<ReturnType<typeof cliente>>, slug: string): Promise<CreditoFoto | null> {
+  const [c] = await get<FilaCredito>(`plants?select=image_cientifica_url,foto_autor,foto_licencia,foto_licencia_url,foto_fuente_url&slug=eq.${encodeURIComponent(slug)}&limit=1`);
+  if (!c?.foto_autor || !c.foto_licencia || !c.image_cientifica_url?.includes('/kimiko/plantas/commons/')) return null;
+  return { autor: c.foto_autor, licencia: c.foto_licencia, licencia_url: httpsOnull(c.foto_licencia_url), fuente_url: httpsOnull(c.foto_fuente_url) };
+}
+
+export async function getPlantaWeb(slug: string): Promise<(PlantaWeb & { fc: FichaCientifica | null; fm: FichaMistica | null; credito: CreditoFoto | null }) | null> {
   const get = cliente();
   if (!get) return null;
-  const [f] = await get<FilaPlanta>(`plants?select=${CAMPOS},ficha_cientifica,ficha_mistica&slug=eq.${encodeURIComponent(slug)}&limit=1`);
+  const [[f], credito] = await Promise.all([
+    get<FilaPlanta>(`plants?select=${CAMPOS},ficha_cientifica,ficha_mistica&slug=eq.${encodeURIComponent(slug)}&limit=1`),
+    getCredito(get, slug),
+  ]);
   const p = f ? aWeb(f) : null;
   if (!f || !p) return null;
   // Usos, precauciones y tradición solo con la ficha verificada por Kristian.
-  return { ...p, fc: p.completa ? f.ficha_cientifica ?? null : null, fm: p.completa ? f.ficha_mistica ?? null : null };
+  return { ...p, fc: p.completa ? f.ficha_cientifica ?? null : null, fm: p.completa ? f.ficha_mistica ?? null : null, credito };
 }
 
 export interface PostWeb { id: string; slug: string; title: string; excerpt: string; content: string; category: string | null; created_at: string; image_url: string | null }
