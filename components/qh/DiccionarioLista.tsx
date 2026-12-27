@@ -1,8 +1,11 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Foto from './Foto';
+import LienzoPlantas from './LienzoPlantas';
+import type { CanvasHandle } from './LienzoPlantas';
+import ListaNombres from './ListaNombres';
 
 export interface PlantaLista { slug: string; nombre: string; latin: string | null; cat: string | null; imagen: string | null; completa: boolean }
 
@@ -12,6 +15,9 @@ const sinAcentos = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
 export default function DiccionarioLista({ plantas }: { plantas: PlantaLista[] }) {
   const [cat, setCat] = useState<(typeof FILTROS)[number]>('Todas');
   const [q, setQ] = useState('');
+  // Diccionario v2 sobre main: lienzo infinito (por defecto) o tarjetas; buscador y filtros mandan en ambas vistas.
+  const [vista, setVista] = useState<'lienzo' | 'tarjetas'>('lienzo');
+  const lienzoRef = useRef<CanvasHandle>(null);
   const lista = useMemo(() => {
     const b = sinAcentos(q.trim());
     return plantas.filter((p) => (cat === 'Todas' || p.cat === cat)
@@ -39,8 +45,36 @@ export default function DiccionarioLista({ plantas }: { plantas: PlantaLista[] }
         </div>
       </section>
 
+      <section style={{ background: '#2A2342', padding: '0 64px 24px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between' }}>
+          <div role="group" aria-label="Vista del diccionario" style={{ display: 'flex', gap: 16 }}>
+            {(['lienzo', 'tarjetas'] as const).map((v) => (
+              <button key={v} type="button" onClick={() => setVista(v)} aria-pressed={vista === v} className="cut btn"
+                style={{ font: 'inherit', fontWeight: 600, fontSize: 16, padding: '12px 24px', border: 'none', background: vista === v ? '#FF8A75' : '#310D4F', color: vista === v ? '#1C1306' : '#F6EFE4' }}>
+                {v === 'lienzo' ? 'Ver como mosaico' : 'Ver como lista'}
+              </button>
+            ))}
+          </div>
+          {vista === 'lienzo' && (
+            <div role="group" aria-label="Zoom del lienzo" style={{ display: 'flex', gap: 8 }}>
+              <button type="button" onClick={() => lienzoRef.current?.zoomOut()} aria-label="Reducir zoom"
+                style={{ font: 'inherit', fontSize: 20, width: 48, height: 48, borderRadius: 999, border: '2px solid #5b4f7a', background: '#1C1306', color: '#F6EFE4', cursor: 'pointer' }}>−</button>
+              <button type="button" onClick={() => lienzoRef.current?.zoomIn()} aria-label="Aumentar zoom"
+                style={{ font: 'inherit', fontSize: 20, width: 48, height: 48, borderRadius: 999, border: '2px solid #5b4f7a', background: '#1C1306', color: '#F6EFE4', cursor: 'pointer' }}>+</button>
+            </div>
+          )}
+        </div>
+        <p aria-live="polite" style={{ margin: '16px 0 0', color: '#D9CDB4' }}>{lista.length} {lista.length === 1 ? 'planta' : 'plantas'}{vista === 'lienzo' ? ' · arrastra el lienzo para explorar' : ''}</p>
+      </section>
+
+      {vista === 'lienzo' && lista.some((p) => p.imagen) && (
+        <section style={{ background: '#2A2342', padding: '0 0 32px' }} aria-label="Lienzo de plantas">
+          <LienzoPlantas ref={lienzoRef} plants={lista.filter((p) => p.imagen)} />
+        </section>
+      )}
+
+      {vista === 'tarjetas' && (
       <section style={{ padding: 64 }}>
-        <p aria-live="polite" style={{ margin: '0 0 24px', color: '#D9CDB4' }}>{lista.length} {lista.length === 1 ? 'planta' : 'plantas'}</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 28 }}>
           {lista.map((p) => (
             <Link key={p.slug} href={`/diccionario/${p.slug}`} className="pc" style={{ display: 'block', background: '#F6EFE4', color: '#1C1306', borderRadius: '20px 20px 20px 80px', overflow: 'hidden' }}>
@@ -54,8 +88,20 @@ export default function DiccionarioLista({ plantas }: { plantas: PlantaLista[] }
             </Link>
           ))}
         </div>
-        {lista.length === 0 && <p style={{ margin: '24px 0', fontSize: 19, color: '#D9CDB4' }}>No hay plantas con ese nombre todavía.</p>}
       </section>
+      )}
+
+      {lista.length === 0 && (
+        <section style={{ padding: '0 64px 64px' }}>
+          <p style={{ margin: 0, fontSize: 19, color: '#D9CDB4' }}>No hay plantas con ese nombre todavía.</p>
+        </section>
+      )}
+
+      {lista.length > 0 && (
+        <section style={{ background: '#2A2342', padding: '48px 64px 64px' }}>
+          <ListaNombres plants={lista} />
+        </section>
+      )}
     </>
   );
 }
