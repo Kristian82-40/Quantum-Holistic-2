@@ -6,7 +6,7 @@ export const SITE_CONFIG = {
   description: 'Herbología y nutrición de kilómetro cero arraigadas en la sabiduría de la tierra.',
   email:       'hola@quantum-holistic.com', // correo del dominio, activo desde 20-nov-2026
   social: {
-    instagram: 'https://instagram.com/kris.biozen',
+    instagram: 'https://instagram.com/kris.quantumholistic',
     youtube:   'https://youtube.com/@quantumholistic',
   },
 } as const;
