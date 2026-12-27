@@ -4,12 +4,45 @@ import QhShell from '@/components/qh/Shell';
 import Foto from '@/components/qh/Foto';
 import DiccionarioHover from '@/components/qh/DiccionarioHover';
 import TarjetaPost from '@/components/qh/TarjetaPost';
+import FormularioCorreo from '@/components/qh/FormularioCorreo';
 import { getPlantasWeb, getPlantaWeb, getPostsWeb, fotoPost } from '@/lib/plantas-web';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Quantum Holistic — Diccionario de plantas medicinales',
+  title: 'Quantum Holistic — Te estamos cuidando',
+  description:
+    'Un espacio cómodo de cocina medicinal y plantas. Sabiduría ancestral y ciencia botánica, a tu ritmo. Aquí te estamos cuidando.',
+  alternates: {
+    canonical: 'https://quantum-holistic.com/',
+    languages: { es: 'https://quantum-holistic.com/' },
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'es_ES',
+    url: 'https://quantum-holistic.com/',
+    siteName: 'Quantum Holistic',
+    title: 'Quantum Holistic — Un ecosistema holístico',
+    description: 'La planta y la mesa te cuidan. Plantas medicinales, cocina de temporada KM0, tradición y ciencia.',
+    images: [{ url: '/images/og-default.jpg', width: 1059, height: 556 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Quantum Holistic — Un ecosistema holístico',
+    description: 'La planta y la mesa te cuidan. Sabiduría ancestral y ciencia botánica, sin promesas.',
+    images: ['/images/og-default.jpg'],
+  },
+  robots: { index: true, follow: true },
+};
+
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Quantum Holistic',
+  url: 'https://quantum-holistic.com/',
+  description: 'Ecosistema holístico de cocina medicinal y plantas en Vilanova i la Geltrú (Garraf).',
+  inLanguage: 'es',
+  sameAs: ['https://instagram.com/kris.quantumholistic'],
 };
 
 // Portada (docs/diseno-web-4-dic/Main.dc.html).
@@ -36,14 +69,44 @@ export default async function HomePage() {
 
   return (
     <QhShell cta>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
+      {/* SALAS DE LA WEB NUEVA */}
+      <section style={{ background: '#150F26', padding: '64px 64px 8px' }}>
+        <p style={etiqueta}>Las salas</p>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 16 }}>
+          {([
+            ['Diccionario de plantas', 'Cada planta, su nombre, su uso tradicional y su precaución.', '/diccionario'],
+            ['Blog', 'Notas breves del herbolario, sin prisa.', '/blog'],
+            ['Terapeutas', 'Profesionales del cuidado, cada uno en su rincón.', '/terapeutas'],
+            ['Talleres', 'Aprender la planta, el plato y el ritual en compañía.', '/talleres'],
+            ['Plantas madre', 'Las que alimentan, protegen y permanecen.', '/diccionario'],
+            ['Plantas ancestrales', 'Tradiciones que se hablan: Mediterráneo, China y la India.', '/diccionario'],
+            ['Plantas mágicas', 'Mágicas por el aroma, el gesto y la memoria.', '/diccionario'],
+            ['Libros', 'Clásicos del herbolario y guías en preparación.', '/blog'],
+            ['Quantum Pro', 'Quedarte cerca, mes a mes. Hoy, lista de espera.', '/#quantum-pro'],
+          ] as [string, string, string][]).map(([t, d, href]) => (
+            <Link key={t} href={href} className="cut card" style={{ background: '#2A2342', padding: 24, display: 'block' }}>
+              <h2 style={{ margin: '0 0 8px', fontSize: 24 }}>{t}</h2>
+              <p style={{ margin: 0, lineHeight: 1.5, color: '#E6DDF0' }}>{d}</p>
+            </Link>
+          ))}
+        </div>
+        <p style={{ margin: '24px 0 0', color: '#cfc6e0' }}>
+          Instagram:{' '}
+          <a href="https://instagram.com/kris.quantumholistic" target="_blank" rel="noopener noreferrer" style={{ color: '#FF8A75', textDecoration: 'underline' }}>
+            @kris.quantumholistic
+          </a>
+        </p>
+      </section>
+
       {/* HERO */}
       <section style={{ background: '#2A2342', padding: '40px 64px 96px', display: 'flex', flexWrap: 'wrap', gap: 48, alignItems: 'center' }}>
         <div style={{ flex: '1 1 480px', minWidth: 0 }}>
-          <p style={{ ...etiqueta, marginBottom: 16 }}>Plantas · Tradición · Ciencia</p>
-          <h1 style={{ margin: 0, fontSize: 76, lineHeight: 1.02 }}>La planta, reconocida <em style={{ color: '#FF8A75' }}>pieza a pieza</em></h1>
-          <p style={{ margin: '24px 0 36px', fontSize: 20, lineHeight: 1.55, maxWidth: 520, color: '#E6DDF0' }}>Un diccionario de plantas medicinales con sus rasgos propios, para que sepas inequívocamente cuál tienes delante. Sabiduría ancestral, mirada de hoy.</p>
+          <p style={{ ...etiqueta, marginBottom: 16 }}>KM0 · Plantas medicinales · Ayurveda</p>
+          <h1 style={{ margin: 0, fontSize: 76, lineHeight: 1.02 }}>Un <em style={{ color: '#FF8A75' }}>ecosistema holístico</em></h1>
+          <p style={{ margin: '24px 0 36px', fontSize: 20, lineHeight: 1.55, maxWidth: 520, color: '#E6DDF0' }}>Plantas, cocina de cercanía y manos que acompañan. Entra despacio: aquí nadie te vende nada. Sabiduría ancestral y ciencia botánica, sin promesas imposibles.</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
-            <Link href="/diccionario" className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '16px 32px' }}>Explorar el diccionario</Link>
+            <Link href="/diccionario" className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '16px 32px' }}>Pasear por el diccionario →</Link>
             <Link href="/blog" className="cut btn" style={{ border: '2px solid #F6EFE4', color: '#F6EFE4', padding: '14px 30px' }}>Leer el blog</Link>
           </div>
         </div>
@@ -133,7 +196,38 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* PANAL */}
+      
+      {/* QUANTUM PRO Y TERAPEUTAS: lista de espera por correo, sin cobro */}
+      <section id="quantum-pro" style={{ background: '#2A2342', padding: '96px 64px', display: 'flex', flexWrap: 'wrap', gap: 32 }}>
+        <div className="cut" style={{ flex: '1 1 400px', minWidth: 0, background: '#310D4F', padding: 48 }}>
+          <p style={etiqueta}>Lista de espera</p>
+          <h2 style={{ margin: '0 0 16px', fontSize: 40 }}>Apúntate a Quantum Pro</h2>
+          <p style={{ margin: '0 0 28px', lineHeight: 1.6, fontSize: 18, color: '#E6DDF0' }}>
+            Te avisamos cuando abra. Sin cobro ahora, sin compromiso.
+          </p>
+          <FormularioCorreo
+            asunto="Lista de espera Quantum Pro"
+            etiqueta="Déjanos tu correo y te cuidamos el sitio."
+            placeholder="Cuéntanos qué te gustaría encontrar (opcional)"
+            boton="Enviar por correo"
+          />
+        </div>
+        <div className="cut" style={{ flex: '1 1 400px', minWidth: 0, background: '#4A1B72', padding: 48 }}>
+          <p style={etiqueta}>Tu espacio en Quantum</p>
+          <h2 style={{ margin: '0 0 16px', fontSize: 40 }}>¿Eres terapeuta?</h2>
+          <p style={{ margin: '0 0 28px', lineHeight: 1.6, fontSize: 18, color: '#EDE3F7' }}>
+            Tu perfil y tu voz dentro de Quantum. Escríbenos y lo miramos contigo.
+          </p>
+          <FormularioCorreo
+            asunto="Espacio de terapeuta en Quantum"
+            etiqueta="Cuéntanos quién eres y cómo trabajas."
+            placeholder="Tu especialidad y tu ciudad"
+            boton="Enviar por correo"
+          />
+        </div>
+      </section>
+
+{/* PANAL */}
       <section style={{ background: '#1C1306', padding: '96px 64px' }}>
         <p style={etiqueta}>Mapa</p>
         <h2 style={h2}>Todo lo que hay en Quantum</h2>
