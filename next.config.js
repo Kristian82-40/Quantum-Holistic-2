@@ -18,6 +18,15 @@ const nextConfig = {
       { source: '/blog/km0-bristol-guia', destination: '/blog/', permanent: false },
     ];
   },
+  // Portada: web exacta hecha en Muse (artefacto quantum-holistic v20).
+  // El resto de rutas indexadas (/diccionario/, /blog/, etc.) no se tocan.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/exacta/' },
+      ],
+    };
+  },
 };
 
 module.exports = nextConfig;
