@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = supa ?? getPostBySlug(slug);
   if (!post) return {};
   const canonical = `/blog/${slug}`;
-  const imageUrl = supa?.image_url;
+  const imageUrl = supa?.image_url ?? getPostBySlug(slug)?.image_url;
   const ogImage = imageUrl?.startsWith('http') ? imageUrl : '/images/og-default.jpg';
   return {
     title: post.title,
@@ -47,10 +47,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const isAdmin = supa ? Boolean(await requireAdmin().catch(() => null)) : false;
 
   // La foto es la de la planta de la que habla el post (por su título). Si no habla de ninguna, la del post o el hueco.
-  const { planta, src: foto } = fotoPost({ title, image_url: supa?.image_url }, plantas);
+  const { planta, src: foto } = fotoPost({ title, image_url: supa?.image_url ?? estatico?.image_url }, plantas);
   const ficha = planta ? await getPlantaWeb(planta.slug) : null;
 
-  const imagenSeo = supa?.image_url?.startsWith('http') ? supa.image_url : `${SITE_URL}/images/og-default.jpg`;
+  const imagenSeo = (supa?.image_url ?? estatico?.image_url)?.startsWith('http') ? (supa?.image_url ?? estatico!.image_url!) : `${SITE_URL}/images/og-default.jpg`;
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Article', headline: title.slice(0, 110), description: excerpt, image: [imagenSeo],
     ...(supa ? { datePublished: supa.created_at } : {}), inLanguage: 'es', mainEntityOfPage: `${SITE_URL}/blog/${slug}`,

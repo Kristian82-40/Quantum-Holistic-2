@@ -18,6 +18,43 @@ export function cleanPostTitle(title: string): string {
 
 export const POSTS: Post[] = [
   {
+    slug:        '2026-12-28-laurel-laurus-nobilis-cuidar-la-cocina-de-invierno',
+    cat:         'Herbología',
+    title:       'Laurel (Laurus nobilis): cuidar la cocina de invierno, hoja a hoja',
+    excerpt:     'En diciembre el laurel sigue verde en el jardín mediterráneo. Una hoja basta para cuidar un guiso lento, sin prisas y sin promesas.',
+    date:        '28 dic 2026',
+    readingTime: '4 min',
+    image_url:   'https://upload.wikimedia.org/wikipedia/commons/6/63/Loureiro%2C_Laurus_nobilis.jpg',
+    content: `
+<p>Hay plantas que anuncian la estación. Y hay plantas que la sostienen en silencio. El laurel (<em>Laurus nobilis</em>) es de las segundas: en pleno invierno, cuando el huerto descansa, sus hojas siguen verdes, duras y aromáticas en los jardines del Mediterráneo.</p>
+<p>Cuidar también es esto. Mirar lo que ya está cerca. Usar poco. Usar bien.</p>
+
+<h2>Una hoja, no un puñado</h2>
+<p>La hoja de laurel se usa entera en sopas, legumbres y guisos lentos, y se retira antes de servir. Su aroma se libera despacio, con el calor y el tiempo. Por eso acompaña tan bien la cocina de invierno: lentejas, garbanzos, caldos de verduras de temporada, un arroz caldoso con alcachofa.</p>
+<p>No hace falta más. Una hoja para una olla familiar. Dos si la olla es grande. El exceso amarga el plato y no aporta nada.</p>
+
+<h2>En la mesa de temporada</h2>
+<p>Prueba sencilla, de proximidad: lentejas pardinas cocidas a fuego lento con puerro, zanahoria, apio, una hoja de laurel y un chorro de aceite de oliva virgen extra al final. Retira la hoja antes de servir. Siéntate. Come despacio.</p>
+<p>En la tradición mediterránea el laurel ha acompañado durante siglos este tipo de cocina casera. Lo contamos como legado cultural y culinario, sin promesas médicas ni diagnósticos.</p>
+
+<h2>Reconocerlo bien</h2>
+<p>El laurel verdadero tiene hojas lanceoladas, coriáceas, de borde a veces ondulado, verde oscuro y lustroso por el haz y más pálido por el envés. Al frotar una hoja, el aroma es claro e inconfundible.</p>
+<p>No lo confundas con otras plantas llamadas también «laurel»: el laurel-cerezo (<em>Prunus laurocerasus</em>) es tóxico y la adelfa (<em>Nerium oleander</em>) es extremadamente tóxica. Si no estás seguro de la planta, no la uses en cocina.</p>
+
+<h2>Precauciones</h2>
+<p>Usado como condimento, en pequeña cantidad y retirando la hoja, el laurel forma parte de la cocina tradicional. Aun así: no comas la hoja entera, porque es dura y puede dañar al tragarla. Evita el exceso y no ingieras aceite esencial de laurel.</p>
+<p>Si estás embarazada, das el pecho, tomas medicación o tienes alergia a plantas de la familia de las lauráceas, consulta antes con tu médico o farmacéutico. Si notas alguna reacción, suspende su uso y busca consejo profesional.</p>
+<p><em>Este artículo es divulgativo. No sustituye el consejo de un profesional sanitario.</em></p>
+
+<p><small>Fotografía: Gabriel Collares, «Loureiro, Laurus nobilis», Wikimedia Commons, licencia CC BY 4.0.</small></p>
+
+<h2>Seguir cuidando, juntos</h2>
+<p>Si quieres recibir las próximas piezas y formar parte de la comunidad que estamos cuidando, apúntate a la lista de espera por correo.</p>
+<p><a href="mailto:hola@quantum-holistic.com?subject=Quantum%20Pro">Apúntate a Quantum Pro</a></p>
+    `.trim(),
+  },
+
+  {
     slug:        'plantas-depurativas-temporada',
     cat:         'Depuración',
     title:       '5 plantas depurativas de temporada que puedes encontrar en tu mercado local',

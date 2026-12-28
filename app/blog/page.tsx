@@ -22,8 +22,11 @@ const etiqueta = { margin: '0 0 12px', fontSize: 14, letterSpacing: '.18em', tex
 // Lista del blog con el diseño 4-dic (rejilla de "Lo último del herbolario"). Solo posts con published = true.
 export default async function BlogPage() {
   const [supa, plantas] = await Promise.all([getPostsWeb(200), getPlantasWeb()]);
-  const posts = supa.length > 0
-    ? supa.map((p) => ({ ...fotoPost(p, plantas), slug: p.slug, title: p.title, excerpt: p.excerpt, cat: p.category }))
+  const deSupa = supa.map((p) => ({ ...fotoPost(p, plantas), slug: p.slug, title: p.title, excerpt: p.excerpt, cat: p.category }));
+  // Piezas diarias de Kimiko en el repo (slug con fecha): van primero, sin duplicar las de Supabase.
+  const deKimiko = POSTS.filter((p) => /^\d{4}-\d{2}-\d{2}-/.test(p.slug) && !supa.some((s) => s.slug === p.slug))
+    .map((p) => ({ ...fotoPost(p, plantas), slug: p.slug, title: p.title, excerpt: p.excerpt, cat: p.cat }));
+  const posts = supa.length > 0 ? [...deKimiko, ...deSupa]
     : POSTS.map((p) => ({ ...fotoPost(p, plantas), slug: p.slug, title: p.title, excerpt: p.excerpt, cat: p.cat }));
 
   return (
