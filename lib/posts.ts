@@ -6,6 +6,7 @@ export interface Post {
   date:        string;
   readingTime: string;
   content:     string; // HTML simple
+  image_url?:  string;
 }
 
 // Algunos registros de blog_posts en Supabase guardan el sufijo de marca ya
