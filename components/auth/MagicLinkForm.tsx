@@ -19,6 +19,9 @@ export default function MagicLinkForm({ mode, redirectPath = '/mi-espacio' }: Pr
   const [fullName, setFullName] = useState('');
   const [adult, setAdult] = useState(false);
   const [sent, setSent] = useState(false);
+  const [code, setCode] = useState('');
+  const [codeError, setCodeError] = useState('');
+  const [verifying, setVerifying] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -49,14 +52,68 @@ export default function MagicLinkForm({ mode, redirectPath = '/mi-espacio' }: Pr
     setLoading(false);
   };
 
+
+  // Código de un solo uso del mismo correo: entrar sin salir de este
+  // navegador (Safari, Chrome de Android o el que tenga), sin descargar
+  // ninguna app. Supabase incluye el código {{ .Token }} en la plantilla
+  // de correo junto al enlace; ver docs/mi-espacio.md.
+  const handleCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const token = code.replace(/\D/g, '');
+    if (token.length < 6) {
+      setCodeError('Escribe el código completo que te llegó por correo.');
+      return;
+    }
+    setVerifying(true);
+    setCodeError('');
+    const { error: verifyError } = await supabase.auth.verifyOtp({
+      email: email.trim(),
+      token,
+      type: 'email',
+    });
+    if (verifyError) {
+      setVerifying(false);
+      setCodeError('Ese código no vale o ya caducó. Pide uno nuevo y prueba otra vez.');
+      return;
+    }
+    window.location.href = safeNextPath(redirectPath);
+  };
+
   if (sent) {
     return (
       <div>
         <h2 style={{ ...s.title, fontSize: '26px' }}>Revisa tu correo</h2>
         <p style={{ fontSize: '15px', color: 'var(--text-muted)', lineHeight: 1.7 }}>
-          Si ese correo puede recibir mensajes, te hemos enviado un enlace de un solo uso.
-          Ábrelo para entrar: al confirmarlo se crea tu Mi espacio vacío, en lista de espera
-          de Quantum Pro. Si no llega en unos minutos, mira en spam y vuelve a pedirlo.
+          Si ese correo puede recibir mensajes, te hemos enviado un código y un enlace de
+          un solo uso. <strong>No necesitas descargar Chrome ni Google.</strong> Entra con
+          el navegador que ya tienes, en iPhone o Android: escribe aquí el código del correo
+          y entras sin salir de esta página. Al confirmarlo se crea tu Mi espacio vacío, en
+          lista de espera de Quantum Pro.
+        </p>
+        <form onSubmit={handleCode} style={{ marginTop: '20px' }}>
+          <div style={s.field}>
+            <label style={s.fieldLabel} htmlFor="ml-code">Código del correo</label>
+            <input
+              id="ml-code"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              placeholder="123456"
+              style={{ ...s.input, fontSize: '20px', letterSpacing: '0.3em', textAlign: 'center' }}
+            />
+          </div>
+          {codeError && <p style={s.error} role="alert">{codeError}</p>}
+          <button type="submit" disabled={verifying} style={s.btn}>
+            {verifying ? '...' : 'Entrar con el código'}
+          </button>
+        </form>
+        <p style={s.note}>
+          ¿Prefieres el enlace? Ábrelo con tu navegador de siempre. Si tu correo te ofrece
+          abrirlo con otra app y te pide descargarla, no hace falta: mantén pulsado el enlace,
+          cópialo y pégalo en la barra de tu navegador. Si no llega en unos minutos, mira en
+          spam y vuelve a pedirlo.
         </p>
       </div>
     );
@@ -104,10 +161,10 @@ export default function MagicLinkForm({ mode, redirectPath = '/mi-espacio' }: Pr
       {error && <p style={s.error}>{error}</p>}
 
       <button type="submit" disabled={loading} style={s.btn}>
-        {loading ? '...' : 'Enviarme el enlace de acceso'}
+        {loading ? '...' : 'Enviarme el código de acceso'}
       </button>
       <p style={s.note}>
-        Sin contraseña. El enlace es de un solo uso y caduca pronto.
+        Sin contraseña y sin descargar ninguna app: entra con el navegador que ya tienes, en iPhone o Android. El código es de un solo uso y caduca pronto.
         Tu espacio se activa solo con el código de un taller.
       </p>
     </form>

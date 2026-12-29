@@ -18,7 +18,7 @@ export default function LoginPage() {
         <p style={s.label}>Quantum Holistic</p>
         <h1 style={s.title}>Entrar a Mi espacio</h1>
         <p style={s.intro}>
-          Te enviamos un enlace de un solo uso a tu correo.
+          Te enviamos un código de un solo uso a tu correo. Sin descargar ninguna app: entra con el navegador que ya tienes, en iPhone o Android.
           Si es tu primera vez, se crea tu cuenta y tu Mi espacio vacío,
           en lista de espera de Quantum Pro.
         </p>
