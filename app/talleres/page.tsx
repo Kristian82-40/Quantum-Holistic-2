@@ -45,7 +45,7 @@ export default async function TalleresPage() {
             </div>
           ))}
           <div className="cut" style={{ background: '#FF8A75', color: '#1C1306', padding: 28 }}>
-            <p style={etiqueta}>Lista de espera</p><p className="serif" style={{ margin: 0, fontSize: 26 }}>Sin cobro por apuntarte</p>
+            <p style={etiqueta}>Lista de espera</p><p className="serif" style={{ margin: 0, fontSize: 26 }}>Te avisamos cuando abra</p>
           </div>
         </div>
       </section>
@@ -58,18 +58,32 @@ export default async function TalleresPage() {
       </section>
 
       <section id="presencial" style={{ background: '#1C1306', padding: '80px 64px' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'stretch' }}>
-          <div style={{ flex: '1 1 420px', minWidth: 0 }}>
-            <p style={{ ...etiqueta, margin: '0 0 12px', fontSize: 14, letterSpacing: '.18em', color: '#FF8A75' }}>Presencial · Vilanova i la Geltrú</p>
-            <h2 style={{ margin: '0 0 16px', fontSize: 48 }}>La farmaciola de l&apos;hort</h2>
-            <p style={{ margin: 0, fontSize: 19, lineHeight: 1.6, color: '#E8DDC8' }}>Remedios de huerta para casa: maceraciones, jarabes y aceites, explicados paso a paso.</p>
-          </div>
-          <div className="cut" style={{ flex: '1 1 340px', minWidth: 0, background: '#564A48', padding: 36, fontSize: 18, lineHeight: 1.8 }}>
-            <p style={{ margin: 0 }}><strong>Dónde:</strong> Casa del Mar, con Estudi 6</p>
-            <p style={{ margin: 0 }}><strong>Cuándo:</strong> miércoles, 18:00 a 19:30</p>
-            <p style={{ margin: 0 }}><strong>Última sesión:</strong> 9 de diciembre</p>
-          </div>
+        <p style={{ ...etiqueta, margin: '0 0 12px', fontSize: 14, letterSpacing: '.18em', color: '#FF8A75' }}>Presencial · Estudi 6 · Aula Mar</p>
+        <h2 style={{ margin: '0 0 16px', fontSize: 48 }}>Dos talleres aprobados</h2>
+        <p style={{ margin: '0 0 40px', fontSize: 19, lineHeight: 1.6, color: '#E8DDC8', maxWidth: 720 }}>Aprender cuidando: la planta, el cultivo y las manos. Sin prisas, con criterio y respeto por cada proceso.</p>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(320px,1fr))', gap: 28 }}>
+          <article className="cut" style={{ background: '#564A48', padding: 36, fontSize: 18, lineHeight: 1.65 }}>
+            <p style={{ ...etiqueta, color: '#FFB4A6' }}>Febrero · Marzo 2027</p>
+            <h3 style={{ margin: '0 0 16px', fontSize: 34, lineHeight: 1.15 }}>L&apos;alquímia dels sabors que nodreixen: maceracions i preparacions amb herbes medicinals</h3>
+            <p>Un recorrido cuidado por las maceraciones y preparaciones con hierbas: observar la planta, elegir bien, respetar los tiempos y conservar con sentido.</p>
+            <p>Aprenderemos a mirar antes de preparar. Qué parte se usa, cuándo, cómo se guarda y qué precauciones hay que tener.</p>
+            <p><strong>Cuándo:</strong> miércoles, del 17 de febrero al 17 de marzo de 2027, de 18:00 a 20:00.</p>
+            <p><strong>Formato:</strong> 5 sesiones · 10 horas.</p>
+            <p><strong>Dónde:</strong> Aula Mar, con Estudi 6.</p>
+            <p style={{ fontSize: 15 }}>Contenido divulgativo y de cocina. Sin diagnósticos ni promesas. Cada planta tiene precauciones e interacciones: siempre con tu médico.</p>
+          </article>
+          <article className="cut" style={{ background: '#564A48', padding: 36, fontSize: 18, lineHeight: 1.65 }}>
+            <p style={{ ...etiqueta, color: '#FFB4A6' }}>Febrero 2027</p>
+            <h3 style={{ margin: '0 0 16px', fontSize: 34, lineHeight: 1.15 }}>Eines digitals i IA per millorar cultius</h3>
+            <p>Herramientas digitales e inteligencia artificial al servicio del cultivo, sin perder el criterio de quien trabaja la tierra.</p>
+            <p>Veremos cómo observar, ordenar información y planificar mejor, contrastando siempre lo digital con la realidad de cada huerto.</p>
+            <p><strong>Cuándo:</strong> miércoles 3 y 10 de febrero de 2027, de 17:00 a 18:30.</p>
+            <p><strong>Formato:</strong> 2 sesiones · 4 horas.</p>
+            <p><strong>Dónde:</strong> Aula Mar, con Estudi 6.</p>
+            <p style={{ fontSize: 15 }}>La tecnología ayuda a decidir. No sustituye la experiencia, la observación ni el conocimiento del lugar.</p>
+          </article>
         </div>
+        <p style={{ margin: '32px 0 0', fontSize: 16, color: '#E8DDC8' }}>Inscripción y condiciones, según Estudi 6.</p>
       </section>
 
       <section id="plaza" style={{ background: '#2A2342', padding: '80px 64px' }}>
