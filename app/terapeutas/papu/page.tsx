@@ -14,11 +14,12 @@ export const metadata: Metadata = {
     description: 'Eco-chef medicinal, especialista en MTC, Ayurveda y nutrición herborista. Fundador de Quantum Holistic.',
     url: '/terapeutas/papu',
   },
+  robots: { index: false, follow: true }, // directorio cerrado: fuera de buscadores hasta abrirlo con datos reales
 };
 
-const CONSULT_EMAIL_SUBJECT = encodeURIComponent('Reserva de consulta con Papu — €65');
+const CONSULT_EMAIL_SUBJECT = encodeURIComponent('Lista de espera Quantum Holistic');
 const CONSULT_EMAIL_BODY = encodeURIComponent(
-  'Hola Papu,\n\nMe gustaría reservar una consulta (€65). Mi disponibilidad es...\n\nGracias.'
+  'Hola,\n\nMe gustaría apuntarme a la lista de espera.\n\nGracias.'
 );
 
 export default function TerapeutaPapuPage() {
@@ -38,33 +39,32 @@ export default function TerapeutaPapuPage() {
           <div className={styles.section}>
             <p className={styles.sectionLabel}>Enfoque</p>
             <p className={styles.body}>
-              Cocina medicinal km0, herbología aplicada y nutrición ortomolecular al servicio
-              del bienestar real. Formación en Medicina Tradicional China y Ayurveda, integrada
-              con la ciencia nutricional moderna para diseñar protocolos personalizados según
-              el dosha, el estado de salud y el ritmo estacional de cada persona.
+              Cocina medicinal km0 y herbología aplicada, cuidando la mesa de cada día.
+              Formación en Medicina Tradicional China y Ayurveda, con atención al ritmo
+              estacional y a la cocina de proximidad.
             </p>
           </div>
 
           <div className={styles.section}>
             <p className={styles.sectionLabel}>Áreas de trabajo</p>
             <div className={styles.tagList}>
-              {['Nutrición km0', 'Herbología clínica', 'MTC', 'Ayurveda', 'Detox estacional', 'Protocolos personalizados'].map((tag) => (
+              {['Nutrición km0', 'Herbología', 'MTC', 'Ayurveda', 'Cocina estacional'].map((tag) => (
                 <span key={tag} className={styles.tag}>{tag}</span>
               ))}
             </div>
           </div>
 
           <div className={styles.section}>
-            <p className={styles.sectionLabel}>Consulta individual</p>
+            <p className={styles.sectionLabel}>Lista de espera</p>
             <p className={styles.body}>
-              Sesión 1:1 para valorar tu estado actual y diseñar un protocolo de nutrición
-              y herbología adaptado a ti.
+              Todavía no hay consultas abiertas. Puedes apuntarte a la lista de espera
+              por correo, sin cobro y sin compromiso, y te avisamos cuando abramos.
             </p>
             <a
               className={styles.cta}
               href={`mailto:${SITE_CONFIG.email}?subject=${CONSULT_EMAIL_SUBJECT}&body=${CONSULT_EMAIL_BODY}`}
             >
-              Reservar consulta · €65
+              Apuntarme a la lista de espera
             </a>
           </div>
         </div>

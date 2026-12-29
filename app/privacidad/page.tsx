@@ -29,51 +29,47 @@ export default function PrivacidadPage() {
           <header className={styles.header}>
             <p className={styles.label}>Legal</p>
             <h1 className={styles.title}>Política de Privacidad</h1>
-            <p className={styles.updated}>Última actualización: noviembre 2026</p>
+            <p className={styles.updated}>Última actualización: diciembre 2026</p>
           </header>
 
           <div className={styles.content}>
             <h2>1. Responsable del tratamiento</h2>
             <p>
-              Quantum Holistic, gestionado por Kristian Troncoso, con sede en Barcelona, España.
+              Quantum Holistic, gestionado por Kristian Troncoso, desde Vilanova i la Geltrú (Garraf), España.
               Contacto: <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
             </p>
 
             <h2>2. Datos que recogemos</h2>
             <p>Recogemos únicamente los datos necesarios para prestarte el servicio:</p>
             <ul>
-              <li><strong>Correo electrónico:</strong> facilitado al registrarte, al dejarlo en el chat, al rellenar un formulario de regalo o descarga, o al suscribirte a Quantum Pro. Lo usamos para confirmaciones y comunicaciones del servicio.</li>
-              <li><strong>Dosha (opcional):</strong> indicado voluntariamente en tu perfil de cuenta (/cuenta). No es obligatorio y no se comparte con terceros.</li>
-              <li><strong>Datos de pago:</strong> gestionados íntegramente por Stripe. No almacenamos datos de tarjeta. Stripe puede recoger datos adicionales según su propia política.</li>
-              <li><strong>Datos técnicos:</strong> dirección IP, tipo de navegador y páginas visitadas, recogidos automáticamente para el funcionamiento del servicio.</li>
+              <li><strong>Correo electrónico y lo que nos escribas:</strong> cuando nos escribes a nuestro correo o te apuntas a la lista de espera. Lo usamos para responderte y, si nos lo pides, avisarte de novedades. La lista de espera es gratuita: no recogemos datos de pago.</li>
+              <li><strong>Datos técnicos:</strong> dirección IP, tipo de navegador y páginas visitadas, recogidos automáticamente para el funcionamiento del sitio.</li>
             </ul>
 
             <h2>3. Base legal del tratamiento</h2>
             <ul>
-              <li><strong>Ejecución de contrato:</strong> para gestionar tu suscripción Quantum Pro y prestarte el servicio.</li>
-              <li><strong>Consentimiento:</strong> para el envío de comunicaciones de novedades y marketing (puedes retirar el consentimiento en cualquier momento).</li>
+              <li><strong>Consentimiento:</strong> para responder a tu correo y enviarte avisos de la lista de espera o novedades (puedes retirar el consentimiento en cualquier momento escribiéndonos).</li>
               <li><strong>Interés legítimo:</strong> para el análisis técnico del rendimiento del servicio y la prevención del fraude.</li>
             </ul>
 
             <h2>4. Cómo usamos tus datos</h2>
             <ul>
-              <li>Gestionar tu suscripción, tu acceso y las comunicaciones del servicio.</li>
+              <li>Responder a tus mensajes y cuidar la lista de espera.</li>
               <li>Mejorar la calidad del servicio mediante análisis agregados y anónimos.</li>
-              <li>Cumplir con obligaciones legales y fiscales.</li>
+              <li>Cumplir con obligaciones legales.</li>
             </ul>
 
             <h2>5. Transferencias y terceros</h2>
             <ul>
-              <li><strong>Stripe:</strong> procesador de pagos. Datos transferidos bajo el marco EU-US Data Privacy Framework.</li>
-              <li><strong>Supabase:</strong> base de datos y lógica del servicio. Servidores en la Unión Europea.</li>
-              <li><strong>Resend:</strong> envío de emails transaccionales (confirmaciones de suscripción y avisos de pago). Consulta su política de privacidad en resend.com.</li>
+              <li><strong>Supabase:</strong> base de datos del contenido del sitio (diccionario y blog). Servidores en la Unión Europea.</li>
+              <li><strong>Resend:</strong> envío de correos del servicio. Consulta su política de privacidad en resend.com.</li>
               <li><strong>Vercel:</strong> alojamiento web y analítica de visitas anónima (Vercel Analytics). Los datos de analítica no incluyen información personal identificable.</li>
             </ul>
             <p>No vendemos, alquilamos ni cedemos tus datos a terceros con fines comerciales.</p>
 
             <h2>6. Conservación de datos</h2>
             <p>
-              Conservamos tus datos mientras tu cuenta esté activa o mientras sean necesarios para prestarte el servicio. Puedes pedir en cualquier momento que eliminemos tu perfil o tu email escribiendo a nuestro correo de contacto. Los datos de facturación se conservan 6 años (art. 30 del Código de Comercio), plazo que cubre los 4 años de prescripción tributaria (art. 66 de la Ley 58/2003).
+              Conservamos tu correo mientras estés en la lista de espera o mientras sea necesario para responderte. Puedes pedir en cualquier momento que lo eliminemos escribiendo a nuestro correo de contacto.
             </p>
 
             <h2>7. Tus derechos (RGPD)</h2>

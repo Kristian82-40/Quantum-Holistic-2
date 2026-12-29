@@ -21,10 +21,10 @@ export default function TerapeutasPage() {
       <section style={{ background: '#7E7041', color: '#17120A', padding: '80px 64px', display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'flex-start', justifyContent: 'space-between' }}>
         <div style={{ flex: '1 1 420px', minWidth: 0 }}>
           <h2 style={{ margin: '0 0 12px', fontSize: 44 }}>¿Eres terapeuta?</h2>
-          <p style={{ margin: 0, fontSize: 19, lineHeight: 1.6 }}>Únete a la red de Quantum Holistic y aparece en el directorio.</p>
+          <p style={{ margin: 0, fontSize: 19, lineHeight: 1.6 }}>Déjanos tu correo y te avisamos cuando abramos el directorio. Sin cobro y sin compromiso.</p>
         </div>
         <div style={{ flex: '1 1 420px', minWidth: 0 }}>
-          <FormularioMaqueta titulo="Quiero aparecer" boton="Quiero aparecer">
+          <FormularioMaqueta titulo="Lista de espera" boton="Quiero que me aviséis">
             <label style={{ display: 'flex', flexDirection: 'column', gap: 8, fontWeight: 500 }}>Nombre<input type="text" name="nombre" autoComplete="name" style={campo} /></label>
             <label style={{ display: 'flex', flexDirection: 'column', gap: 8, fontWeight: 500 }}>Correo electrónico<input type="email" name="correo" autoComplete="email" style={campo} /></label>
           </FormularioMaqueta>

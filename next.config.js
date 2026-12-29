@@ -12,10 +12,14 @@ const nextConfig = {
       },
     ],
   },
-  // El artículo de Bristol se retiró el 10-oct-2026: los enlaces antiguos van al blog
   async redirects() {
     return [
+      // El artículo de Bristol se retiró el 10-oct-2026: los enlaces antiguos van al blog
       { source: '/blog/km0-bristol-guia', destination: '/blog/', permanent: false },
+      // 29-dic-2026: mientras no se cobra, la ruta de producto de pago queda
+      // cerrada con redirección temporal (reversible) a la portada.
+      { source: '/producto/ritual-descanso', destination: '/', permanent: false },
+      { source: '/producto', destination: '/', permanent: false },
     ];
   },
   // Portada: web exacta hecha en Muse (artefacto quantum-holistic v20).

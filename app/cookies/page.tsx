@@ -29,7 +29,7 @@ export default function CookiesPage() {
           <header className={styles.header}>
             <p className={styles.label}>Legal</p>
             <h1 className={styles.title}>Política de Cookies</h1>
-            <p className={styles.updated}>Última actualización: abril 2026</p>
+            <p className={styles.updated}>Última actualización: diciembre 2026</p>
           </header>
 
           <div className={styles.content}>
@@ -45,13 +45,12 @@ export default function CookiesPage() {
               Esenciales para el funcionamiento del sitio. No pueden desactivarse. No recogen información personal identificable.
             </p>
             <ul>
-              <li><strong>__stripe_mid / __stripe_sid:</strong> generadas por Stripe para la seguridad del proceso de pago. Se eliminan al cerrar el navegador o tras 1 año.</li>
               <li><strong>Cookies de sesión de Next.js:</strong> necesarias para el funcionamiento del servidor. Duración: sesión.</li>
             </ul>
 
             <h3>Funcionales</h3>
             <p>
-              Permiten recordar tus preferencias (por ejemplo, el ciclo de facturación seleccionado en la sección de precios). No se comparten con terceros.
+              Permiten recordar tus preferencias de uso del sitio. No se comparten con terceros.
             </p>
             <ul>
               <li><strong>Preferencias de la interfaz:</strong> almacenadas en localStorage del navegador, no se transmiten a ningún servidor.</li>
@@ -70,10 +69,6 @@ export default function CookiesPage() {
             <h2>Cookies de terceros</h2>
             <ul>
               <li>
-                <strong>Stripe:</strong> cuando accedes al proceso de pago, Stripe puede establecer sus propias cookies para la detección de fraude y la gestión de sesiones. Consulta la{' '}
-                <a href="https://stripe.com/cookies-policy/legal" target="_blank" rel="noopener noreferrer">política de cookies de Stripe</a>.
-              </li>
-              <li>
                 <strong>Google Fonts:</strong> usamos fuentes alojadas en Google Fonts. Google puede establecer cookies técnicas. Consulta la{' '}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad de Google</a>.
               </li>
@@ -81,7 +76,7 @@ export default function CookiesPage() {
 
             <h2>Cómo controlar las cookies</h2>
             <p>
-              Puedes gestionar o eliminar las cookies desde la configuración de tu navegador. Ten en cuenta que deshabilitar ciertas cookies puede afectar al funcionamiento del sitio, especialmente en el proceso de pago.
+              Puedes gestionar o eliminar las cookies desde la configuración de tu navegador. Ten en cuenta que deshabilitar ciertas cookies puede afectar al funcionamiento del sitio.
             </p>
             <ul>
               <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Chrome</a></li>
