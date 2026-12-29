@@ -2,45 +2,48 @@
 
 import { useState } from 'react';
 import { supabase } from '@/lib/supabase-client';
+import { safeNextPath } from '@/lib/auth-redirect';
 
 type Props = {
   mode: 'login' | 'registro';
   redirectPath?: string;
 };
 
-export default function MagicLinkForm({ mode, redirectPath = '/cuenta' }: Props) {
-  const [email, setEmail]       = useState('');
+// Enlace mágico de un solo uso. Al confirmarse el correo se crea la cuenta
+// (si no existía) y Mi espacio vacío en lista de espera. Nadie elige rol:
+// toda alta nace como persona usuaria; terapeuta/admin solo los asigna
+// Kristian a mano en Supabase. La respuesta es siempre la misma, exista o
+// no el correo, para no enumerar cuentas.
+export default function MagicLinkForm({ mode, redirectPath = '/mi-espacio' }: Props) {
+  const [email, setEmail] = useState('');
   const [fullName, setFullName] = useState('');
-  const [role, setRole]         = useState<'user' | 'terapeuta'>('user');
-  const [sent, setSent]         = useState(false);
-  const [error, setError]       = useState('');
-  const [loading, setLoading]   = useState(false);
+  const [adult, setAdult] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!adult) {
+      setError('Mi espacio es solo para personas adultas. Marca la casilla para seguir.');
+      return;
+    }
     setLoading(true);
     setError('');
 
-    const emailRedirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectPath)}`;
+    const next = safeNextPath(redirectPath);
+    const emailRedirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
 
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
+    // No se muestra el error de Supabase: la respuesta no debe revelar si
+    // ese correo ya tenía cuenta o no.
+    await supabase.auth.signInWithOtp({
+      email: email.trim(),
       options: {
         emailRedirectTo,
-        shouldCreateUser: mode === 'registro',
-        ...(mode === 'registro' ? { data: { full_name: fullName, role } } : {}),
+        shouldCreateUser: true,
+        ...(fullName.trim() ? { data: { full_name: fullName.trim() } } : {}),
       },
     });
-
-    if (error) {
-      setError(
-        error.message.toLowerCase().includes('signups not allowed')
-          ? 'No existe una cuenta con ese email. Regístrate primero.'
-          : error.message
-      );
-      setLoading(false);
-      return;
-    }
 
     setSent(true);
     setLoading(false);
@@ -49,10 +52,11 @@ export default function MagicLinkForm({ mode, redirectPath = '/cuenta' }: Props)
   if (sent) {
     return (
       <div>
-        <h1 style={{ ...s.title, fontSize: '28px' }}>Revisa tu email</h1>
+        <h2 style={{ ...s.title, fontSize: '26px' }}>Revisa tu correo</h2>
         <p style={{ fontSize: '15px', color: 'var(--text-muted)', lineHeight: 1.7 }}>
-          Te hemos enviado un enlace mágico a <strong style={{ color: 'var(--text-primary)' }}>{email}</strong>.
-          Haz clic para {mode === 'registro' ? 'crear tu cuenta' : 'iniciar sesión'}. El enlace caduca en 1 hora.
+          Si ese correo puede recibir mensajes, te hemos enviado un enlace de un solo uso.
+          Ábrelo para entrar: al confirmarlo se crea tu Mi espacio vacío, en lista de espera
+          de Quantum Pro. Si no llega en unos minutos, mira en spam y vuelve a pedirlo.
         </p>
       </div>
     );
@@ -61,43 +65,23 @@ export default function MagicLinkForm({ mode, redirectPath = '/cuenta' }: Props)
   return (
     <form onSubmit={handleSubmit}>
       {mode === 'registro' && (
-        <>
-          <div style={s.field}>
-            <label style={s.fieldLabel}>Nombre</label>
-            <input
-              type="text"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              required
-              style={s.input}
-              autoComplete="name"
-            />
-          </div>
-          <div style={{ ...s.field, marginBottom: '24px' }}>
-            <label style={s.fieldLabel}>Soy</label>
-            <div style={s.roleToggle}>
-              <button
-                type="button"
-                onClick={() => setRole('user')}
-                style={{ ...s.roleBtn, ...(role === 'user' ? s.roleBtnActive : {}) }}
-              >
-                Cliente
-              </button>
-              <button
-                type="button"
-                onClick={() => setRole('terapeuta')}
-                style={{ ...s.roleBtn, ...(role === 'terapeuta' ? s.roleBtnActive : {}) }}
-              >
-                Terapeuta
-              </button>
-            </div>
-          </div>
-        </>
+        <div style={s.field}>
+          <label style={s.fieldLabel} htmlFor="ml-name">Nombre</label>
+          <input
+            id="ml-name"
+            type="text"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            style={s.input}
+            autoComplete="name"
+          />
+        </div>
       )}
 
-      <div style={{ ...s.field, marginBottom: 32 }}>
-        <label style={s.fieldLabel}>Email</label>
+      <div style={{ ...s.field, marginBottom: 20 }}>
+        <label style={s.fieldLabel} htmlFor="ml-email">Email</label>
         <input
+          id="ml-email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -107,11 +91,25 @@ export default function MagicLinkForm({ mode, redirectPath = '/cuenta' }: Props)
         />
       </div>
 
+      <label style={s.check}>
+        <input
+          type="checkbox"
+          checked={adult}
+          onChange={(e) => setAdult(e.target.checked)}
+          required
+        />
+        <span>Soy una persona adulta. Entiendo que aquí no se mandan datos de salud ni análisis clínicos.</span>
+      </label>
+
       {error && <p style={s.error}>{error}</p>}
 
       <button type="submit" disabled={loading} style={s.btn}>
-        {loading ? '...' : mode === 'registro' ? 'Enviarme el enlace' : 'Enviarme el enlace de acceso'}
+        {loading ? '...' : 'Enviarme el enlace de acceso'}
       </button>
+      <p style={s.note}>
+        Sin contraseña. El enlace es de un solo uso y caduca pronto.
+        Tu espacio se activa solo con el código de un taller.
+      </p>
     </form>
   );
 }
@@ -147,24 +145,15 @@ const s: Record<string, React.CSSProperties> = {
     boxSizing: 'border-box',
     fontFamily: 'var(--font-sans)',
   },
-  roleToggle: {
+  check: {
     display: 'flex',
-    gap: '8px',
-  },
-  roleBtn: {
-    flex: 1,
-    padding: '10px',
-    background: 'none',
-    border: '1px solid var(--border)',
-    color: 'var(--text-muted)',
-    fontFamily: 'var(--font-sans)',
+    gap: '10px',
+    alignItems: 'flex-start',
     fontSize: '13px',
+    lineHeight: 1.55,
+    color: 'var(--text-muted)',
+    marginBottom: '20px',
     cursor: 'pointer',
-  },
-  roleBtnActive: {
-    background: 'var(--sage)',
-    borderColor: 'var(--sage)',
-    color: '#fff',
   },
   error: {
     color: '#c0392b',
@@ -182,5 +171,12 @@ const s: Record<string, React.CSSProperties> = {
     fontSize: '13px',
     letterSpacing: '0.2em',
     textTransform: 'uppercase',
+  },
+  note: {
+    fontSize: '12.5px',
+    lineHeight: 1.6,
+    color: 'var(--text-muted)',
+    marginTop: '16px',
+    textAlign: 'center',
   },
 };
