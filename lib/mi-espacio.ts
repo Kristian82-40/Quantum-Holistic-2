@@ -13,6 +13,7 @@ export type MiEspacioState = {
   photos: { id: string; kind: string; status: string; created_at: string; signedUrl: string | null }[];
   notes: { id: string; body: string; created_at: string }[];
   photosReady: boolean;
+  theme: 'romantico' | 'joven' | 'claro';
 };
 
 // Estado de Mi espacio para la persona con sesión, autorizado en servidor
@@ -20,7 +21,7 @@ export type MiEspacioState = {
 export async function getMiEspacioState(): Promise<MiEspacioState> {
   const empty: MiEspacioState = {
     user: null, profile: null, status: 'pending', stage: 'inicio',
-    migrationMissing: false, photos: [], notes: [], photosReady: false,
+    migrationMissing: false, photos: [], notes: [], photosReady: false, theme: 'claro',
   };
 
   let supabase: Awaited<ReturnType<typeof getSupabaseServerClient>>;
@@ -50,17 +51,34 @@ export async function getMiEspacioState(): Promise<MiEspacioState> {
     return base;
   }
 
-  const { data: space, error: spaceError } = await supabase
+  // theme puede no existir si la migración del tema aún no está aplicada:
+  // se reintenta sin theme y el selector guarda en el teléfono. No se finge.
+  let space: { status: string; stage: string; theme?: string } | null = null;
+  let spaceError: unknown = null;
+  const conTema = await supabase
     .from('spaces')
-    .select('status, stage')
+    .select('status, stage, theme')
     .eq('user_id', user.id)
     .maybeSingle();
+  if (conTema.error) {
+    const sinTema = await supabase
+      .from('spaces')
+      .select('status, stage')
+      .eq('user_id', user.id)
+      .maybeSingle();
+    space = sinTema.data; spaceError = sinTema.error;
+  } else {
+    space = conTema.data;
+  }
   if (spaceError || !space) {
     base.migrationMissing = true;
     return base;
   }
   base.status = (space.status as SpaceStatus) ?? 'pending';
   base.stage = space.stage ?? 'inicio';
+  if (space.theme === 'romantico' || space.theme === 'joven' || space.theme === 'claro') {
+    base.theme = space.theme;
+  }
 
   if (base.status !== 'active') return base;
 

@@ -38,7 +38,7 @@ export default function SpaceNotes({ userId, notes }: { userId: string; notes: N
   return (
     <div>
       <form onSubmit={add}>
-        <label htmlFor="nota" style={{ display: 'block', fontSize: 15, marginBottom: 10, color: '#E6DDF0' }}>
+        <label htmlFor="nota" style={{ display: 'block', fontSize: 15, marginBottom: 10, color: 'var(--me-text)' }}>
           Tu siguiente paso, en tus palabras
         </label>
         <textarea
@@ -50,18 +50,18 @@ export default function SpaceNotes({ userId, notes }: { userId: string; notes: N
           placeholder="Esta semana pruebo… / La planta que quiero conocer es…"
           style={{
             width: '100%', boxSizing: 'border-box', padding: '14px 16px', fontSize: 16, lineHeight: 1.55,
-            background: '#1E1833', color: '#F6EFE4', border: '1px solid #574B7A', borderRadius: 4,
+            background: 'var(--me-input)', color: 'var(--me-text)', border: '1px solid var(--me-border)', borderRadius: 4,
           }}
         />
-        <p style={{ color: '#cfc6e0', fontSize: 14, lineHeight: 1.6, margin: '10px 0 14px' }}>
+        <p style={{ color: 'var(--me-muted)', fontSize: 14, lineHeight: 1.6, margin: '10px 0 14px' }}>
           No escribas datos de salud, diagnósticos ni análisis clínicos. Tu salud la llevas siempre con tu médico.
         </p>
-        {error && <p style={{ color: '#FFB4A2', fontSize: 15 }}>{error}</p>}
+        {error && <p style={{ color: 'var(--me-error)', fontSize: 15 }}>{error}</p>}
         <button
           type="submit"
           disabled={loading}
           className="cut btn"
-          style={{ background: '#FF8A75', color: '#1C1306', padding: '12px 26px', border: 'none', cursor: 'pointer', fontSize: 15 }}
+          style={{ background: 'var(--me-accent)', color: 'var(--me-accent-text)', padding: '12px 26px', border: 'none', cursor: 'pointer', fontSize: 15 }}
         >
           {loading ? '…' : 'Guardar nota'}
         </button>
@@ -70,14 +70,14 @@ export default function SpaceNotes({ userId, notes }: { userId: string; notes: N
       {notes.length > 0 && (
         <ul style={{ listStyle: 'none', padding: 0, margin: '28px 0 0', display: 'grid', gap: 14 }}>
           {notes.map((n) => (
-            <li key={n.id} style={{ background: '#241C3D', border: '1px solid #3D3260', borderRadius: 6, padding: '16px 18px' }}>
-              <p style={{ margin: '0 0 8px', fontSize: 16.5, lineHeight: 1.6, color: '#F6EFE4', whiteSpace: 'pre-wrap' }}>{n.body}</p>
-              <p style={{ margin: 0, fontSize: 13, color: '#A99CC4', display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+            <li key={n.id} style={{ background: 'var(--me-surface)', border: '1px solid var(--me-border)', borderRadius: 6, padding: '16px 18px' }}>
+              <p style={{ margin: '0 0 8px', fontSize: 16.5, lineHeight: 1.6, color: 'var(--me-text)', whiteSpace: 'pre-wrap' }}>{n.body}</p>
+              <p style={{ margin: 0, fontSize: 13, color: 'var(--me-muted)', display: 'flex', justifyContent: 'space-between', gap: 12 }}>
                 <span>{new Date(n.created_at).toLocaleDateString('es-ES')}</span>
                 <button
                   type="button"
                   onClick={() => remove(n.id)}
-                  style={{ background: 'none', border: 'none', color: '#FFB4A2', cursor: 'pointer', fontSize: 13, padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--me-error)', cursor: 'pointer', fontSize: 13, padding: 0 }}
                 >
                   Borrar nota
                 </button>

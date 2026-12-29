@@ -31,6 +31,8 @@ create table if not exists public.spaces (
   user_id uuid primary key references public.profiles (id) on delete cascade,
   status text not null default 'pending'
     check (status in ('pending', 'active', 'suspended')),
+  theme text not null default 'claro'
+    check (theme in ('romantico', 'joven', 'claro')),
   stage text not null default 'inicio'
     check (stage in ('inicio', 'plantas', 'cocina', 'habitos', 'siguiente')),
   source text not null default 'magic_link',

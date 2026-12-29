@@ -16,16 +16,16 @@ const NAV: { id: Exclude<Seccion, null> | 'elaboracion'; label: string; href: st
 
 export function QhHeader({ activa = null, cta = false }: { activa?: Seccion; cta?: boolean }) {
   return (
-    <header style={{ background: '#2A2342', color: '#F6EFE4', display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between', padding: '20px 64px' }}>
+    <header style={{ background: '#2B3A2C', color: '#F6EFE4', display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between', padding: '20px 64px' }}>
       <Link href="/" className="serif" style={{ fontSize: 24, fontWeight: 600, color: '#F6EFE4' }}>Quantum Holistic</Link>
       <nav className="nav" aria-label="Navegación principal" style={{ display: 'flex', flexWrap: 'wrap', gap: 28, fontSize: 16, fontWeight: 500 }}>
         {NAV.map((n) => (
           <Link key={n.id} href={n.href} aria-current={n.id === activa ? 'page' : undefined}
-            style={n.id === activa ? { color: '#FF8A75' } : undefined}>{n.label}</Link>
+            style={n.id === activa ? { color: '#E8B34B' } : undefined}>{n.label}</Link>
         ))}
       </nav>
       {cta && (
-        <Link href="/diccionario" className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '12px 24px' }}>Entrar al diccionario</Link>
+        <Link href="/diccionario" className="cut btn" style={{ background: '#C98A2D', color: '#1C1306', padding: '12px 24px' }}>Entrar al diccionario</Link>
       )}
     </header>
   );
@@ -42,7 +42,7 @@ const REDES: { label: string; href: string | null; icono: React.ReactNode }[] = 
 
 export function QhFooter() {
   return (
-    <footer style={{ background: '#150F26', color: '#F6EFE4', padding: '48px 64px', display: 'flex', flexWrap: 'wrap', gap: 24, justifyContent: 'space-between', alignItems: 'center' }}>
+    <footer style={{ background: '#1E2A20', color: '#F6EFE4', padding: '48px 64px', display: 'flex', flexWrap: 'wrap', gap: 24, justifyContent: 'space-between', alignItems: 'center' }}>
       <Link href="/" className="serif" style={{ fontSize: 22, color: '#F6EFE4' }}>Quantum Holistic</Link>
       <nav aria-label="Redes" style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
         {REDES.map((r) => {
@@ -56,7 +56,7 @@ export function QhFooter() {
   );
 }
 
-export default function QhShell({ children, activa = null, cta = false, fondo = '#2A2342', color }: {
+export default function QhShell({ children, activa = null, cta = false, fondo = '#2B3A2C', color }: {
   children: React.ReactNode; activa?: Seccion; cta?: boolean; fondo?: string; color?: string;
 }) {
   return (
