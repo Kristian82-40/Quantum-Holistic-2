@@ -24,6 +24,7 @@ const TEMAS: { id: TemaEspacio; nombre: string; texto: string; colores: string[]
 ];
 
 const CLAVE = 'qh-mi-espacio-tema';
+const CLAVE_AVISO = 'qh-mi-espacio-personalizar-preguntado';
 const esTema = (v: string | null): v is TemaEspacio =>
   v === 'romantico' || v === 'joven' || v === 'claro';
 
@@ -36,19 +37,26 @@ export default function ThemePicker({ inicial = 'claro', conSesion = false }: {
   inicial?: TemaEspacio; conSesion?: boolean;
 }) {
   const [tema, setTema] = useState<TemaEspacio>(inicial);
+  const [preguntar, setPreguntar] = useState(false);
 
   useEffect(() => {
     let guardado: string | null = null;
     try { guardado = window.localStorage.getItem(CLAVE); } catch { /* sin almacenamiento */ }
     const elegido = esTema(guardado) ? guardado : inicial;
+    let preguntado = true;
+    try { preguntado = window.localStorage.getItem(CLAVE_AVISO) === '1'; } catch { /* sin almacenamiento */ }
+    // Aviso una sola vez por dispositivo, al entrar tras el correo.
+    // Si ya eligió tema antes, no se le vuelve a molestar.
+    setPreguntar(conSesion && !preguntado && !esTema(guardado));
     setTema(elegido);
     document.querySelector('.qh-espacio')?.setAttribute('data-tema', elegido);
-  }, [inicial]);
+  }, [inicial, conSesion]);
 
   const elegir = (nuevo: TemaEspacio) => {
     setTema(nuevo);
     document.querySelector('.qh-espacio')?.setAttribute('data-tema', nuevo);
-    try { window.localStorage.setItem(CLAVE, nuevo); } catch { /* sin almacenamiento */ }
+    try { window.localStorage.setItem(CLAVE, nuevo); window.localStorage.setItem(CLAVE_AVISO, '1'); } catch { /* sin almacenamiento */ }
+    setPreguntar(false);
     if (conSesion) {
       // Best-effort: si la migración del tema aún no está aplicada,
       // la elección sigue guardada en este teléfono.
@@ -56,9 +64,26 @@ export default function ThemePicker({ inicial = 'claro', conSesion = false }: {
     }
   };
 
+  const responderSi = () => {
+    try { window.localStorage.setItem(CLAVE_AVISO, '1'); } catch { /* sin almacenamiento */ }
+    setPreguntar(false);
+    document.getElementById('elige-tu-tema')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const responderNo = () => elegir('claro');
+
   return (
     <div>
-      <h2 style={{ margin: '40px 0 6px', fontSize: 30, lineHeight: 1.2 }}>Elige tu tema</h2>
+      {preguntar && (
+        <div className="me-aviso-personalizar" role="region" aria-label="Personalizar tu espacio">
+          <strong>¿Quieres personalizar tu espacio?</strong>
+          <p>Si quieres, elige uno de tres temas: Romántico, Joven o Claro. Si no, te dejamos el Claro, limpio y estándar. Podrás cambiarlo cuando quieras más abajo.</p>
+          <div className="me-aviso-botones">
+            <button type="button" className="me-aviso-si" onClick={responderSi}>Sí, quiero elegir</button>
+            <button type="button" className="me-aviso-no" onClick={responderNo}>No, déjalo estándar</button>
+          </div>
+        </div>
+      )}
+      <h2 id="elige-tu-tema" style={{ margin: '40px 0 6px', fontSize: 30, lineHeight: 1.2 }}>Elige tu tema</h2>
       <p style={{ margin: '0 0 4px', fontSize: 17.5, lineHeight: 1.65, color: 'var(--me-muted)', maxWidth: 720 }}>
         Este espacio es tuyo. Ponle tu toque: elige cómo quieres verlo y
         se queda así para ti. Puedes cambiarlo cuando quieras.
