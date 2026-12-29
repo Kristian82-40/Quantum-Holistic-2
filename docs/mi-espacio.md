@@ -93,3 +93,26 @@ La elección se guarda en el teléfono al momento y, con sesión y la
 migración `20261229220000_mi_espacio_tema.sql` aplicada, también en
 `spaces.theme` vía RPC `set_my_theme` (solo el propio). Hasta
 aplicarla no se finge: manda lo guardado en el teléfono.
+
+
+## Entrar sin descargar apps (código por correo)
+
+El formulario acepta el código de un solo uso del correo (`verifyOtp`,
+tipo `email`) además del enlace: la persona entra sin salir de su
+navegador, en iPhone o Android, sin descargar Chrome ni Google. Si su
+correo insiste en abrir el enlace con otra app, la página le dice que
+mantenga pulsado el enlace, lo copie y lo pegue en su navegador.
+
+**Pendiente en Supabase (una vez):** la plantilla de correo Magic Link
+debe incluir el código junto al enlace, p. ej. «Tu código es
+{{ .Token }}» además de `{{ .ConfirmationURL }}`. Sin eso, el correo
+solo trae enlace y el código no llegará. Authentication → Email
+Templates → Magic Link.
+
+## Ligero: poca conexión, móviles modestos
+
+Pensado también para gente en Argentina, África o zonas con mala
+conexión: sin descargas de apps, sin imágenes pesadas en Mi espacio,
+efectos solo suaves y apagados con «reducir movimiento» o ahorro de
+datos (`prefers-reduced-data`). El código por correo evita depender de
+abrir enlaces con otra app.

@@ -69,3 +69,9 @@
 .me-aviso-si{background:var(--me-accent);color:var(--me-accent-text);border:2px solid var(--me-accent)}
 .me-aviso-no{background:transparent;color:var(--me-text);border:2px solid var(--me-border)}
 @media (prefers-reduced-motion:reduce){.me-aviso-botones button:hover{transform:none}}
+
+/* Ligero para poca conexión y móviles modestos (Argentina, África,
+   zonas rurales): sin efectos pesados si la persona ahorra datos. */
+@media (prefers-reduced-data: reduce){
+  .qh-espacio,.qh-espacio *{transition:none!important;animation:none!important;background-image:none!important}
+}

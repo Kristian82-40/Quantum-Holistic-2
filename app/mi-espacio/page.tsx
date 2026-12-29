@@ -45,7 +45,7 @@ export default async function MiEspacioPage() {
           <>
             <p style={lead}>Un lugar privado dentro de Quantum para tu proceso por etapas.</p>
             <p style={body}>
-              Entra con tu correo: te enviamos un enlace de un solo uso y, al confirmarlo,
+              Entra con tu correo: te enviamos un código de un solo uso y, al confirmarlo aquí mismo, sin descargar ninguna app y con el navegador que ya tienes,
               se crea tu Mi espacio vacío, en lista de espera de Quantum Pro.
             </p>
             <p style={body}>
