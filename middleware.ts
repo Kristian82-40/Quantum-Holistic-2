@@ -1,7 +1,11 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { safeNextPath } from '@/lib/auth-redirect';
 
+// Refresca la sesión en las rutas con cuenta y protege terapeuta/admin.
+// /mi-espacio no redirige: sin sesión muestra el enlace mágico en la propia
+// página; con sesión, el servidor autoriza con getUser() antes de enseñar nada.
 export async function middleware(req: NextRequest) {
   const res = NextResponse.next();
 
@@ -23,26 +27,28 @@ export async function middleware(req: NextRequest) {
     }
   );
 
-  const { data: { session } } = await supabase.auth.getSession();
   const { pathname } = req.nextUrl;
-
   const needsAuth = ['/cuenta', '/terapeuta', '/admin'].some(
-    (p) => pathname.startsWith(p)
+    (p) => pathname === p || pathname.startsWith(`${p}/`)
   );
 
-  if (needsAuth && !session) {
+  // getUser() valida el token contra Supabase; getSession() solo lee la cookie.
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (needsAuth && !user) {
     const url = req.nextUrl.clone();
     url.pathname = '/login';
-    url.searchParams.set('redirect', pathname);
+    url.search = '';
+    url.searchParams.set('redirect', safeNextPath(pathname));
     return NextResponse.redirect(url);
   }
 
-  if (session && needsAuth) {
+  if (user && needsAuth) {
     const { data: profile } = await supabase
       .from('profiles')
       .select('role')
-      .eq('id', session.user.id)
-      .single();
+      .eq('id', user.id)
+      .maybeSingle();
 
     const role = profile?.role ?? 'user';
 
@@ -58,5 +64,12 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/cuenta/:path*', '/terapeuta/:path*', '/admin/:path*'],
+  matcher: [
+    '/cuenta/:path*',
+    '/terapeuta/:path*',
+    '/admin/:path*',
+    '/mi-espacio/:path*',
+    '/login',
+    '/registro',
+  ],
 };
