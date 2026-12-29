@@ -116,3 +116,10 @@ conexión: sin descargas de apps, sin imágenes pesadas en Mi espacio,
 efectos solo suaves y apagados con «reducir movimiento» o ahorro de
 datos (`prefers-reduced-data`). El código por correo evita depender de
 abrir enlaces con otra app.
+
+## Captcha Turnstile (2026-12-29)
+Widget Cloudflare Turnstile gratis creado para quantum-holistic.com (Managed).
+Site key pública integrada en MagicLinkForm; captchaToken viaja en signInWithOtp.
+PENDIENTE activar secret en Supabase Auth > Bot and Abuse Protection > Turnstile,
+copiando la secret key desde el panel Cloudflare sin pasarla por chat ni repo.
+Orden seguro: primero este despliegue, después activar Supabase y probar correo/código.
