@@ -3,7 +3,7 @@ import { fraunces, inter } from './fonts';
 import { SITE_CONFIG } from '@/lib/config';
 import './qh.css';
 
-type Seccion = 'diccionario' | 'blog' | 'terapeutas' | 'talleres' | null;
+type Seccion = 'diccionario' | 'blog' | 'terapeutas' | 'talleres' | 'mi-espacio' | null;
 
 const NAV: { id: Exclude<Seccion, null> | 'elaboracion'; label: string; href: string }[] = [
   { id: 'diccionario', label: 'Diccionario', href: '/diccionario' },
@@ -11,6 +11,7 @@ const NAV: { id: Exclude<Seccion, null> | 'elaboracion'; label: string; href: st
   { id: 'blog', label: 'Blog', href: '/blog' },
   { id: 'terapeutas', label: 'Terapeutas', href: '/terapeutas' },
   { id: 'talleres', label: 'Talleres', href: '/talleres' },
+  { id: 'mi-espacio', label: 'Mi espacio', href: '/mi-espacio' },
 ];
 
 export function QhHeader({ activa = null, cta = false }: { activa?: Seccion; cta?: boolean }) {
