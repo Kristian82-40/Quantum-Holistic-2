@@ -10,12 +10,13 @@ export const metadata: Metadata = {
   title: 'Talleres en directo',
   description: 'Introducción a la Cocina Medicinal, online y en directo, y talleres presenciales en Vilanova i la Geltrú.',
   alternates: { canonical: '/talleres' },
+  robots: { index: false, follow: true }, // sin fechas ni precio cerrados: fuera de buscadores hasta tener datos reales
 };
 
 const etiqueta = { margin: '0 0 6px', fontSize: 13, letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 600 } as const;
 const campo = { font: 'inherit', padding: '14px 18px', borderRadius: 14, border: '2px solid #5b4f7a', background: '#1C1306', color: '#F6EFE4' } as const;
 
-// Talleres (docs/diseno-web-4-dic/Talleres.dc.html). Precio y fechas quedan como hueco hasta que Kristian los dé.
+// Talleres (docs/diseno-web-4-dic/Talleres.dc.html). Sin precio ni fechas publicados hasta que Kristian los dé: lista de espera gratuita.
 // El formulario es solo maqueta: no envía datos (falta el aviso de privacidad).
 export default async function TalleresPage() {
   const jengibre = await getPlantaWeb('jengibre');
@@ -27,7 +28,7 @@ export default async function TalleresPage() {
           <h1 style={{ margin: '0 0 20px', fontSize: 72, lineHeight: 1 }}>Introducción a la Cocina Medicinal</h1>
           <p style={{ margin: '0 0 32px', fontSize: 20, lineHeight: 1.6, maxWidth: 560, color: '#E6DDF0' }}>Prepararnos para el invierno: cocina para mineralizar, descongestionar y desinflamar. Ayurveda, medicina china y cocina energética, siempre con mucho sabor.</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
-            <a href="#plaza" className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '16px 32px' }}>Reservar plaza</a>
+            <a href="#plaza" className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '16px 32px' }}>Apuntarme a la lista</a>
             <a href="#presencial" className="cut btn" style={{ border: '2px solid #F6EFE4', padding: '14px 30px' }}>Taller presencial</a>
           </div>
         </div>
@@ -44,22 +45,16 @@ export default async function TalleresPage() {
             </div>
           ))}
           <div className="cut" style={{ background: '#FF8A75', color: '#1C1306', padding: 28 }}>
-            <p style={etiqueta}>Precio</p><p className="serif" style={{ margin: 0, fontSize: 26 }}>[PRECIO] € · 10 primeras plazas gratis</p>
+            <p style={etiqueta}>Lista de espera</p><p className="serif" style={{ margin: 0, fontSize: 26 }}>Sin cobro por apuntarte</p>
           </div>
         </div>
       </section>
 
       <section style={{ background: '#7E7041', color: '#17120A', padding: '80px 64px' }}>
         <h2 style={{ margin: '0 0 36px', fontSize: 48 }}>Las cuatro sesiones</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 20 }}>
-          {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="cut" style={{ background: '#F6EFE4', padding: 30 }}>
-              <p className="serif" style={{ margin: '0 0 8px', fontSize: 40, color: '#B23A27' }}>{n}</p>
-              <p style={{ margin: '0 0 6px', fontWeight: 600 }}>[FECHA]</p>
-              <p className="serif" style={{ margin: 0, fontSize: 22 }}>[Tema de la sesión]</p>
-            </div>
-          ))}
-        </div>
+        <p style={{ margin: 0, fontSize: 19, lineHeight: 1.6, maxWidth: 640 }}>
+          Estamos cuidando el programa. Las fechas y el tema de cada sesión se anunciarán aquí y por correo a la lista de espera, cuando estén cerrados.
+        </p>
       </section>
 
       <section id="presencial" style={{ background: '#1C1306', padding: '80px 64px' }}>
@@ -78,7 +73,7 @@ export default async function TalleresPage() {
       </section>
 
       <section id="plaza" style={{ background: '#2A2342', padding: '80px 64px' }}>
-        <FormularioMaqueta titulo="Reserva tu plaza" boton="Quiero mi plaza">
+        <FormularioMaqueta titulo="Lista de espera" boton="Quiero que me aviséis">
           <label style={{ display: 'flex', flexDirection: 'column', gap: 8, fontWeight: 500 }}>Nombre<input type="text" name="nombre" autoComplete="name" style={campo} /></label>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 8, fontWeight: 500 }}>Correo electrónico<input type="email" name="correo" autoComplete="email" style={campo} /></label>
           <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.5, color: '#E6DDF0' }}><input type="checkbox" style={{ width: 20, height: 20, marginTop: 2 }} />Acepto la política de privacidad y recibir información del taller.</label>

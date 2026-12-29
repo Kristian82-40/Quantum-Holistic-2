@@ -29,22 +29,22 @@ export default function TerminosPage() {
           <header className={styles.header}>
             <p className={styles.label}>Legal</p>
             <h1 className={styles.title}>Términos y Condiciones</h1>
-            <p className={styles.updated}>Última actualización: abril 2026</p>
+            <p className={styles.updated}>Última actualización: diciembre 2026</p>
           </header>
 
           <div className={styles.content}>
             <h2>1. Aceptación</h2>
             <p>
-              Al acceder a quantum-holistic.com o contratar cualquiera de nuestros servicios, aceptas estos Términos y Condiciones en su totalidad. Si no estás de acuerdo con alguna parte, te pedimos que no uses el servicio.
+              Al acceder a quantum-holistic.com aceptas estos Términos y Condiciones. Si no estás de acuerdo con alguna parte, te pedimos que no uses el sitio.
             </p>
 
             <h2>2. El servicio</h2>
             <p>
-              Quantum Holistic ofrece servicios de bienestar holístico, nutrición km0 y herbología. El servicio incluye:
+              Quantum Holistic es un espacio de cocina medicinal y plantas, desde Vilanova i la Geltrú (Garraf), España. Hoy incluye:
             </p>
             <ul>
-              <li><strong>Plan Freemium:</strong> chat holístico (5 mensajes/día), acceso al diccionario de plantas medicinales y al blog. Gratuito, sin tarjeta requerida.</li>
-              <li><strong>Quantum Pro (próximamente):</strong> sesión 1:1 con el especialista (65 €, aparte), protocolo depurativo mensual y guías PDF descargables. En desarrollo — acceso próximamente.</li>
+              <li><strong>Contenido abierto y gratuito:</strong> diccionario de plantas medicinales y blog.</li>
+              <li><strong>Quantum Pro (próximamente):</strong> todavía no está abierto. Puedes apuntarte a la lista de espera por correo, sin cobro y sin compromiso.</li>
             </ul>
 
             <h2>3. Naturaleza del servicio — aviso importante</h2>
@@ -55,25 +55,19 @@ export default function TerminosPage() {
               Consulta siempre a un profesional sanitario cualificado antes de realizar cambios significativos en tu dieta, especialmente si tienes condiciones médicas preexistentes, estás embarazada, en período de lactancia o tomas medicación.
             </p>
 
-            <h2>4. Suscripción Quantum Pro</h2>
-            <h3>Facturación</h3>
+            <h2>4. Lista de espera, sin cobro</h2>
             <p>
-              Las suscripciones se facturan de forma recurrente (mensual o anual) a través de Stripe. El cargo se realiza al inicio de cada período de facturación. Los precios incluyen IVA cuando corresponda.
+              Ahora mismo no se cobra nada en esta web: no hay suscripción abierta ni pago en línea. Apuntarte a la lista de espera es gratuito y no te compromete a nada; solo nos permite avisarte por correo cuando algo abra. Si en el futuro se ofrece un servicio de pago, sus condiciones se publicarán antes de que puedas contratarlo, y nada se te cobrará sin tu aceptación expresa.
             </p>
-            <h3>Cancelación</h3>
             <p>
-              Puedes cancelar tu suscripción en cualquier momento escribiendo a{' '}
-              <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>. La cancelación tiene efecto al final del período de facturación en curso. No se realizan reembolsos por el período no consumido.
-            </p>
-            <h3>Derecho de desistimiento</h3>
-            <p>
-              Si eres residente en el Reino Unido o la UE, tienes derecho a desistir del contrato en un plazo de 14 días naturales desde la contratación, sin necesidad de justificación. Para ejercer este derecho, contáctanos antes de que transcurra ese plazo.
+              Para salir de la lista de espera, escríbenos a{' '}
+              <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a> y te retiramos.
             </p>
 
             <h2>5. Uso aceptable</h2>
             <p>Al usar el servicio, te comprometes a:</p>
             <ul>
-              <li>No compartir acceso a tu cuenta Quantum Pro con terceros.</li>
+              <li>No hacer un uso que dañe el sitio o a otras personas que lo visitan.</li>
               <li>No reproducir ni distribuir el contenido personalizado sin autorización expresa.</li>
               <li>No usar el servicio para fines ilegales, fraudulentos o que perjudiquen a otros usuarios.</li>
             </ul>
@@ -88,12 +82,11 @@ export default function TerminosPage() {
               Quantum Holistic no será responsable de daños directos, indirectos, incidentales o consecuentes derivados del uso o la imposibilidad de uso del servicio, en la medida en que la ley aplicable lo permita.
             </p>
             <p>
-              La responsabilidad total de Quantum Holistic frente a un usuario no superará el importe pagado por dicho usuario en los 12 meses anteriores al hecho que origine la reclamación.
             </p>
 
             <h2>8. Modificaciones del servicio</h2>
             <p>
-              Nos reservamos el derecho de modificar o discontinuar el servicio, total o parcialmente, con un preaviso razonable. En caso de cambios sustanciales en las condiciones de una suscripción activa, notificaremos por email con al menos 30 días de antelación.
+              Podemos modificar o discontinuar partes del sitio con un preaviso razonable. Si cambia algo importante para las personas de la lista de espera, lo avisaremos por correo.
             </p>
 
             <h2>9. Ley aplicable</h2>

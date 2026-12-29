@@ -23,6 +23,7 @@ const FOOTER_COLS = [
   {
     heading: 'Legal',
     links: [
+      { label: 'Aviso legal', href: '/legal' },
       { label: 'Privacidad', href: '/privacidad' },
       { label: 'Términos',   href: '/terminos' },
       { label: 'Cookies',    href: '/cookies' },
@@ -58,7 +59,7 @@ export default function Footer() {
       </div>
 
       <div className={`container ${styles.bottom}`}>
-        <span>© {new Date().getFullYear()} Quantum Holistic · Barcelona, España</span>
+        <span>© {new Date().getFullYear()} Quantum Holistic · Vilanova i la Geltrú, España</span>
         <div className={styles.social}>
           <a href={SITE_CONFIG.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={`mailto:${SITE_CONFIG.email}`}>Newsletter</a>
