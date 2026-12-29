@@ -19,6 +19,44 @@ export function cleanPostTitle(title: string): string {
 
 export const POSTS: Post[] = [
   {
+    slug:        '2026-12-29-alcachofa-cynara-scolymus-flor-de-invierno-que-se-cuida',
+    cat:         'Herbología',
+    title:       'Alcachofa (Cynara scolymus): la flor de invierno que se cuida en la cocina',
+    excerpt:     'En el Mediterráneo, la alcachofa llega con el frío. Es una flor que aún no se ha abierto. Cuidarla es elegirla cerrada, cocinarla despacio y comerla sin prisas.',
+    date:        '29 dic 2026',
+    readingTime: '4 min',
+    image_url:   'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Artichoke_J1.jpg/960px-Artichoke_J1.jpg',
+    content: `
+<p>Hay flores que se miran. Y hay flores que se cocinan antes de abrirse. La alcachofa (<em>Cynara scolymus</em>) es eso: el capullo floral inmaduro de una planta perenne de la familia de las asteráceas, pariente del cardo.</p>
+<p>En la costa mediterránea su temporada fuerte va del invierno a la primavera. Por eso, a finales de diciembre, cuidarla también es mirar el mercado de proximidad y elegir lo que la tierra cercana ya está dando.</p>
+
+<h2>Elegirla bien, sin prisa</h2>
+<p>Busca alcachofas cerradas, firmes y pesadas para su tamaño. Las brácteas —esas «hojas» que se superponen— deben estar apretadas, sin manchas negras extensas ni puntas muy abiertas. Si se abre demasiado, ya está pensando en florecer, y su corazón se vuelve más fibroso.</p>
+<p>Guárdalas en la nevera, sin lavar, y úsalas en pocos días. La alcachofa no pide prisa en la olla. Sí pide atención al comprarla.</p>
+
+<h2>En la cocina de temporada</h2>
+<p>Retira las brácteas externas más duras, corta la punta y pela el tallo. Si quieres evitar que se oscurezca al aire, frótala con limón o déjala un momento en agua con limón. Después, vapor suave o un guiso lento con aceite de oliva virgen extra, ajo y perejil.</p>
+<p>Prueba sencilla, de proximidad: alcachofas al vapor hasta que una bráctea se suelte con facilidad, servidas templadas con aceite de oliva, limón y sal. O en un arroz de invierno con verduras de temporada. Come despacio, hoja a hoja, hasta llegar al corazón.</p>
+<p>En la tradición mediterránea la alcachofa ha acompañado durante siglos este tipo de cocina casera. Lo contamos como legado cultural y culinario, sin promesas médicas ni diagnósticos.</p>
+
+<h2>Alimento no es extracto</h2>
+<p>Comer alcachofa como verdura no es lo mismo que tomar extractos, cápsulas o preparados concentrados de hoja. Esos productos no son un alimento más: si los estás valorando, habla antes con un profesional sanitario.</p>
+<p>Y una nota de reconocimiento: no recojas plantas silvestres parecidas al cardo si no sabes identificarlas con seguridad. En Quantum, la planta nombrada debe ser la planta que se usa y la que se ve.</p>
+
+<h2>Precauciones</h2>
+<p>Como alimento, la alcachofa forma parte de la cocina tradicional. Aun así: si tienes alergia a plantas de la familia de las asteráceas —como la manzanilla o la caléndula—, ten precaución y consulta antes.</p>
+<p>Si estás embarazada, das el pecho, tomas medicación o tienes cálculos biliares u obstrucción de las vías biliares, consulta con tu médico o farmacéutico antes de usar preparados concentrados de alcachofa. En exceso puede producir gases o molestias digestivas. Si notas alguna reacción, suspende su uso y busca consejo profesional.</p>
+<p><em>Este artículo es divulgativo. No sustituye el consejo de un profesional sanitario.</em></p>
+
+<p><small>Fotografía: Jamain, «Artichoke J1», alcachofa en un huerto familiar, Wikimedia Commons, licencia CC BY-SA 3.0.</small></p>
+
+<h2>Seguir cuidando, juntos</h2>
+<p>Si quieres recibir las próximas piezas y formar parte de la comunidad que estamos cuidando, apúntate a la lista de espera por correo.</p>
+<p><a href="mailto:hola@quantum-holistic.com?subject=Quantum%20Pro">Apúntate a Quantum Pro</a></p>
+    `.trim(),
+  },
+
+  {
     slug:        '2026-12-28-laurel-laurus-nobilis-cuidar-la-cocina-de-invierno',
     cat:         'Herbología',
     title:       'Laurel (Laurus nobilis): cuidar la cocina de invierno, hoja a hoja',
