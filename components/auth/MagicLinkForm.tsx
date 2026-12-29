@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase-client';
 import { safeNextPath } from '@/lib/auth-redirect';
 
@@ -24,6 +24,31 @@ export default function MagicLinkForm({ mode, redirectPath = '/mi-espacio' }: Pr
   const [verifying, setVerifying] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState('');
+  const turnstileRef = useRef<HTMLDivElement>(null);
+
+  // Turnstile (Cloudflare, gratis): filtro anti-robots casi invisible.
+  // Site key pública; la secret key vive solo en Supabase Auth, nunca aquí.
+  // Hasta activar el secret en Supabase, el token viaja y no bloquea nada.
+  useEffect(() => {
+    const w = window as unknown as { turnstile?: { render: (el: HTMLElement, opts: Record<string, unknown>) => void } };
+    const render = () => {
+      if (w.turnstile && turnstileRef.current && !turnstileRef.current.hasChildNodes()) {
+        w.turnstile.render(turnstileRef.current, {
+          sitekey: '0x4AAAAAAHIWN1NBRcOrFs7z',
+          callback: (token: string) => setCaptchaToken(token),
+          'expired-callback': () => setCaptchaToken(''),
+          'error-callback': () => setCaptchaToken(''),
+        });
+      }
+    };
+    if (w.turnstile) { render(); return; }
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.onload = render;
+    document.head.appendChild(script);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,6 +69,7 @@ export default function MagicLinkForm({ mode, redirectPath = '/mi-espacio' }: Pr
       options: {
         emailRedirectTo,
         shouldCreateUser: true,
+        ...(captchaToken ? { captchaToken } : {}),
         ...(fullName.trim() ? { data: { full_name: fullName.trim() } } : {}),
       },
     });
@@ -159,6 +185,8 @@ export default function MagicLinkForm({ mode, redirectPath = '/mi-espacio' }: Pr
       </label>
 
       {error && <p style={s.error}>{error}</p>}
+
+      <div ref={turnstileRef} style={{ marginBottom: '16px', minHeight: '65px' }} />
 
       <button type="submit" disabled={loading} style={s.btn}>
         {loading ? '...' : 'Enviarme el código de acceso'}
