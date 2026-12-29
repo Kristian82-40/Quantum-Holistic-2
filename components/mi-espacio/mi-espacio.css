@@ -1,0 +1,62 @@
+/* Mi espacio: tres temas de lista cerrada, cada persona elige el suyo.
+   Integridad Quantum en los tres: verde, caléndula, cuidado.
+   Contraste alto en todos; romántico con letra grande; movimiento
+   fantasioso solo en joven y siempre respeta reducir movimiento. */
+.qh-espacio{
+  --me-bg:#F7F6F2; --me-surface:#FFFFFF; --me-text:#22301F; --me-muted:#4A5A48;
+  --me-accent:#2B3A2C; --me-accent-text:#F7F6F2; --me-gold:#9A6508;
+  --me-border:#C9D2C4; --me-input:#FFFFFF; --me-error:#8E2A1A; --me-radius:10px;
+  --text-primary:var(--me-text); --text-muted:var(--me-muted);
+  --border:var(--me-border); --sage:var(--me-accent);
+  background:var(--me-bg); color:var(--me-text);
+  transition:background .6s ease,color .6s ease;
+}
+.qh-espacio[data-tema="romantico"]{
+  --me-bg:#FFF7EE; --me-surface:#FFFFFF; --me-text:#33261F; --me-muted:#5C463C;
+  --me-accent:#8A2F45; --me-accent-text:#FFF7EE; --me-gold:#9A6508;
+  --me-border:#E3C4B8; --me-input:#FFFFFF; --me-error:#8E2A1A; --me-radius:20px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(201,110,130,.20) 0 26px, transparent 27px),
+    radial-gradient(circle at 88% 14%, rgba(201,138,45,.22) 0 20px, transparent 21px),
+    radial-gradient(circle at 78% 88%, rgba(201,110,130,.16) 0 30px, transparent 31px),
+    radial-gradient(circle at 6% 92%, rgba(120,150,110,.18) 0 24px, transparent 25px),
+    var(--me-bg);
+}
+.qh-espacio[data-tema="romantico"] p,.qh-espacio[data-tema="romantico"] li,
+.qh-espacio[data-tema="romantico"] label,.qh-espacio[data-tema="romantico"] span{
+  font-size:19px!important; line-height:1.8!important;
+}
+.qh-espacio[data-tema="romantico"] h1{font-style:italic}
+.qh-espacio[data-tema="joven"]{
+  --me-bg:#10231A; --me-surface:#1A3527; --me-text:#F2FFF5; --me-muted:#C4E3CE;
+  --me-accent:#FFC857; --me-accent-text:#1C1306; --me-gold:#FFC857;
+  --me-border:#3E6B50; --me-input:#0C1D14; --me-error:#FFB4A2; --me-radius:22px;
+  background:
+    radial-gradient(circle at 85% 6%, rgba(255,200,87,.35), transparent 34%),
+    radial-gradient(circle at 8% 90%, rgba(127,227,177,.28), transparent 36%),
+    linear-gradient(160deg,#14301F,#0C1D14 70%);
+}
+.qh-espacio[data-tema="joven"] li,.qh-espacio[data-tema="joven"] figure{
+  transition:transform .45s ease,border-color .45s ease;
+}
+.qh-espacio[data-tema="joven"] li:hover{transform:translateY(-4px);border-color:var(--me-accent)}
+.qh-espacio a{color:var(--me-gold);text-underline-offset:3px}
+.qh-espacio[data-tema="joven"] a{color:var(--me-accent)}
+.qh-espacio button,.qh-espacio input,.qh-espacio textarea{font:inherit}
+.qh-espacio :focus-visible{outline:3px solid var(--me-gold);outline-offset:3px}
+.me-temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:28px 0 8px;max-width:820px}
+.me-tema{
+  text-align:left;cursor:pointer;padding:18px;border-radius:var(--me-radius);
+  border:2px solid var(--me-border);background:var(--me-surface);color:var(--me-text);
+  transition:transform .45s ease,border-color .45s ease;
+}
+.me-tema:hover{transform:translateY(-3px);border-color:var(--me-gold)}
+.me-tema[aria-checked="true"]{border-color:var(--me-gold);box-shadow:0 0 0 2px var(--me-gold) inset}
+.me-tema .muestra{display:flex;gap:8px;margin-bottom:12px}
+.me-tema .muestra i{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.me-tema strong{display:block;font-size:19px;margin-bottom:6px}
+.me-tema small{display:block;font-size:15.5px;line-height:1.55;color:var(--me-muted)}
+@media (prefers-reduced-motion:reduce){
+  .qh-espacio,.qh-espacio *{transition:none!important;animation:none!important}
+  .qh-espacio li:hover,.me-tema:hover{transform:none}
+}

@@ -38,7 +38,7 @@ export default function RedeemCodeForm() {
 
   return (
     <form onSubmit={submit} style={{ marginTop: 24, maxWidth: 520 }}>
-      <label htmlFor="codigo-taller" style={{ display: 'block', fontSize: 15, marginBottom: 10, color: '#E6DDF0' }}>
+      <label htmlFor="codigo-taller" style={{ display: 'block', fontSize: 15, marginBottom: 10, color: 'var(--me-text)' }}>
         Código de taller
       </label>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
@@ -53,20 +53,20 @@ export default function RedeemCodeForm() {
           placeholder="QH-XXXX-XXXX-XXXX"
           style={{
             flex: '1 1 240px', padding: '14px 16px', fontSize: 17, letterSpacing: '.08em',
-            background: '#1E1833', color: '#F6EFE4', border: '1px solid #574B7A', borderRadius: 4,
+            background: 'var(--me-input)', color: 'var(--me-text)', border: '1px solid var(--me-border)', borderRadius: 4,
           }}
         />
         <button
           type="submit"
           disabled={loading}
           className="cut btn"
-          style={{ background: '#FF8A75', color: '#1C1306', padding: '14px 28px', border: 'none', cursor: 'pointer', fontSize: 16 }}
+          style={{ background: 'var(--me-accent)', color: 'var(--me-accent-text)', padding: '14px 28px', border: 'none', cursor: 'pointer', fontSize: 16 }}
         >
           {loading ? '…' : 'Activar mi espacio'}
         </button>
       </div>
-      {error && <p style={{ color: '#FFB4A2', fontSize: 15, lineHeight: 1.6, marginTop: 14 }}>{error}</p>}
-      <p style={{ color: '#cfc6e0', fontSize: 14.5, lineHeight: 1.6, marginTop: 14 }}>
+      {error && <p style={{ color: 'var(--me-error)', fontSize: 15, lineHeight: 1.6, marginTop: 14 }}>{error}</p>}
+      <p style={{ color: 'var(--me-muted)', fontSize: 14.5, lineHeight: 1.6, marginTop: 14 }}>
         El código se entrega en sala o en el correo posterior al taller y caduca a los 30 días.
         La activación es automática al canjearlo.
       </p>

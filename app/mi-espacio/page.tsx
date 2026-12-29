@@ -4,6 +4,8 @@ import MagicLinkForm from '@/components/auth/MagicLinkForm';
 import RedeemCodeForm from '@/components/mi-espacio/RedeemCodeForm';
 import SpaceNotes from '@/components/mi-espacio/SpaceNotes';
 import SpacePhotos from '@/components/mi-espacio/SpacePhotos';
+import ThemePicker from '@/components/mi-espacio/ThemePicker';
+import '@/components/mi-espacio/mi-espacio.css';
 import { getMiEspacioState } from '@/lib/mi-espacio';
 
 export const metadata: Metadata = {
@@ -32,10 +34,12 @@ export default async function MiEspacioPage() {
   const nombre = state.profile?.full_name?.trim() || state.profile?.email || state.user?.email || '';
 
   return (
-    <QhShell activa="mi-espacio">
-      <section style={{ padding: '72px 64px 88px', maxWidth: 920 }}>
+    <QhShell activa="mi-espacio" fondo="#2B3A2C">
+      <section className="qh-espacio" data-tema={state.theme} style={{ padding: '72px 64px 88px' }}>
+        <div style={{ maxWidth: 920 }}>
         <p style={kicker}>Quantum Holistic</p>
         <h1 style={{ margin: '0 0 24px', fontSize: 64, lineHeight: 1.05 }}>Mi espacio</h1>
+        <ThemePicker inicial={state.theme} conSesion={Boolean(state.user)} />
 
         {!state.user && (
           <>
@@ -101,15 +105,15 @@ export default async function MiEspacioPage() {
                 <img
                   src={state.profile.avatar_url}
                   alt="Tu foto de perfil"
-                  style={{ width: 84, height: 84, borderRadius: '50%', objectFit: 'cover', border: '2px solid #574B7A' }}
+                  style={{ width: 84, height: 84, borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--me-border)' }}
                 />
               ) : (
                 <div
                   aria-label="Hueco para tu foto de perfil"
                   style={{
-                    width: 84, height: 84, borderRadius: '50%', border: '2px dashed #574B7A',
+                    width: 84, height: 84, borderRadius: '50%', border: '2px dashed var(--me-border)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 30, color: '#FF8A75', background: '#241C3D',
+                    fontSize: 30, color: 'var(--me-accent)', background: 'var(--me-surface)',
                   }}
                 >
                   {(nombre || 'Q').slice(0, 1).toUpperCase()}
@@ -117,7 +121,7 @@ export default async function MiEspacioPage() {
               )}
               <div>
                 <p style={{ ...lead, margin: 0 }}>Hola{nombre ? `, ${nombre}` : ''}.</p>
-                <p style={{ margin: '6px 0 0', fontSize: 15.5, color: '#cfc6e0' }}>
+                <p style={{ margin: '6px 0 0', fontSize: 15.5, color: 'var(--me-muted)' }}>
                   Tu espacio está activo. La foto de perfil se podrá subir aquí mismo en cuanto
                   el almacenamiento privado esté encendido del todo; de momento, tu inicial.
                 </p>
@@ -133,15 +137,15 @@ export default async function MiEspacioPage() {
                     key={etapa.id}
                     aria-current={actual ? 'step' : undefined}
                     style={{
-                      background: actual ? '#33275A' : '#241C3D',
-                      border: `1px solid ${actual ? '#FF8A75' : '#3D3260'}`,
-                      borderRadius: 6, padding: '16px 20px',
+                      background: actual ? 'var(--me-accent)' : 'var(--me-surface)',
+                      border: `1px solid ${actual ? 'var(--me-accent)' : 'var(--me-border)'}`,
+                      borderRadius: 'var(--me-radius)', padding: '16px 20px',
                     }}
                   >
-                    <strong style={{ color: actual ? '#FF8A75' : '#F6EFE4', fontSize: 17 }}>
+                    <strong style={{ color: actual ? 'var(--me-accent-text)' : 'var(--me-text)', fontSize: 17 }}>
                       {etapa.label}{actual ? ' · estás aquí' : ''}
                     </strong>
-                    <span style={{ display: 'block', marginTop: 4, fontSize: 15.5, lineHeight: 1.6, color: '#E6DDF0' }}>
+                    <span style={{ display: 'block', marginTop: 4, fontSize: 15.5, lineHeight: 1.6, color: 'var(--me-text)' }}>
                       {etapa.texto}
                     </span>
                   </li>
@@ -179,6 +183,7 @@ export default async function MiEspacioPage() {
             <DatosPropios />
           </>
         )}
+        </div>
       </section>
     </QhShell>
   );
@@ -186,7 +191,7 @@ export default async function MiEspacioPage() {
 
 function DatosPropios() {
   return (
-    <div style={{ marginTop: 48, borderTop: '1px solid #3D3260', paddingTop: 28 }}>
+    <div style={{ marginTop: 48, borderTop: '1px solid var(--me-border)', paddingTop: 28 }}>
       <h2 style={{ ...h2, marginTop: 0 }}>Tus datos</h2>
       <p style={body}>
         Puedes descargar lo que guardamos de tu espacio o pedir que lo borremos todo.
@@ -194,13 +199,13 @@ function DatosPropios() {
         te confirmamos por correo cuando esté hecho.
       </p>
       <p style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 18 }}>
-        <a href="/api/mi-espacio/export" className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '13px 26px', display: 'inline-block' }}>
+        <a href="/api/mi-espacio/export" className="cut btn" style={{ background: 'var(--me-accent)', color: 'var(--me-accent-text)', padding: '13px 26px', display: 'inline-block' }}>
           Exportar mis datos
         </a>
         <a
           href="mailto:hola@quantum-holistic.com?subject=Borrar%20mi%20espacio%20Quantum"
           className="cut btn"
-          style={{ background: 'transparent', color: '#F6EFE4', border: '1px solid #574B7A', padding: '13px 26px', display: 'inline-block' }}
+          style={{ background: 'transparent', color: 'var(--me-text)', border: '1px solid var(--me-border)', padding: '13px 26px', display: 'inline-block' }}
         >
           Pedir el borrado de mi espacio
         </a>
@@ -212,17 +217,17 @@ function DatosPropios() {
 
 const kicker: React.CSSProperties = {
   margin: '0 0 12px', fontSize: 14, letterSpacing: '.18em',
-  textTransform: 'uppercase', fontWeight: 600, color: '#FF8A75',
+  textTransform: 'uppercase', fontWeight: 600, color: 'var(--me-accent)',
 };
-const lead: React.CSSProperties = { margin: '0 0 20px', fontSize: 21, lineHeight: 1.65, color: '#E6DDF0' };
-const body: React.CSSProperties = { margin: '0 0 20px', fontSize: 18, lineHeight: 1.65, color: '#E6DDF0', maxWidth: 720 };
+const lead: React.CSSProperties = { margin: '0 0 20px', fontSize: 21, lineHeight: 1.65, color: 'var(--me-text)' };
+const body: React.CSSProperties = { margin: '0 0 20px', fontSize: 18, lineHeight: 1.65, color: 'var(--me-text)', maxWidth: 720 };
 const aviso: React.CSSProperties = {
-  margin: '0 0 20px', fontSize: 16.5, lineHeight: 1.65, color: '#FFE3D9',
-  background: '#33275A', border: '1px solid #574B7A', borderRadius: 6, padding: '16px 20px', maxWidth: 720,
+  margin: '0 0 20px', fontSize: 16.5, lineHeight: 1.65, color: 'var(--me-text)',
+  background: 'var(--me-surface)', border: '1px solid var(--me-border)', borderRadius: 'var(--me-radius)', padding: '16px 20px', maxWidth: 720,
 };
-const h2: React.CSSProperties = { margin: '48px 0 18px', fontSize: 30, lineHeight: 1.2, color: '#F6EFE4' };
-const link: React.CSSProperties = { color: '#FF8A75' };
+const h2: React.CSSProperties = { margin: '48px 0 18px', fontSize: 30, lineHeight: 1.2, color: 'var(--me-text)' };
+const link: React.CSSProperties = { color: 'var(--me-accent)' };
 const cardLight: React.CSSProperties = {
-  background: '#F6EFE4', borderRadius: 8, padding: '36px 36px 28px',
+  background: 'var(--me-surface)', border: '1px solid var(--me-border)', borderRadius: 'var(--me-radius)', padding: '36px 36px 28px',
   maxWidth: 520, marginTop: 36,
 };

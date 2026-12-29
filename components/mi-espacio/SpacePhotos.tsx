@@ -79,9 +79,9 @@ export default function SpacePhotos({ userId, photos }: { userId: string; photos
             aria-pressed={kind === k}
             style={{
               padding: '10px 20px', fontSize: 15, cursor: 'pointer', borderRadius: 999,
-              border: '1px solid #574B7A',
-              background: kind === k ? '#FF8A75' : 'transparent',
-              color: kind === k ? '#1C1306' : '#E6DDF0',
+              border: '1px solid var(--me-border)',
+              background: kind === k ? 'var(--me-accent)' : 'transparent',
+              color: kind === k ? 'var(--me-accent-text)' : 'var(--me-text)',
             }}
           >
             {k === 'planta' ? 'Foto de planta' : 'Foto de plato'}
@@ -89,7 +89,7 @@ export default function SpacePhotos({ userId, photos }: { userId: string; photos
         ))}
       </div>
 
-      <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14.5, lineHeight: 1.6, color: '#E6DDF0', marginBottom: 16, cursor: 'pointer', maxWidth: 640 }}>
+      <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14.5, lineHeight: 1.6, color: 'var(--me-text)', marginBottom: 16, cursor: 'pointer', maxWidth: 640 }}>
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} style={{ marginTop: 4 }} />
         <span>
           Entiendo que la foto puede contener caras o lugares reconocibles y que la verá Kristian
@@ -101,7 +101,7 @@ export default function SpacePhotos({ userId, photos }: { userId: string; photos
       <label
         className="cut btn"
         style={{
-          display: 'inline-block', background: '#FF8A75', color: '#1C1306',
+          display: 'inline-block', background: 'var(--me-accent)', color: 'var(--me-accent-text)',
           padding: '13px 28px', cursor: loading ? 'wait' : 'pointer', fontSize: 15,
         }}
       >
@@ -118,9 +118,9 @@ export default function SpacePhotos({ userId, photos }: { userId: string; photos
           }}
         />
       </label>
-      {error && <p style={{ color: '#FFB4A2', fontSize: 15, lineHeight: 1.6, marginTop: 14 }}>{error}</p>}
+      {error && <p style={{ color: 'var(--me-error)', fontSize: 15, lineHeight: 1.6, marginTop: 14 }}>{error}</p>}
 
-      <p style={{ color: '#cfc6e0', fontSize: 14.5, lineHeight: 1.65, marginTop: 16, maxWidth: 640 }}>
+      <p style={{ color: 'var(--me-muted)', fontSize: 14.5, lineHeight: 1.65, marginTop: 16, maxWidth: 640 }}>
         Una planta silvestre nunca se da por comestible solo por una foto.
         Si hay duda, te lo decimos: no lo sé. Si puede ser tóxica: no la uses.
       </p>
@@ -128,14 +128,14 @@ export default function SpacePhotos({ userId, photos }: { userId: string; photos
       {photos.length > 0 && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 18, marginTop: 28 }}>
           {photos.map((p) => (
-            <figure key={p.id} style={{ margin: 0, background: '#241C3D', border: '1px solid #3D3260', borderRadius: 6, overflow: 'hidden' }}>
+            <figure key={p.id} style={{ margin: 0, background: 'var(--me-surface)', border: '1px solid var(--me-border)', borderRadius: 6, overflow: 'hidden' }}>
               {p.signedUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={p.signedUrl} alt={p.kind === 'planta' ? 'Tu foto de planta' : 'Tu foto de plato'} style={{ width: '100%', height: 160, objectFit: 'cover', display: 'block' }} />
               ) : (
-                <div style={{ height: 160, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#A99CC4', fontSize: 14 }}>Foto guardada</div>
+                <div style={{ height: 160, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--me-muted)', fontSize: 14 }}>Foto guardada</div>
               )}
-              <figcaption style={{ padding: '12px 14px', fontSize: 13.5, color: '#cfc6e0', lineHeight: 1.55 }}>
+              <figcaption style={{ padding: '12px 14px', fontSize: 13.5, color: 'var(--me-muted)', lineHeight: 1.55 }}>
                 {p.kind === 'planta' ? 'Planta' : 'Plato'} · {new Date(p.created_at).toLocaleDateString('es-ES')}
                 <br />
                 {p.status === 'pending_review' ? 'Esperando revisión de Kristian' : 'Revisada'}
@@ -143,7 +143,7 @@ export default function SpacePhotos({ userId, photos }: { userId: string; photos
                 <button
                   type="button"
                   onClick={() => remove(p)}
-                  style={{ background: 'none', border: 'none', color: '#FFB4A2', cursor: 'pointer', fontSize: 13.5, padding: '6px 0 0' }}
+                  style={{ background: 'none', border: 'none', color: 'var(--me-error)', cursor: 'pointer', fontSize: 13.5, padding: '6px 0 0' }}
                 >
                   Borrar esta foto
                 </button>

@@ -82,3 +82,14 @@ al ejecutar el script. Cambiarlo después invalida los códigos vivos.
 - `/diccionario`, `/blog` y `/llms.txt` siguen como estaban.
 - Con un correo propio: llega el enlace, entra a Mi espacio en lista de
   espera, y con un código de prueba el espacio se activa al momento.
+
+
+## Temas: cada persona elige el suyo
+Selector en `/mi-espacio`, lista cerrada de tres, cambio en vivo:
+**Romántico** (flores, letra grande y clara), **Joven** (verde vivo,
+dorado, fantasioso cuidado) y **Claro** (intermedio, directo).
+Contraste alto en los tres y respeta «reducir movimiento».
+La elección se guarda en el teléfono al momento y, con sesión y la
+migración `20261229220000_mi_espacio_tema.sql` aplicada, también en
+`spaces.theme` vía RPC `set_my_theme` (solo el propio). Hasta
+aplicarla no se finge: manda lo guardado en el teléfono.
