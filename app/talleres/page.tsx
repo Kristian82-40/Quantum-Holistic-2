@@ -7,28 +7,27 @@ import { getPlantaWeb } from '@/lib/plantas-web';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Talleres en directo',
+  title: 'Talleres presenciales',
   description: 'Talleres presenciales en Casa del Mar, Aula Mar, Vilanova i la Geltrú, con Estudi 6. Inscripción según Estudi 6.',
   alternates: { canonical: '/talleres' },
-  robots: { index: false, follow: true }, // sin fechas ni precio cerrados: fuera de buscadores hasta tener datos reales
+  robots: { index: false, follow: true },
 };
 
 const etiqueta = { margin: '0 0 6px', fontSize: 13, letterSpacing: '.14em', textTransform: 'uppercase', fontWeight: 600 } as const;
 const campo = { font: 'inherit', padding: '14px 18px', borderRadius: 14, border: '2px solid #5b4f7a', background: '#1C1306', color: '#F6EFE4' } as const;
 
-// Talleres (docs/diseno-web-4-dic/Talleres.dc.html). Sin precio ni fechas publicados hasta que Kristian los dé: lista de espera gratuita.
-// El formulario es solo maqueta: no envía datos (falta el aviso de privacidad).
+// Talleres presenciales Estudi 6. Inscripción según Estudi 6, sin enlace ni precio inventados.
 export default async function TalleresPage() {
   const jengibre = await getPlantaWeb('jengibre');
   return (
     <QhShell activa="talleres">
       <section style={{ padding: '56px 64px 72px', display: 'flex', flexWrap: 'wrap', gap: 48, alignItems: 'center' }}>
         <div style={{ flex: '1 1 480px', minWidth: 0 }}>
-          <p style={{ ...etiqueta, margin: '0 0 12px', fontSize: 14, letterSpacing: '.18em', color: '#FF8A75' }}>Talleres en directo</p>
-          <h1 style={{ margin: '0 0 20px', fontSize: 72, lineHeight: 1 }}>Introducción a la Cocina Medicinal</h1>
-          <p style={{ margin: '0 0 32px', fontSize: 20, lineHeight: 1.6, maxWidth: 560, color: '#E6DDF0' }}>Prepararnos para el invierno: cocina para mineralizar, descongestionar y desinflamar. Ayurveda, medicina china y cocina energética, siempre con mucho sabor.</p>
+          <p style={{ ...etiqueta, margin: '0 0 12px', fontSize: 14, letterSpacing: '.18em', color: '#FF8A75' }}>Talleres presenciales · Casa del Mar</p>
+          <h1 style={{ margin: '0 0 20px', fontSize: 72, lineHeight: 1 }}>Talleres para aprender cuidando</h1>
+          <p style={{ margin: '0 0 32px', fontSize: 20, lineHeight: 1.6, maxWidth: 560, color: '#E6DDF0' }}>Plantas, cocina y cultivo, en sala y con las manos. Dos talleres con Estudi 6 en febrero y marzo de 2027, en Casa del Mar, Aula Mar.</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
-            <a href="#plaza" className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '16px 32px' }}>Apuntarme a la lista</a>
+            <a href="#presencial" className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '16px 32px' }}>Ver los talleres</a>
             <a href="#presencial" className="cut btn" style={{ border: '2px solid #F6EFE4', padding: '14px 30px' }}>Taller presencial</a>
           </div>
         </div>
@@ -37,30 +36,12 @@ export default async function TalleresPage() {
         </div>
       </section>
 
-      <section style={{ background: '#310D4F', padding: '72px 64px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 20 }}>
-          {[['Formato', 'Online, en directo'], ['Duración', '4 sesiones, una por semana'], ['Incluye', 'Grabación de cada clase']].map(([t, d]) => (
-            <div key={t} className="cut" style={{ background: '#4A1B72', padding: 28 }}>
-              <p style={{ ...etiqueta, color: '#FFB4A6' }}>{t}</p><p className="serif" style={{ margin: 0, fontSize: 26 }}>{d}</p>
-            </div>
-          ))}
-          <div className="cut" style={{ background: '#FF8A75', color: '#1C1306', padding: 28 }}>
-            <p style={etiqueta}>Lista de espera</p><p className="serif" style={{ margin: 0, fontSize: 26 }}>Te avisamos cuando abra</p>
-          </div>
-        </div>
-      </section>
 
-      <section style={{ background: '#7E7041', color: '#17120A', padding: '80px 64px' }}>
-        <h2 style={{ margin: '0 0 36px', fontSize: 48 }}>Las cuatro sesiones</h2>
-        <p style={{ margin: 0, fontSize: 19, lineHeight: 1.6, maxWidth: 640 }}>
-          Estamos cuidando el programa. Las fechas y el tema de cada sesión se anunciarán aquí y por correo a la lista de espera, cuando estén cerrados.
-        </p>
-      </section>
 
       <section id="presencial" style={{ background: '#1C1306', padding: '80px 64px' }}>
         <p style={{ ...etiqueta, margin: '0 0 12px', fontSize: 14, letterSpacing: '.18em', color: '#FF8A75' }}>Presencial sí o sí · Casa del Mar · Aula Mar · Estudi 6</p>
         <h2 style={{ margin: '0 0 16px', fontSize: 48 }}>Dos talleres aprobados</h2>
-        <p style={{ margin: '0 0 40px', fontSize: 19, lineHeight: 1.6, color: '#E8DDC8', maxWidth: 720 }}>Aprender cuidando: la planta, el cultivo y las manos. Sin prisas, con criterio y respeto por cada proceso. De momento estos talleres son presenciales, en Casa del Mar. En un futuro podrán ser online; hoy hay que venir a la sala.</p>
+        <p style={{ margin: '0 0 40px', fontSize: 19, lineHeight: 1.6, color: '#E8DDC8', maxWidth: 720 }}>Aprender cuidando: la planta, el cultivo y las manos. Sin prisas, con criterio y respeto por cada proceso. De momento estos talleres son presenciales, en Casa del Mar. Hoy hay que venir a la sala.</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(320px,1fr))', gap: 28 }}>
           <article className="cut" style={{ background: '#564A48', padding: 36, fontSize: 18, lineHeight: 1.65 }}>
             <p style={{ ...etiqueta, color: '#FFB4A6' }}>Febrero · Marzo 2027</p>
@@ -84,8 +65,8 @@ export default async function TalleresPage() {
           </article>
         </div>
         <div className="cut" style={{ background: '#2A2342', padding: 36, marginTop: 32, fontSize: 18, lineHeight: 1.65, color: '#F6EFE4' }}>
-          <h3 style={{ margin: '0 0 16px', fontSize: 30 }}>Cómo entrar, sin cerrar nada todavía</h3>
-          <p><strong>El filtro es Estudi 6.</strong> La inscripción y las condiciones pasan por Estudi 6. Estamos pendientes del ok de Yolanda, que lo gestiona, para confirmar cómo se hace la inscripción. Por eso aquí no hay un enlace de inscripción cerrado ni inventado: en cuanto esté confirmado, lo pondremos claro.</p>
+          <h3 style={{ margin: '0 0 16px', fontSize: 30 }}>Cómo entrar</h3>
+          <p><strong>Inscripción según Estudi 6.</strong> La inscripción y las condiciones las gestiona Estudi 6.</p>
           <p><strong>Entrada abierta a Mi espacio:</strong> te registras una sola vez en <a href="/mi-espacio/" style={{ color: '#FFB4A6' }}>Mi espacio</a> y tu espacio queda creado. En la sala, con el código del taller, se activa tu acompañamiento. Un solo registro, y el taller presencial hace el resto.</p>
           <p style={{ marginBottom: 0 }}>Ven a Casa del Mar, Aula Mar. Lo demás lo cuidamos paso a paso.</p>
         </div>
