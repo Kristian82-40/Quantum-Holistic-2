@@ -46,6 +46,8 @@ export default function CookiesPage() {
             </p>
             <ul>
               <li><strong>Cookies de sesión de Next.js:</strong> necesarias para el funcionamiento del servidor. Duración: sesión.</li>
+              <li><strong>Sesión de Mi espacio (Supabase Auth):</strong> si entras con tu correo, una cookie técnica mantiene tu sesión iniciada. Sin ella tendrías que pedir un código nuevo en cada visita.</li>
+              <li><strong>Cloudflare Turnstile:</strong> en el acceso a Mi espacio, comprobación anti-robots; puede guardar datos técnicos en tu navegador para esa verificación.</li>
             </ul>
 
             <h3>Funcionales</h3>
@@ -54,11 +56,12 @@ export default function CookiesPage() {
             </p>
             <ul>
               <li><strong>Preferencias de la interfaz:</strong> almacenadas en localStorage del navegador, no se transmiten a ningún servidor.</li>
+              <li><strong>Tema de Mi espacio:</strong> tu elección (Romántico, Joven o Claro) se guarda en tu dispositivo y, si tienes sesión, también en tu espacio para recordarla.</li>
             </ul>
 
             <h3>Analíticas</h3>
             <p>
-              Actualmente <strong>no usamos cookies analíticas de terceros</strong> (Google Analytics, Hotjar u similares). Si esto cambia, actualizaremos esta política y solicitaremos tu consentimiento explícito.
+              Usamos <strong>Vercel Analytics / Insights</strong>, medición agregada de visitas integrada en el alojamiento, sin cookies de seguimiento publicitario. No usamos Google Analytics, Hotjar ni similares. Si esto cambia, actualizaremos esta política y solicitaremos tu consentimiento explícito.
             </p>
 
             <h3>De marketing</h3>
@@ -68,6 +71,13 @@ export default function CookiesPage() {
 
             <h2>Cookies de terceros</h2>
             <ul>
+              <li>
+                <strong>Cloudflare:</strong> Turnstile en el acceso a Mi espacio. Consulta la{' '}
+                <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">política de privacidad de Cloudflare</a>.
+              </li>
+              <li>
+                <strong>Vercel:</strong> alojamiento y analítica agregada de visitas.
+              </li>
               <li>
                 <strong>Google Fonts:</strong> usamos fuentes alojadas en Google Fonts. Google puede establecer cookies técnicas. Consulta la{' '}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad de Google</a>.

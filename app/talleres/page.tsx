@@ -76,7 +76,7 @@ export default async function TalleresPage() {
         <FormularioMaqueta titulo="Lista de espera" boton="Quiero que me aviséis">
           <label style={{ display: 'flex', flexDirection: 'column', gap: 8, fontWeight: 500 }}>Nombre<input type="text" name="nombre" autoComplete="name" style={campo} /></label>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 8, fontWeight: 500 }}>Correo electrónico<input type="email" name="correo" autoComplete="email" style={campo} /></label>
-          <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.5, color: '#E6DDF0' }}><input type="checkbox" style={{ width: 20, height: 20, marginTop: 2 }} />Acepto la política de privacidad y recibir información del taller.</label>
+          <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.5, color: '#E6DDF0' }}><input type="checkbox" style={{ width: 20, height: 20, marginTop: 2 }} />Acepto la <a href="/privacidad" style={{ color: '#E8B34B' }}>política de privacidad</a> y recibir información del taller.</label>
         </FormularioMaqueta>
         <p style={{ maxWidth: 640, margin: '18px 0 0', fontSize: 14, color: '#cfc6e0' }}>Contenido divulgativo y de cocina. No sustituye la consulta con un profesional sanitario.</p>
       </section>
