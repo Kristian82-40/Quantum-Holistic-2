@@ -44,32 +44,36 @@ export default function PrivacidadPage() {
             <ul>
               <li><strong>Correo electrónico y lo que nos escribas:</strong> cuando nos escribes a nuestro correo o te apuntas a la lista de espera. Lo usamos para responderte y, si nos lo pides, avisarte de novedades. La lista de espera es gratuita: no recogemos datos de pago.</li>
               <li><strong>Datos técnicos:</strong> dirección IP, tipo de navegador y páginas visitadas, recogidos automáticamente para el funcionamiento del sitio.</li>
+              <li><strong>Mi espacio:</strong> si entras, guardamos tu correo de cuenta, el estado de tu espacio (en lista de espera o activado), el código de taller canjeado si lo usas, el tema que eliges y, solo cuando tu espacio está activado, las notas y fotos de plantas o platos que tú subas. El acceso es con enlace o código de un solo uso enviado a tu correo, sin contraseña. Mi espacio es solo para personas adultas. No es un servicio sanitario: no hacemos diagnósticos y no debes subir análisis clínicos ni datos de salud; tu salud la llevas siempre con tu médico.</li>
             </ul>
 
             <h2>3. Base legal del tratamiento</h2>
             <ul>
               <li><strong>Consentimiento:</strong> para responder a tu correo y enviarte avisos de la lista de espera o novedades (puedes retirar el consentimiento en cualquier momento escribiéndonos).</li>
               <li><strong>Interés legítimo:</strong> para el análisis técnico del rendimiento del servicio y la prevención del fraude.</li>
+              <li><strong>Ejecución del servicio que pides:</strong> crear y mantener tu cuenta de Mi espacio, enviarte el enlace o código de acceso y activar tu espacio con el código de un taller.</li>
             </ul>
 
             <h2>4. Cómo usamos tus datos</h2>
             <ul>
               <li>Responder a tus mensajes y cuidar la lista de espera.</li>
               <li>Mejorar la calidad del servicio mediante análisis agregados y anónimos.</li>
+              <li>Mantener tu Mi espacio: tu tema, tu etapa y, si está activado, tus notas y fotos para que Kristian pueda revisarlas a mano antes de aconsejarte. Sin código de taller no hay fotos ni acompañamiento.</li>
               <li>Cumplir con obligaciones legales.</li>
             </ul>
 
             <h2>5. Transferencias y terceros</h2>
             <ul>
-              <li><strong>Supabase:</strong> base de datos del contenido del sitio (diccionario y blog). Servidores en la Unión Europea.</li>
+              <li><strong>Supabase:</strong> base de datos del contenido del sitio (diccionario y blog) y, para Mi espacio, autenticación por correo (Supabase Auth) y almacenamiento privado de tu cuenta, tema, notas y fotos activadas.</li>
+              <li><strong>Cloudflare Turnstile:</strong> captcha casi invisible en el acceso a Mi espacio, para distinguir personas de robots. Cloudflare trata datos técnicos de esa comprobación.</li>
               <li><strong>Resend:</strong> envío de correos del servicio. Consulta su política de privacidad en resend.com.</li>
-              <li><strong>Vercel:</strong> alojamiento web y analítica de visitas anónima (Vercel Analytics). Los datos de analítica no incluyen información personal identificable.</li>
+              <li><strong>Vercel:</strong> alojamiento web y analítica de visitas (Vercel Analytics / Insights), agregada y sin cookies de seguimiento publicitario.</li>
             </ul>
             <p>No vendemos, alquilamos ni cedemos tus datos a terceros con fines comerciales.</p>
 
             <h2>6. Conservación de datos</h2>
             <p>
-              Conservamos tu correo mientras estés en la lista de espera o mientras sea necesario para responderte. Puedes pedir en cualquier momento que lo eliminemos escribiendo a nuestro correo de contacto.
+              Conservamos tu correo mientras estés en la lista de espera o mientras sea necesario para responderte. Tu Mi espacio se conserva mientras mantengas tu cuenta; puedes exportar tus datos desde tu espacio y pedir el borrado completo escribiéndonos, y te confirmaremos por correo cuando esté hecho. Puedes pedir en cualquier momento que eliminemos tus datos escribiendo a nuestro correo de contacto.
             </p>
 
             <h2>7. Tus derechos (RGPD)</h2>

@@ -44,6 +44,12 @@ export function QhFooter() {
   return (
     <footer style={{ background: '#1E2A20', color: '#F6EFE4', padding: '48px 64px', display: 'flex', flexWrap: 'wrap', gap: 24, justifyContent: 'space-between', alignItems: 'center' }}>
       <Link href="/" className="serif" style={{ fontSize: 22, color: '#F6EFE4' }}>Quantum Holistic</Link>
+      <nav aria-label="Legal" style={{ display: 'flex', flexWrap: 'wrap', gap: 18, fontSize: 15 }}>
+        <Link href="/privacidad">Privacidad</Link>
+        <Link href="/cookies">Cookies</Link>
+        <Link href="/legal">Aviso legal</Link>
+        <Link href="/terminos">Términos</Link>
+      </nav>
       <nav aria-label="Redes" style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
         {REDES.map((r) => {
           const svg = <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">{r.icono}</svg>;
