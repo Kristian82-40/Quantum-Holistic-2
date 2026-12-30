@@ -44,8 +44,8 @@ export default async function TalleresPage() {
         <p style={{ margin: '0 0 40px', fontSize: 19, lineHeight: 1.6, color: '#E8DDC8', maxWidth: 720 }}>Aprender cuidando: la planta, el cultivo y las manos. Sin prisas, con criterio y respeto por cada proceso. De momento estos talleres son presenciales, en Casa del Mar. Hoy hay que venir a la sala.</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(320px,1fr))', gap: 28 }}>
           <article className="cut" style={{ background: '#564A48', padding: 36, fontSize: 18, lineHeight: 1.65 }}>
-            {/* Cada taller nuevo lleva imagen minimalista adaptada: docs/talleres-imagenes.md */}
-            <img src="/talleres/alambique-herbes.svg" alt="Alambique antiguo de cobre con una ramita de hierbas" width={800} height={500} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 18, marginBottom: 24 }} />
+            {/* Cada taller nuevo lleva acuarela profesional adaptada: docs/talleres-imagenes.md */}
+            <figure style={{ margin: '0 0 24px', padding: 10, background: '#F6EFE4', border: '1px solid #C9A86A', borderRadius: 6, boxShadow: '0 18px 40px rgba(0,0,0,.35)' }}><img src="/qh-img/alambique-acuarela" alt="Acuarela de un alambique antiguo de cobre con hierbas medicinales sobre una mesa de madera" width={800} height={989} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} /></figure>
             <p style={{ ...etiqueta, color: '#FFB4A6' }}>Febrero · Marzo 2027</p>
             <h3 style={{ margin: '0 0 16px', fontSize: 34, lineHeight: 1.15 }}>L&apos;alquímia dels sabors que nodreixen: maceracions i preparacions amb herbes medicinals</h3>
             <p>Un recorrido cuidado por las maceraciones y preparaciones con hierbas: observar la planta, elegir bien, respetar los tiempos y conservar con sentido.</p>
@@ -56,7 +56,7 @@ export default async function TalleresPage() {
             <p style={{ fontSize: 15 }}>Contenido divulgativo y de cocina. Sin diagnósticos ni promesas. Cada planta tiene precauciones e interacciones: siempre con tu médico.</p>
           </article>
           <article className="cut" style={{ background: '#564A48', padding: 36, fontSize: 18, lineHeight: 1.65 }}>
-            <img src="/talleres/ia-cultius.svg" alt="Brote verde conectado con líneas digitales" width={800} height={500} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 18, marginBottom: 24 }} />
+            <figure style={{ margin: '0 0 24px', padding: 10, background: '#F6EFE4', border: '1px solid #C9A86A', borderRadius: 6, boxShadow: '0 18px 40px rgba(0,0,0,.35)' }}><img src="/qh-img/ia-cultius-acuarela" alt="Acuarela de romero y caléndula en un cajón de cultivo con un sensor de tierra y una tableta" width={800} height={872} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} /></figure>
             <p style={{ ...etiqueta, color: '#FFB4A6' }}>Febrero 2027</p>
             <h3 style={{ margin: '0 0 16px', fontSize: 34, lineHeight: 1.15 }}>Eines digitals i IA per millorar cultius</h3>
             <p>Herramientas digitales e inteligencia artificial al servicio del cultivo, sin perder el criterio de quien trabaja la tierra.</p>
