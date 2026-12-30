@@ -1,11 +1,14 @@
 # Quantum Holistic
 
-> Ecosistema holístico de cocina medicinal y plantas en Vilanova i la Geltrú (Garraf): diccionario de plantas medicinales, cocina de temporada KM0, tradición y ciencia, talleres y red de terapeutas. Información divulgativa: no sustituye la consulta con un profesional sanitario.
+> Ecosistema holístico de cocina medicinal y plantas en Vilanova i la Geltrú (Garraf): diccionario de plantas medicinales, cocina de temporada KM0, tradición y ciencia, talleres presenciales y Mi espacio privado. Información divulgativa: no sustituye la consulta con un profesional sanitario. Sin promesas de curación, siempre con tu médico.
 
 ## Páginas principales
-- [Inicio](https://quantum-holistic.com): diccionario de plantas medicinales, planta destacada y preparaciones.
-- [Blog](https://quantum-holistic.com/blog): herbolario y cocina medicinal de temporada.
-- [Terapeutas](https://quantum-holistic.com/terapeutas): red de profesionales que trabajan con plantas y medicina tradicional.
+- [Inicio](https://quantum-holistic.com): diccionario de plantas medicinales, planta destacada, preparaciones y lista de espera de Quantum Pro.
+- [Diccionario](https://quantum-holistic.com/diccionario): plantas medicinales pieza a pieza, con usos tradicionales y precauciones.
+- [Blog](https://quantum-holistic.com/blog): herbolario y cocina medicinal de temporada, planta del día.
+- [Talleres](https://quantum-holistic.com/talleres): talleres presenciales en Casa del Mar (Aula Mar), Vilanova i la Geltrú, con Estudi 6, febrero-marzo 2027.
+- [Mi espacio](https://quantum-holistic.com/mi-espacio): espacio privado de cada persona, acceso por correo con enlace o código de un solo uso, activación con código de taller.
+- [Terapeutas](https://quantum-holistic.com/terapeutas): espacio en preparación para profesionales que trabajan con plantas y medicina tradicional.
 
 ## Qué es
 Quantum Holistic cuida: la planta y la mesa te cuidan. Plantas medicinales reconocidas pieza a pieza, con usos tradicionales y precauciones claras, sin promesas de curación.

@@ -190,8 +190,8 @@ export default async function HomePage() {
           <Link href="/terapeutas" className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '14px 28px' }}>Ver terapeutas</Link>
         </div>
         <div id="talleres" className="cut" style={{ flex: '1 1 400px', minWidth: 0, background: '#4A1B72', padding: 48 }}>
-          <h2 style={{ margin: '0 0 16px', fontSize: 40 }}>Talleres en directo</h2>
-          <p style={{ margin: '0 0 28px', lineHeight: 1.6, fontSize: 18, color: '#EDE3F7' }}>Aprende a preparar tus remedios, en grupo y paso a paso.</p>
+          <h2 style={{ margin: '0 0 16px', fontSize: 40 }}>Talleres presenciales</h2>
+          <p style={{ margin: '0 0 28px', lineHeight: 1.6, fontSize: 18, color: '#EDE3F7' }}>Febrero y marzo de 2027 en Casa del Mar, Vilanova i la Geltrú, con Estudi 6: hierbas medicinales y herramientas digitales para cultivos.</p>
           <Link href="/talleres" className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '14px 28px' }}>Ver próximos talleres</Link>
         </div>
       </section>
@@ -209,7 +209,9 @@ export default async function HomePage() {
             asunto="Lista de espera Quantum Pro"
             etiqueta="Déjanos tu correo y te cuidamos el sitio."
             placeholder="Cuéntanos qué te gustaría encontrar (opcional)"
-            boton="Enviar por correo"
+            boton="Guardar mi sitio"
+            modo="lista"
+            source="waitlist_pro"
           />
         </div>
         <div className="cut" style={{ flex: '1 1 400px', minWidth: 0, background: '#4A1B72', padding: 48 }}>
@@ -234,7 +236,7 @@ export default async function HomePage() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'center', maxWidth: 1100, margin: '0 auto' }}>
           {([
             ['Diccionario', '/diccionario', '#310D4F'], ['Blog', '/blog', '#564A48'], ['Elaboración', '/#proceso', '#7E7041', '#17120A'],
-            ['Terapeutas', '/terapeutas', '#2A2342'], ['Talleres en directo', '/talleres', '#4A1B72'],
+            ['Terapeutas', '/terapeutas', '#2A2342'], ['Talleres presenciales', '/talleres', '#4A1B72'],
             ['Podcast', null, '#FF8A75', '#1C1306'], ['Libros', null, '#310D4F'], ['Juegos', null, '#564A48'],
           ] as [string, string | null, string, string?][]).map(([t, href, bg, fg]) =>
             href
