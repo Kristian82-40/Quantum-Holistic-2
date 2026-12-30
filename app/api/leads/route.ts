@@ -4,11 +4,25 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SERVICE_KEY  = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
 export async function POST(req: NextRequest) {
-  const { email, source, dosha } = await req.json() as {
+  const { email, source, dosha, consent, empresa } = await req.json() as {
     email: string;
     source?: string;
     dosha?: string;
+    consent?: boolean;
+    empresa?: string;
   };
+
+  // Campo trampa anti-robots: si viene relleno, no se guarda nada.
+  if (empresa) return NextResponse.json({ ok: true });
+
+  const fuentes = ['waitlist_pro', 'chat_paywall', 'ritual_descanso_waitlist', 'primera_noche_regalo', 'pro_waitlist'];
+  if (source && !fuentes.includes(source)) {
+    return NextResponse.json({ error: 'Origen no válido' }, { status: 400 });
+  }
+  // La lista de espera exige consentimiento explícito comprobable.
+  if (source === 'waitlist_pro' && consent !== true) {
+    return NextResponse.json({ error: 'Falta el consentimiento' }, { status: 400 });
+  }
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: 'Email inválido' }, { status: 400 });

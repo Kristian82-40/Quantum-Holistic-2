@@ -2,30 +2,39 @@
 
 import { useId, useState } from 'react';
 
-// Formulario sin servidor: abre el correo del visitante hacia hola@quantum-holistic.com.
-// Sin cobro, sin registro de pago. La web no guarda leads.
+// Dos modos: 'lista' guarda el alta en /api/leads (Supabase, con consentimiento);
+// 'correo' abre el correo del visitante hacia hola@quantum-holistic.com, sin guardar.
+// Sin cobro, sin registro de pago.
 export default function FormularioCorreo({
   asunto,
   etiqueta,
   placeholder,
   boton,
+  modo = 'correo',
+  source,
 }: {
   asunto: string;
   etiqueta: string;
   placeholder: string;
   boton: string;
+  modo?: 'correo' | 'lista';
+  source?: string;
 }) {
   const [nombre, setNombre] = useState('');
   const [correo, setCorreo] = useState('');
   const [mensaje, setMensaje] = useState('');
   const [error, setError] = useState('');
+  const [consentimiento, setConsentimiento] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [guardado, setGuardado] = useState(false);
+  const [empresa, setEmpresa] = useState('');
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const idNombre = `qh-nombre-${uid}`;
   const idCorreo = `qh-correo-${uid}`;
   const idMensaje = `qh-mensaje-${uid}`;
   const idError = `qh-error-${uid}`;
 
-  const enviar = () => {
+  const enviar = async () => {
     if (!correo.trim()) {
       setError('Escribe tu correo para que podamos responderte.');
       document.getElementById(idCorreo)?.focus();
@@ -36,7 +45,28 @@ export default function FormularioCorreo({
       document.getElementById(idCorreo)?.focus();
       return;
     }
+    if (modo === 'lista' && !consentimiento) {
+      setError('Marca la casilla de consentimiento para guardar tu sitio.');
+      return;
+    }
     setError('');
+    if (modo === 'lista') {
+      setEnviando(true);
+      try {
+        const res = await fetch('/api/leads/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: correo.trim(), source: source ?? 'waitlist_pro', consent: true, empresa }),
+        });
+        if (!res.ok) throw new Error('no guardado');
+        setGuardado(true);
+      } catch {
+        setError('No se pudo guardar. Prueba otra vez o escríbenos a hola@quantum-holistic.com.');
+      } finally {
+        setEnviando(false);
+      }
+      return;
+    }
     const cuerpo = [
       nombre && `Nombre: ${nombre}`,
       correo && `Correo: ${correo}`,
@@ -87,11 +117,25 @@ export default function FormularioCorreo({
           {error}
         </p>
       )}
-      <button type="button" onClick={enviar} className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '14px 28px', border: 0, fontSize: 16 }}>
+      {modo === 'lista' && (
+        <>
+          <input type="text" name="empresa" value={empresa} onChange={(e) => setEmpresa(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />
+          <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', margin: '0 0 12px', fontSize: 14, lineHeight: 1.5, color: '#E6DDF0' }}>
+            <input type="checkbox" checked={consentimiento} onChange={(e) => setConsentimiento(e.target.checked)} required style={{ marginTop: 3, width: 18, height: 18 }} />
+            <span>Acepto que guardéis mi correo para avisarme de Quantum Pro, según la <a href="/privacidad" style={{ color: '#FFB4A6' }}>política de privacidad</a>. Puedo pedir el borrado cuando quiera.</span>
+          </label>
+        </>
+      )}
+      {guardado && (
+        <p role="status" style={{ margin: '0 0 12px', fontSize: 16, fontWeight: 700, color: '#B9E7C9' }}>
+          Guardado. Tu sitio en la lista de espera queda cuidado.
+        </p>
+      )}
+      <button type="button" onClick={enviar} disabled={enviando || guardado} className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '14px 28px', border: 0, fontSize: 16 }}>
         {boton}
       </button>
       <p style={{ margin: '12px 0 0', fontSize: 13, color: '#cfc6e0' }}>
-        Se abre tu correo para enviarlo a hola@quantum-holistic.com. Sin cobro y sin compromiso.
+{modo === 'lista' ? 'Guardamos solo tu correo para avisarte. Sin cobro y sin compromiso.' : 'Se abre tu correo para enviarlo a hola@quantum-holistic.com. Sin cobro y sin compromiso.'}
       </p>
     </div>
   );
