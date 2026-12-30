@@ -19,6 +19,45 @@ export function cleanPostTitle(title: string): string {
 
 export const POSTS: Post[] = [
   {
+    slug:        '2026-12-30-naranja-dulce-citrus-sinensis-sol-de-invierno',
+    cat:         'Herbología',
+    title:       'Naranja dulce (Citrus × sinensis): sol de invierno, bocado a bocado',
+    excerpt:     'A finales de diciembre el naranjo sigue verde y la fruta se enciende entre las hojas. Cuidarla es elegirla de cerca, comerla entera y sin prisas.',
+    date:        '30 dic 2026',
+    readingTime: '4 min',
+    image_url:   'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Sapindales_-_Citrus_sinensis_-_10.jpg/960px-Sapindales_-_Citrus_sinensis_-_10.jpg',
+    content: `
+<p>Hay días cortos que piden un color. En el Mediterráneo, a finales de diciembre, ese color cuelga del árbol: la naranja dulce (<em>Citrus × sinensis</em>), fruta de un cítrico de hoja perenne que pasa el invierno verde, con la cosecha madurando entre las hojas.</p>
+<p>Cuidar también es esto. Mirar lo que la tierra cercana ya está dando. Y comerlo en su momento, sin convertirlo en promesa.</p>
+
+<h2>Elegirla bien, de proximidad</h2>
+<p>Busca naranjas firmes y pesadas para su tamaño, con la piel lisa y un perfume claro al acercarla. El color ayuda, pero no lo dice todo: una naranja puede estar madura y guardar un tono algo verdoso, según la variedad y el frío que haya hecho.</p>
+<p>Guárdalas en un lugar fresco y ventilado, o en la nevera si van a esperar varios días. Revísalas de vez en cuando: una pieza dañada estropea a las vecinas.</p>
+
+<h2>Entera, mejor que en zumo</h2>
+<p>Prueba sencilla, de temporada: pela la naranja, retira la parte blanca más gruesa si te amarga y cómela gajo a gajo, despacio. O córtala en rodajas finas con un hilo de aceite de oliva virgen extra y unas hojas de menta, como postre de invierno.</p>
+<p>Comerla entera conserva su fibra y obliga a masticar. En zumo, en cambio, es fácil tomar varias piezas en un vaso, sin darse cuenta. La pieza entera cuida el ritmo; el zumo lo acelera.</p>
+<p>En la tradición ayurvédica el sabor ácido —<em>amla rasa</em>— tiene su lugar en la mesa, en pequeña cantidad y dentro de una comida completa. Lo contamos como legado cultural y culinario, sin promesas médicas ni diagnósticos.</p>
+
+<h2>La piel, solo si sabes de dónde viene</h2>
+<p>La ralladura de naranja perfuma un bizcocho, un arroz con leche o una infusión. Úsala solo de fruta apta para ello: lavada, sin ceras ni tratamientos de poscosecha, y rallando únicamente la parte naranja, sin llegar a lo blanco, que amarga.</p>
+<p>Si no sabes cómo se ha tratado la piel, no la uses. La fruta se come; la piel se pregunta.</p>
+
+<h2>Precauciones</h2>
+<p>Como alimento, la naranja dulce forma parte de la cocina tradicional. Aun así: si tienes alergia a los cítricos o a plantas de la familia de las rutáceas, ten precaución y consulta antes.</p>
+<p>Su acidez puede molestar si tienes reflujo o el estómago sensible, y el contacto frecuente con ácidos puede dañar el esmalte dental: mejor con comida que a solas, y enjuagarse con agua después. Si debes cuidar el azúcar de tu dieta, ten en cuenta que el zumo concentra el de varias piezas; coméntalo con tu médico.</p>
+<p>Y una distinción importante: la naranja dulce como fruta no es lo mismo que los extractos concentrados de naranja amarga (<em>Citrus × aurantium</em>) ni que el pomelo, que sí pueden interferir con algunos medicamentos. Si estás embarazada, das el pecho o tomas medicación, consulta con tu médico o farmacéutico antes de usar extractos, suplementos o aceite esencial de cítricos, y no ingieras aceite esencial. Si notas alguna reacción, suspende su uso y busca consejo profesional.</p>
+<p><em>Este artículo es divulgativo. No sustituye el consejo de un profesional sanitario.</em></p>
+
+<p><small>Fotografía: Emőke Dénes, «Sapindales - Citrus sinensis - 10», naranjo dulce con fruta, Wikimedia Commons, licencia CC BY-SA 4.0.</small></p>
+
+<h2>Seguir cuidando, juntos</h2>
+<p>Si quieres recibir las próximas piezas y formar parte de la comunidad que estamos cuidando, apúntate a la lista de espera por correo.</p>
+<p><a href="mailto:hola@quantum-holistic.com?subject=Quantum%20Pro">Apúntate a Quantum Pro</a></p>
+    `.trim(),
+  },
+
+  {
     slug:        '2026-12-29-alcachofa-cynara-scolymus-flor-de-invierno-que-se-cuida',
     cat:         'Herbología',
     title:       'Alcachofa (Cynara scolymus): la flor de invierno que se cuida en la cocina',
