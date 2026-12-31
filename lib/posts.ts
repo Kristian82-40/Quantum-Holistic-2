@@ -21,7 +21,7 @@ export const POSTS: Post[] = [
   {
     slug:        '2026-12-31-uva-vitis-vinifera-doce-uvas-ano-que-empieza-cuidando',
     cat:         'Herbología',
-    title:       'Uva (Vitis vinifera): doce uvas, un año que empieza cuidando',
+    title:       'Uva de mesa: doce uvas, un año que empieza cuidando',
     excerpt:     'Esta noche doce uvas marcan las campanadas. Detrás hay una vid, una bolsa de papel en el Vinalopó y una forma sencilla de cuidar: fruta entera, en su momento.',
     date:        '31 dic 2026',
     readingTime: '4 min',
