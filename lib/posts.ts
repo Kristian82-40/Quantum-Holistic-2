@@ -19,6 +19,47 @@ export function cleanPostTitle(title: string): string {
 
 export const POSTS: Post[] = [
   {
+    slug:        '2026-12-31-uva-vitis-vinifera-doce-uvas-ano-que-empieza-cuidando',
+    cat:         'Herbología',
+    title:       'Uva (Vitis vinifera): doce uvas, un año que empieza cuidando',
+    excerpt:     'Esta noche doce uvas marcan las campanadas. Detrás hay una vid, una bolsa de papel en el Vinalopó y una forma sencilla de cuidar: fruta entera, en su momento.',
+    date:        '31 dic 2026',
+    readingTime: '4 min',
+    image_url:   'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Vitis_vinifera.jpg/960px-Vitis_vinifera.jpg',
+    content: `
+<p>Esta noche, doce uvas. Una por campanada. Una por mes, dice la tradición.</p>
+<p>Detrás de ese gesto hay una planta: la vid (<em>Vitis vinifera</em>), trepadora mediterránea de hoja caduca que en diciembre descansa, sin hojas, mientras su fruta llega a la mesa. Cuidar también es saber eso. Qué planta es. De dónde viene. En qué momento se come.</p>
+
+<h2>Lo que aporta, sin humo</h2>
+<p>La uva de mesa es, sobre todo, agua y azúcares naturales —glucosa y fructosa—, con fibra en la piel, potasio y pequeñas cantidades de vitaminas. En la piel, sobre todo en las variedades oscuras, hay también compuestos fenólicos, los que dan color y parte del sabor.</p>
+<p>Comerla entera, con su piel bien lavada, conserva esa fibra y obliga a masticar baya a baya. En zumo se pierde buena parte de la fibra y es fácil tomar muchas uvas en un vaso. En pasas, el agua se va y el azúcar se concentra en poco volumen. La misma planta, tres ritmos distintos. Para esta noche, la fruta entera es la que mejor cuida el ritmo.</p>
+<p>En Ayurveda la uva se conoce como <em>draksha</em> y tiene su lugar en la mesa dentro de una comida completa, no como picoteo continuo. Lo contamos como legado cultural y culinario, sin promesas médicas ni diagnósticos.</p>
+
+<h2>La uva de diciembre tiene nombre propio</h2>
+<p>La uva fresca de finales de diciembre no llega por casualidad. En el valle del Vinalopó, en Alicante, cada racimo de uva de mesa embolsada crece protegido por una bolsa de papel puesta en la propia vid. La bolsa lo defiende de insectos, aves y mal tiempo, y retrasa su maduración.</p>
+<p>La variedad que protagoniza estas fechas es la Aledo, blanca, de piel fina y cosecha tardía. Por eso hay uva fresca cuando la vid ya perdió la hoja. Es cocina de temporada de verdad: una técnica agrícola paciente, no un capricho traído de lejos.</p>
+<p>Al elegirla, busca racimos firmes, con las bayas bien sujetas al tallo y sin piezas dañadas. Una capa fina y blanquecina sobre la piel, la pruina, es natural: protege la baya. Guárdala en la nevera sin lavar, lávala justo antes de comerla y sácala un rato antes para que no esté helada.</p>
+
+<h2>En la mesa, más allá de medianoche</h2>
+<p>Prueba sencilla, de invierno: escarola, uvas blancas partidas por la mitad, nueces y un hilo de aceite de oliva virgen extra, con unas gotas de vinagre suave. Dulce, amargo y crujiente en el mismo bocado. O el clásico de aquí: uvas con queso, sin añadir nada más.</p>
+<p>Y esta noche, prepáralas antes de las campanadas: lavadas, contadas y, si quieres, sin pepitas. Que el ritual sea celebrar, no atragantarse.</p>
+
+<h2>Precauciones</h2>
+<p>Como alimento, la uva forma parte de la cocina tradicional. Aun así: contiene azúcares naturales, así que si debes cuidar el azúcar de tu dieta, ten en cuenta la cantidad y coméntalo con tu médico, sobre todo con zumo y pasas, que lo concentran.</p>
+<p>Las uvas enteras son un riesgo de atragantamiento para niños pequeños: córtalas a lo largo en cuartos y supervisa siempre. Si tienes alergia a la uva, ten precaución; algunas personas sensibles a los sulfitos deben vigilar pasas y vino, donde pueden estar presentes.</p>
+<p>La fruta no es lo mismo que el vino ni que los extractos de semilla de uva en cápsulas. Si estás embarazada, das el pecho o tomas medicación, consulta con tu médico o farmacéutico antes de usar extractos o suplementos, y recuerda que el alcohol no es una forma de tomar uva. Y en casa, un aviso claro: las uvas y las pasas son tóxicas para perros y gatos. No se las des nunca.</p>
+<p>Si notas alguna reacción, suspende su uso y busca consejo profesional.</p>
+<p><em>Este artículo es divulgativo. No sustituye el consejo de un profesional sanitario.</em></p>
+
+<p><small>Fotografía: Bangin, «Vitis vinifera», racimos de uva en la vid, <a href="https://commons.wikimedia.org/wiki/File:Vitis_vinifera.jpg">Wikimedia Commons</a>, licencia <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</small></p>
+
+<h2>Seguir cuidando, juntos</h2>
+<p>Si quieres recibir las próximas piezas y formar parte de la comunidad que estamos cuidando, apúntate a la lista de espera por correo.</p>
+<p><a href="mailto:hola@quantum-holistic.com?subject=Quantum%20Pro">Apúntate a Quantum Pro</a></p>
+    `.trim(),
+  },
+
+  {
     slug:        '2026-12-30-naranja-dulce-citrus-sinensis-sol-de-invierno',
     cat:         'Herbología',
     title:       'Naranja dulce (Citrus × sinensis): sol de invierno, bocado a bocado',
