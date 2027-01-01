@@ -19,6 +19,48 @@ export function cleanPostTitle(title: string): string {
 
 export const POSTS: Post[] = [
   {
+    slug:        '2027-01-01-calcot-enero-huerta-fuego-mesa-compartida',
+    cat:         'Herbología',
+    title:       'Calçot: enero en la huerta, fuego breve y mesa compartida',
+    excerpt:     'Empieza el año y la huerta cercana ya tiene su gesto: un tallo blanco y dulce que se asa, se pela con los dedos y se comparte. Cuidar también es comer en temporada.',
+    date:        '1 ene 2027',
+    readingTime: '4 min',
+    image_url:   'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Cal%C3%A7ots_04.jpg/960px-Cal%C3%A7ots_04.jpg',
+    content: `
+<p>El año empieza y, en Cataluña, la huerta ya marca el calendario. Enero es tiempo de calçot: el brote tierno de la cebolla blanca (<em>Allium cepa</em>), cultivado de una forma muy concreta.</p>
+<p>La cebolla se replanta y, a medida que crece, se va cubriendo de tierra. En catalán, <em>calçar</em>. De ahí su nombre. Bajo la tierra, el tallo se alarga blanco, tierno y dulce, sin formar un bulbo grande. La tradición se cuenta desde Valls, en el Alt Camp, y la temporada va del invierno a la primavera, con su momento fuerte entre enero y marzo.</p>
+
+<h2>Lo que hay dentro, sin humo</h2>
+<p>El calçot es, sobre todo, agua y fibra, con azúcares propios que al asarse se vuelven dulces. Como otras plantas del género <em>Allium</em>, guarda fructanos —fibras fermentables, entre ellas inulina— y compuestos azufrados, los que dan su aroma característico al cortarlo.</p>
+<p>También hay flavonoides como la quercetina, más concentrados en las capas externas. Y aquí va la parte honesta: en la calçotada esas capas son las que se queman y se retiran. Lo que comemos es el corazón tierno. No hace falta exagerar el plato para cuidarlo. Su valor está en otro sitio: verdura de temporada, de cerca, cocinada al momento y comida en compañía.</p>
+<p>La salsa que lo acompaña, la salvitxada, pariente del romesco, lleva frutos secos, tomate, pimiento seco, ajo y aceite de oliva. Esa grasa no es un detalle menor: ayuda a absorber los compuestos liposolubles de la comida y convierte un tallo ligero en un bocado completo. Producto, refuerzo y conductor, en la misma mesa.</p>
+
+<h2>El fuego, con medida</h2>
+<p>El gesto tradicional es asarlo sobre llama viva, a menudo de sarmientos, hasta que la capa externa se ennegrece. Después se envuelve un momento para que el vapor termine de ablandar el interior, se pela con los dedos y se moja en la salsa.</p>
+<p>Cuidar también es saber qué parte no se come. La capa carbonizada se retira y se desecha; no se mastica lo quemado. En casa, sin brasa, funciona al horno fuerte o a la plancha, girándolo hasta que esté tierno, y terminándolo envuelto unos minutos. No es lo mismo que la fiesta, pero respeta la planta.</p>
+<p>Al elegirlos, busca manojos con el tallo blanco firme, sin partes blandas ni olor agrio, y las hojas verdes aún vivas. Guárdalos en la nevera, envueltos en un paño, y úsalos en pocos días.</p>
+
+<h2>Otra forma de llevarlo a la mesa</h2>
+<p>Pasada la calçotada, el calçot entra en la cocina diaria: cortado en trozos y salteado con aceite de oliva, en una tortilla, en un arroz de verduras de invierno o en una crema con patata y un hilo de aceite en crudo. La parte verde tierna también se aprovecha, picada como una cebolleta.</p>
+<p>En la mirada ayurvédica, el sabor picante tiene su lugar dentro de una comida completa, en su medida. Lo contamos como legado cultural y culinario, sin promesas médicas ni diagnósticos.</p>
+
+<h2>Precauciones</h2>
+<p>Como alimento, el calçot forma parte de la cocina tradicional. Aun así: si tienes alergia a la cebolla o a otras plantas del género <em>Allium</em>, ten precaución y consulta antes.</p>
+<p>Sus fructanos fermentan en el intestino. En cantidad grande pueden dar gases e hinchazón, y a las personas con intestino irritable o que siguen una pauta baja en FODMAP les puede sentar mal. También puede molestar si tienes reflujo. Empieza con pocos y escucha a tu cuerpo.</p>
+<p>La salsa lleva almendras y avellanas: ojo si hay alergia a frutos secos, y avisa siempre a quien se sienta a la mesa. A los niños pequeños, córtales el calçot en trozos y supervisa la comida.</p>
+<p>Y una distinción importante: el calçot como verdura no es lo mismo que los extractos concentrados de cebolla en cápsulas. Si estás embarazada, das el pecho o tomas medicación, consulta con tu médico o farmacéutico antes de usar extractos o suplementos. En casa, un aviso claro: la cebolla y sus parientes son tóxicos para perros y gatos. No se los des nunca.</p>
+<p>Si notas alguna reacción, suspende su uso y busca consejo profesional.</p>
+<p><em>Este artículo es divulgativo. No sustituye el consejo de un profesional sanitario.</em></p>
+
+<p><small>Fotografía: Wamito, «Calçots 04», calçots asados, <a href="https://commons.wikimedia.org/wiki/File:Cal%C3%A7ots_04.jpg">Wikimedia Commons</a>, dominio público.</small></p>
+
+<h2>Seguir cuidando, juntos</h2>
+<p>Si quieres recibir las próximas piezas y formar parte de la comunidad que estamos cuidando, apúntate a la lista de espera por correo.</p>
+<p><a href="mailto:hola@quantum-holistic.com?subject=Quantum%20Pro">Apúntate a Quantum Pro</a></p>
+    `.trim(),
+  },
+
+  {
     slug:        '2026-12-31-uva-vitis-vinifera-doce-uvas-ano-que-empieza-cuidando',
     cat:         'Herbología',
     title:       'Uva de mesa: doce uvas, un año que empieza cuidando',
