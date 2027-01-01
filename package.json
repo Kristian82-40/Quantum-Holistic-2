@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --ext .ts,.tsx",
-    "prepare": "husky"
+    "prepare": "husky",
+    "qa:mi-espacio": "BASE_URL=https://quantum-holistic.com playwright test tests/e2e/mi-espacio.spec.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.0",
