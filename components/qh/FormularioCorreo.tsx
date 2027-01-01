@@ -14,6 +14,7 @@ export default function FormularioCorreo({
   source,
   consentimientoTexto,
   guardadoTexto,
+  idioma = 'es',
 }: {
   asunto: string;
   etiqueta: string;
@@ -23,6 +24,7 @@ export default function FormularioCorreo({
   source?: string;
   consentimientoTexto?: string;
   guardadoTexto?: string;
+  idioma?: 'es' | 'en';
 }) {
   const [nombre, setNombre] = useState('');
   const [correo, setCorreo] = useState('');
@@ -32,6 +34,7 @@ export default function FormularioCorreo({
   const [enviando, setEnviando] = useState(false);
   const [guardado, setGuardado] = useState(false);
   const [empresa, setEmpresa] = useState('');
+  const en = idioma === 'en';
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const idNombre = `qh-nombre-${uid}`;
   const idCorreo = `qh-correo-${uid}`;
@@ -40,17 +43,17 @@ export default function FormularioCorreo({
 
   const enviar = async () => {
     if (!correo.trim()) {
-      setError('Escribe tu correo para que podamos responderte.');
+      setError(en ? 'Write your email so we can reply.' : 'Escribe tu correo para que podamos responderte.');
       document.getElementById(idCorreo)?.focus();
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim())) {
-      setError('Ese correo no parece completo. Revísalo, por favor: nombre@ejemplo.com.');
+      setError(en ? 'That email looks incomplete. Please check it: name@example.com.' : 'Ese correo no parece completo. Revísalo, por favor: nombre@ejemplo.com.');
       document.getElementById(idCorreo)?.focus();
       return;
     }
     if (modo === 'lista' && !consentimiento) {
-      setError('Marca la casilla de consentimiento para guardar tu correo.');
+      setError(en ? 'Tick the consent box to save your email.' : 'Marca la casilla de consentimiento para guardar tu correo.');
       return;
     }
     setError('');
@@ -65,7 +68,7 @@ export default function FormularioCorreo({
         if (!res.ok) throw new Error('no guardado');
         setGuardado(true);
       } catch {
-        setError('No se pudo guardar. Prueba otra vez o escríbenos a hola@quantum-holistic.com.');
+        setError(en ? 'Could not save. Try again or write to hola@quantum-holistic.com.' : 'No se pudo guardar. Prueba otra vez o escríbenos a hola@quantum-holistic.com.');
       } finally {
         setEnviando(false);
       }
@@ -98,23 +101,23 @@ export default function FormularioCorreo({
     <div className="qh-formulario-correo">
       <style>{`.qh-formulario-correo input:focus-visible, .qh-formulario-correo textarea:focus-visible, .qh-formulario-correo button:focus-visible { outline: 3px solid #FF8A75; outline-offset: 2px; }`}</style>
       <p style={{ margin: '0 0 12px', fontSize: 15, color: '#E6DDF0' }}>{etiqueta}</p>
-      <label htmlFor={idNombre} style={rotulo}>Tu nombre</label>
-      <input id={idNombre} name="nombre" style={campo} value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Tu nombre" autoComplete="name" />
-      <label htmlFor={idCorreo} style={rotulo}>Tu correo</label>
+      <label htmlFor={idNombre} style={rotulo}>{en ? 'Your name' : 'Tu nombre'}</label>
+      <input id={idNombre} name="nombre" style={campo} value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder={en ? 'Your name' : 'Tu nombre'} autoComplete="name" />
+      <label htmlFor={idCorreo} style={rotulo}>{en ? 'Your email' : 'Tu correo'}</label>
       <input
         id={idCorreo}
         name="correo"
         style={campo}
         value={correo}
         onChange={(e) => { setCorreo(e.target.value); if (error) setError(''); }}
-        placeholder="Tu correo"
+        placeholder={en ? 'Your email' : 'Tu correo'}
         type="email"
         autoComplete="email"
         required
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? idError : undefined}
       />
-      <label htmlFor={idMensaje} style={rotulo}>Tu mensaje</label>
+      <label htmlFor={idMensaje} style={rotulo}>{en ? 'Your message' : 'Tu mensaje'}</label>
       <textarea id={idMensaje} name="mensaje" style={{ ...campo, minHeight: 90, resize: 'vertical' }} value={mensaje} onChange={(e) => setMensaje(e.target.value)} placeholder={placeholder} />
       {error && (
         <p id={idError} role="alert" style={{ margin: '0 0 12px', fontSize: 15, fontWeight: 600, color: '#FFB4A6' }}>
@@ -126,7 +129,7 @@ export default function FormularioCorreo({
           <input type="text" name="empresa" value={empresa} onChange={(e) => setEmpresa(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />
           <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', margin: '0 0 12px', fontSize: 14, lineHeight: 1.5, color: '#E6DDF0' }}>
             <input type="checkbox" checked={consentimiento} onChange={(e) => setConsentimiento(e.target.checked)} required style={{ marginTop: 3, width: 18, height: 18 }} />
-            <span>{consentimientoTexto ?? 'Acepto que guardéis mi correo para avisarme de Quantum Pro, según la'} <a href="/privacidad" style={{ color: '#FFB4A6' }}>política de privacidad</a>. Puedo pedir el borrado cuando quiera.</span>
+            <span>{consentimientoTexto ?? 'Acepto que guardéis mi correo para avisarme de Quantum Pro, según la'} <a href="/privacidad" style={{ color: '#FFB4A6' }}>{en ? 'privacy policy' : 'política de privacidad'}</a>{en ? '. I can ask for deletion at any time.' : '. Puedo pedir el borrado cuando quiera.'}</span>
           </label>
         </>
       )}
@@ -139,7 +142,7 @@ export default function FormularioCorreo({
         {boton}
       </button>
       <p style={{ margin: '12px 0 0', fontSize: 13, color: '#cfc6e0' }}>
-{modo === 'lista' ? 'Guardamos solo tu correo para avisarte. Sin cobro y sin compromiso.' : 'Se abre tu correo para enviarlo a hola@quantum-holistic.com. Sin cobro y sin compromiso.'}
+{modo === 'lista' ? en ? 'We keep only your email to let you know. No charge, no commitment.' : 'Guardamos solo tu correo para avisarte. Sin cobro y sin compromiso.' : en ? 'Your email app opens to write to hola@quantum-holistic.com. No charge, no commitment.' : 'Se abre tu correo para enviarlo a hola@quantum-holistic.com. Sin cobro y sin compromiso.'}
       </p>
     </div>
   );
