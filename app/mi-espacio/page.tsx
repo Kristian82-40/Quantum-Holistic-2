@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import QhShell from '@/components/qh/Shell';
-import FormularioCorreo from '@/components/qh/FormularioCorreo';
+import Escaparate from '@/components/mi-espacio/Escaparate';
 import RedeemCodeForm from '@/components/mi-espacio/RedeemCodeForm';
 import SpaceNotes from '@/components/mi-espacio/SpaceNotes';
 import SpacePhotos from '@/components/mi-espacio/SpacePhotos';
@@ -41,49 +41,7 @@ export default async function MiEspacioPage() {
         <h1 style={{ margin: '0 0 24px', fontSize: 64, lineHeight: 1.05 }}>Mi espacio</h1>
         {state.user && <ThemePicker inicial={state.theme} conSesion />}
 
-        {!state.user && (
-          <div className="me-escaparate">
-            <div className="me-hero me-entra-izquierda">
-              <p style={lead}>Tu rincón privado dentro de Quantum.</p>
-              <p style={body}>
-                Mi espacio es solo por invitación. Primero recogemos tu correo en el taller
-                y después te enviamos tu enlace personal. Sin descargar ninguna app.
-              </p>
-              <ol className="me-pasos">
-                <li><strong>1. Tu correo.</strong> Lo dejamos anotado contigo en sala.</li>
-                <li><strong>2. Tu enlace.</strong> Te lo enviamos solo a ti.</li>
-                <li><strong>3. Tu código.</strong> En el taller activas tu espacio.</li>
-              </ol>
-              <p style={body}>
-                Solo personas adultas. Sin diagnósticos ni promesas: tu salud la llevas
-                siempre con tu médico. No nos mandes datos de salud.
-              </p>
-              <p className="me-acciones">
-                <a href="/talleres" className="me-boton">Ver próximos talleres</a>
-                <a href="/login" className="me-boton me-boton-claro">Ya tengo invitación</a>
-              </p>
-            </div>
-            <figure className="me-foto me-entra-derecha">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/plants/calendula-cientifica.jpg" alt="Olivo mediterráneo en luz dorada" />
-              <figcaption>Raíz, planta y mesa. Tu proceso, por etapas.</figcaption>
-            </figure>
-            <div className="me-correo me-entra-izquierda">
-              <h2>Déjanos tu correo</h2>
-              <p>Para enviarte la invitación cuando vengas a un taller. No se crea ninguna cuenta todavía.</p>
-              <FormularioCorreo
-                asunto="Invitación a Mi espacio"
-                etiqueta="Tu correo, para tu enlace personal."
-                placeholder="Taller al que vendrás (opcional)"
-                boton="Guardar mi correo"
-                modo="lista"
-                source="mi_espacio_invitacion"
-                consentimientoTexto="Acepto que guardéis mi correo para enviarme la invitación a Mi espacio, según la"
-                guardadoTexto="Correo guardado. Te enviaremos tu enlace personal tras el taller."
-              />
-            </div>
-          </div>
-        )}
+        {!state.user && <Escaparate />}
 
         {state.user && state.status !== 'active' && (
           <>
