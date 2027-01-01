@@ -106,3 +106,12 @@
 
 .me-lead{margin:0 0 20px;font-size:21px;line-height:1.65;color:var(--me-text)}
 .me-body{margin:0 0 20px;font-size:18px;line-height:1.65;color:var(--me-text);max-width:720px}
+
+.me-scroll{opacity:0;transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.22,.8,.28,1),box-shadow .45s ease}
+.me-desde-izquierda{transform:translateX(-70px)}
+.me-desde-derecha{transform:translateX(70px)}
+.me-scroll.me-visible{opacity:1;transform:none}
+.me-pasos li.me-scroll{transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.22,.8,.28,1),box-shadow .45s ease}
+.me-pasos li.me-visible:hover{transform:translateY(-4px)}
+.me-foto.me-visible:hover,.me-foto.me-visible:active{transform:translateY(-8px)}
+@media(prefers-reduced-motion:reduce){.me-scroll{opacity:1;transform:none;transition:none}}
