@@ -7,17 +7,17 @@ const T={
 };
 export default function Escaparate(){
  const [idioma,setIdioma]=useState<'es'|'en'>('es');
- useEffect(()=>{const leer=()=>setIdioma(localStorage.getItem('qh-idioma')==='en'?'en':'es');leer();window.addEventListener('qh-controles',leer);return()=>window.removeEventListener('qh-controles',leer)},[]);
+ useEffect(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('me-visible',e.isIntersecting)),{threshold:.18});document.querySelectorAll('.me-scroll').forEach(el=>io.observe(el));const leer=()=>setIdioma(localStorage.getItem('qh-idioma')==='en'?'en':'es');leer();window.addEventListener('qh-controles',leer);return()=>{io.disconnect();window.removeEventListener('qh-controles',leer)}},[]);
  const t=T[idioma];
  return <div className="me-escaparate">
-  <div className="me-hero me-entra-izquierda">
-   <p className="me-lead">{t.lead}</p><p className="me-body">{t.body}</p>
-   <ol className="me-pasos">{t.pasos.map(([a,b])=><li key={a}><strong>{a}</strong> {b}</li>)}</ol>
-   <p className="me-body">{t.aviso}</p>
-   <p className="me-acciones"><a href="/talleres" className="me-boton">{t.talleres}</a><a href="/login" className="me-boton me-boton-claro">{t.invitacion}</a></p>
+  <div className="me-hero">
+   <p className="me-lead me-scroll me-desde-izquierda">{t.lead}</p><p className="me-body me-scroll me-desde-izquierda">{t.body}</p>
+   <ol className="me-pasos">{t.pasos.map(([a,b])=><li key={a} className="me-scroll me-desde-izquierda"><strong>{a}</strong> {b}</li>)}</ol>
+   <p className="me-body me-scroll me-desde-izquierda">{t.aviso}</p>
+   <p className="me-acciones me-scroll me-desde-izquierda"><a href="/talleres" className="me-boton">{t.talleres}</a><a href="/login" className="me-boton me-boton-claro">{t.invitacion}</a></p>
   </div>
-  <figure className="me-foto me-entra-derecha"><img src="/images/plants/calendula-cientifica.jpg" alt={idioma==='es'?'Olivo mediterráneo en luz dorada':'Mediterranean olive tree in golden light'}/><figcaption>{t.foto}</figcaption></figure>
-  <div className="me-correo me-entra-izquierda"><h2>{t.correo}</h2><p>{t.correoBody}</p>
+  <figure className="me-foto me-scroll me-desde-derecha"><img src="/images/plants/calendula-cientifica.jpg" alt={idioma==='es'?'Olivo mediterráneo en luz dorada':'Mediterranean olive tree in golden light'}/><figcaption>{t.foto}</figcaption></figure>
+  <div className="me-correo me-scroll me-desde-izquierda"><h2>{t.correo}</h2><p>{t.correoBody}</p>
    <FormularioCorreo asunto="Invitación a Mi espacio" etiqueta={t.etiqueta} placeholder={t.placeholder} boton={t.boton} modo="lista" source="mi_espacio_invitacion" consentimientoTexto={t.consent} guardadoTexto={t.guardado}/>
   </div>
  </div>
