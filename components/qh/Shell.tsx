@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { fraunces, inter } from './fonts';
 import { SITE_CONFIG } from '@/lib/config';
 import './qh.css';
+import HeaderMadre from './HeaderMadre';
 
 type Seccion = 'diccionario' | 'blog' | 'terapeutas' | 'talleres' | 'mi-espacio' | null;
 
@@ -14,22 +15,7 @@ const NAV: { id: Exclude<Seccion, null> | 'elaboracion'; label: string; href: st
   { id: 'mi-espacio', label: 'Mi espacio', href: '/mi-espacio' },
 ];
 
-export function QhHeader({ activa = null, cta = false }: { activa?: Seccion; cta?: boolean }) {
-  return (
-    <header style={{ background: '#2B3A2C', color: '#F6EFE4', display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between', padding: '20px 64px' }}>
-      <Link href="/" className="serif" style={{ fontSize: 24, fontWeight: 600, color: '#F6EFE4' }}>Quantum Holistic</Link>
-      <nav className="nav" aria-label="Navegación principal" style={{ display: 'flex', flexWrap: 'wrap', gap: 28, fontSize: 16, fontWeight: 500 }}>
-        {NAV.map((n) => (
-          <Link key={n.id} href={n.href} aria-current={n.id === activa ? 'page' : undefined}
-            style={n.id === activa ? { color: '#E8B34B' } : undefined}>{n.label}</Link>
-        ))}
-      </nav>
-      {cta && (
-        <Link href="/diccionario" className="cut btn" style={{ background: '#C98A2D', color: '#1C1306', padding: '12px 24px' }}>Entrar al diccionario</Link>
-      )}
-    </header>
-  );
-}
+export function QhHeader(props:{activa?:Seccion;cta?:boolean}){return <HeaderMadre {...props}/>}
 
 // Pie: solo iconos de redes. Las que aún no tienen dirección quedan sin enlace (no se inventan).
 const REDES: { label: string; href: string | null; icono: React.ReactNode }[] = [

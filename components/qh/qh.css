@@ -47,3 +47,11 @@
   .qh .card:hover,.qh .pc:hover,.qh .tc:hover,.qh .hex:hover{transform:none}
   .qh .card:hover img{clip-path:none}
 }
+
+.qh-header-madre{background:#2B3A2C;color:#F6EFE4;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 64px}
+.qh-logo{font-size:24px;font-weight:600;color:#F6EFE4;white-space:nowrap}
+.qh-nav-scroll{display:flex;flex-wrap:nowrap;gap:28px;font-size:16px;font-weight:500;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 2px}
+.qh-nav-scroll::-webkit-scrollbar{display:none}.qh-nav-scroll a{white-space:nowrap}
+.qh-controles{display:flex;gap:10px;align-items:center}.qh-controles button{min-width:48px;min-height:48px;border-radius:999px;border:1.5px solid #E8B34B;background:transparent;color:#F6EFE4;font:inherit;font-weight:700;cursor:pointer;transition:transform .35s ease,background .35s ease}.qh-controles button:hover{transform:translateY(-2px);background:rgba(232,179,75,.18)}
+.qh-cta{background:#C98A2D;color:#1C1306;padding:12px 24px;white-space:nowrap}
+@media(max-width:700px){.qh-header-madre{padding:18px 20px}.qh-nav-scroll{order:3;width:100%;gap:24px}.qh-controles{margin-left:auto}}
