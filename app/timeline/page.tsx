@@ -25,7 +25,7 @@ export default function TimelinePage() {
   const [red, setRed] = useState('Todas');
   const [tema, setTema] = useState('Todos');
   const visibles = useMemo(() => piezas.filter(p => (red === 'Todas' || p.red === red) && (tema === 'Todos' || p.tema === tema)), [red, tema]);
-  const meses = [...new Set(visibles.map(p => p.mes))];
+  const meses = Array.from(new Set(visibles.map(p => p.mes)));
   const btn = (activo: boolean) => ({ padding: '10px 16px', borderRadius: 999, border: '2px solid #F6EFE4', background: activo ? '#FF8A75' : 'transparent', color: activo ? '#1C1306' : '#F6EFE4', font: 'inherit', cursor: 'pointer' } as const);
   return (
     <main style={{ background: '#2A2342', color: '#F6EFE4', minHeight: '100vh', padding: '56px 24px 80px', fontFamily: 'inherit' }}>
