@@ -7,6 +7,18 @@ function getResend(): Resend {
   return new Resend(process.env.RESEND_API_KEY);
 }
 
+export async function sendLeadNotification(email: string, source: string): Promise<void> {
+  const resend = getResend();
+  const { error } = await resend.emails.send({
+    from: FROM,
+    to: 'hola@quantum-holistic.com',
+    replyTo: email,
+    subject: `Nuevo correo Mi espacio: ${email}`,
+    text: `Nuevo lead guardado.\n\nCorreo: ${email}\nOrigen: ${source}\nFecha: ${new Date().toISOString()}\n\nResponder a este correo escribe directamente a la persona.`,
+  });
+  if (error) throw new Error(error.message);
+}
+
 export async function sendWelcomeEmail(
   to: string,
   billingCycle: 'monthly' | 'annual'

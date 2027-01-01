@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { sendLeadNotification } from '@/lib/email';
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SERVICE_KEY  = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -50,5 +51,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'No se pudo guardar' }, { status: 502 });
   }
 
-  return NextResponse.json({ ok: true });
+  let aviso = false;
+  if (source === 'mi_espacio_invitacion') {
+    try {
+      await sendLeadNotification(email.toLowerCase().trim(), source);
+      aviso = true;
+    } catch (e) {
+      console.error('[leads] aviso hola@ falló:', e);
+    }
+  }
+
+  return NextResponse.json({ ok: true, aviso });
 }
