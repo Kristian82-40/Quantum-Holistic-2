@@ -19,8 +19,7 @@ export default function LoginPage() {
         <h1 style={s.title}>Entrar a Mi espacio</h1>
         <p style={s.intro}>
           Te enviamos un código de un solo uso a tu correo. Sin descargar ninguna app: entra con el navegador que ya tienes, en iPhone o Android.
-          Si es tu primera vez, se crea tu cuenta y tu Mi espacio vacío,
-          en lista de espera de Quantum Pro.
+          Solo para personas invitadas tras un taller. Si aún no tienes invitación, déjanos tu correo en Mi espacio.
         </p>
         <Suspense fallback={null}>
           <LoginForm />

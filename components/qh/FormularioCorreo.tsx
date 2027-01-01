@@ -12,6 +12,8 @@ export default function FormularioCorreo({
   boton,
   modo = 'correo',
   source,
+  consentimientoTexto,
+  guardadoTexto,
 }: {
   asunto: string;
   etiqueta: string;
@@ -19,6 +21,8 @@ export default function FormularioCorreo({
   boton: string;
   modo?: 'correo' | 'lista';
   source?: string;
+  consentimientoTexto?: string;
+  guardadoTexto?: string;
 }) {
   const [nombre, setNombre] = useState('');
   const [correo, setCorreo] = useState('');
@@ -46,7 +50,7 @@ export default function FormularioCorreo({
       return;
     }
     if (modo === 'lista' && !consentimiento) {
-      setError('Marca la casilla de consentimiento para guardar tu sitio.');
+      setError('Marca la casilla de consentimiento para guardar tu correo.');
       return;
     }
     setError('');
@@ -122,13 +126,13 @@ export default function FormularioCorreo({
           <input type="text" name="empresa" value={empresa} onChange={(e) => setEmpresa(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />
           <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', margin: '0 0 12px', fontSize: 14, lineHeight: 1.5, color: '#E6DDF0' }}>
             <input type="checkbox" checked={consentimiento} onChange={(e) => setConsentimiento(e.target.checked)} required style={{ marginTop: 3, width: 18, height: 18 }} />
-            <span>Acepto que guardéis mi correo para avisarme de Quantum Pro, según la <a href="/privacidad" style={{ color: '#FFB4A6' }}>política de privacidad</a>. Puedo pedir el borrado cuando quiera.</span>
+            <span>{consentimientoTexto ?? 'Acepto que guardéis mi correo para avisarme de Quantum Pro, según la'} <a href="/privacidad" style={{ color: '#FFB4A6' }}>política de privacidad</a>. Puedo pedir el borrado cuando quiera.</span>
           </label>
         </>
       )}
       {guardado && (
         <p role="status" style={{ margin: '0 0 12px', fontSize: 16, fontWeight: 700, color: '#B9E7C9' }}>
-          Guardado. Tu sitio en la lista de espera queda cuidado.
+          {guardadoTexto ?? 'Guardado. Tu sitio en la lista de espera queda cuidado.'}
         </p>
       )}
       <button type="button" onClick={enviar} disabled={enviando || guardado} className="cut btn" style={{ background: '#FF8A75', color: '#1C1306', padding: '14px 28px', border: 0, fontSize: 16 }}>
