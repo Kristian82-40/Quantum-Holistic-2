@@ -15,12 +15,12 @@ export async function POST(req: NextRequest) {
   // Campo trampa anti-robots: si viene relleno, no se guarda nada.
   if (empresa) return NextResponse.json({ ok: true });
 
-  const fuentes = ['waitlist_pro', 'chat_paywall', 'ritual_descanso_waitlist', 'primera_noche_regalo', 'pro_waitlist'];
+  const fuentes = ['waitlist_pro', 'chat_paywall', 'ritual_descanso_waitlist', 'primera_noche_regalo', 'pro_waitlist', 'mi_espacio_invitacion'];
   if (source && !fuentes.includes(source)) {
     return NextResponse.json({ error: 'Origen no válido' }, { status: 400 });
   }
   // La lista de espera exige consentimiento explícito comprobable.
-  if (source === 'waitlist_pro' && consent !== true) {
+  if ((source === 'waitlist_pro' || source === 'mi_espacio_invitacion') && consent !== true) {
     return NextResponse.json({ error: 'Falta el consentimiento' }, { status: 400 });
   }
 

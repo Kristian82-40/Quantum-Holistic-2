@@ -68,7 +68,7 @@ export default function MagicLinkForm({ mode, redirectPath = '/mi-espacio' }: Pr
       email: email.trim(),
       options: {
         emailRedirectTo,
-        shouldCreateUser: true,
+        shouldCreateUser: false,
         ...(captchaToken ? { captchaToken } : {}),
         ...(fullName.trim() ? { data: { full_name: fullName.trim() } } : {}),
       },
@@ -113,8 +113,7 @@ export default function MagicLinkForm({ mode, redirectPath = '/mi-espacio' }: Pr
           Si ese correo puede recibir mensajes, te hemos enviado un código y un enlace de
           un solo uso. <strong>No necesitas descargar Chrome ni Google.</strong> Entra con
           el navegador que ya tienes, en iPhone o Android: escribe aquí el código del correo
-          y entras sin salir de esta página. Al confirmarlo se crea tu Mi espacio vacío, en
-          lista de espera de Quantum Pro.
+          y entras sin salir de esta página. Solo funciona si ya recibiste tu invitación.
         </p>
         <form onSubmit={handleCode} style={{ marginTop: '20px' }}>
           <div style={s.field}>
@@ -193,7 +192,7 @@ export default function MagicLinkForm({ mode, redirectPath = '/mi-espacio' }: Pr
       </button>
       <p style={s.note}>
         Sin contraseña y sin descargar ninguna app: entra con el navegador que ya tienes, en iPhone o Android. El código es de un solo uso y caduca pronto.
-        Tu espacio se activa solo con el código de un taller.
+        Mi espacio es solo por invitación y se activa con el código de un taller.
       </p>
     </form>
   );

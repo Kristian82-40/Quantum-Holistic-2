@@ -70,7 +70,7 @@ export default async function TalleresPage() {
         <div className="cut" style={{ background: '#2A2342', padding: 36, marginTop: 32, fontSize: 18, lineHeight: 1.65, color: '#F6EFE4' }}>
           <h3 style={{ margin: '0 0 16px', fontSize: 30 }}>Cómo entrar</h3>
           <p><strong>Inscripción según Estudi 6.</strong> La inscripción y las condiciones las gestiona Estudi 6.</p>
-          <p><strong>Entrada abierta a Mi espacio:</strong> te registras una sola vez en <a href="/mi-espacio/" style={{ color: '#FFB4A6' }}>Mi espacio</a> y tu espacio queda creado. En la sala, con el código del taller, se activa tu acompañamiento. Un solo registro, y el taller presencial hace el resto.</p>
+          <p><strong>Mi espacio, por invitación:</strong> en sala recogemos tu correo y te enviamos tu enlace personal. Con el código del taller activas tu acompañamiento. <a href="/mi-espacio/" style={{ color: '#FFB4A6' }}>Ver Mi espacio</a>.</p>
           <p style={{ marginBottom: 0 }}>Ven a Casa del Mar, Aula Mar. Lo demás lo cuidamos paso a paso.</p>
         </div>
       </section>

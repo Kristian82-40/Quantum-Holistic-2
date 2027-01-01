@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import QhShell from '@/components/qh/Shell';
-import MagicLinkForm from '@/components/auth/MagicLinkForm';
+import FormularioCorreo from '@/components/qh/FormularioCorreo';
 import RedeemCodeForm from '@/components/mi-espacio/RedeemCodeForm';
 import SpaceNotes from '@/components/mi-espacio/SpaceNotes';
 import SpacePhotos from '@/components/mi-espacio/SpacePhotos';
@@ -10,7 +10,7 @@ import { getMiEspacioState } from '@/lib/mi-espacio';
 
 export const metadata: Metadata = {
   title: 'Mi espacio',
-  description: 'Un pequeño espacio privado dentro de Quantum: tu proceso por etapas, tus plantas y recetas. Se crea al entrar con tu correo y se activa con el código de un taller.',
+  description: 'Espacio privado de Quantum Holistic, solo por invitación tras un taller. Déjanos tu correo y te enviamos tu enlace personal.',
   alternates: { canonical: '/mi-espacio' },
   robots: { index: false, follow: false },
 };
@@ -35,32 +35,54 @@ export default async function MiEspacioPage() {
 
   return (
     <QhShell activa="mi-espacio" fondo="#2B3A2C">
-      <section className="qh-espacio" data-tema={state.theme} style={{ padding: '72px 64px 88px' }}>
-        <div style={{ maxWidth: 920 }}>
+      <section className="qh-espacio me-pagina" data-tema={state.user ? state.theme : 'claro'}>
+        <div className="me-contenedor">
         <p style={kicker}>Quantum Holistic</p>
         <h1 style={{ margin: '0 0 24px', fontSize: 64, lineHeight: 1.05 }}>Mi espacio</h1>
-        <ThemePicker inicial={state.theme} conSesion={Boolean(state.user)} />
+        {state.user && <ThemePicker inicial={state.theme} conSesion />}
 
         {!state.user && (
-          <>
-            <p style={lead}>Un lugar privado dentro de Quantum para tu proceso por etapas.</p>
-            <p style={body}>
-              Entra con tu correo: te enviamos un código de un solo uso y, al confirmarlo aquí mismo, sin descargar ninguna app y con el navegador que ya tienes,
-              se crea tu Mi espacio vacío, en lista de espera de Quantum Pro.
-            </p>
-            <p style={body}>
-              Tu espacio se activa con el código de un taller, entregado en sala o en el
-              correo posterior. El código caduca a los 30 días. Sin código, todavía no hay
-              fotos ni acompañamiento.
-            </p>
-            <p style={body}>
-              Aquí no hay diagnósticos ni promesas ni análisis clínicos: tu salud la llevas
-              siempre con tu médico. Solo personas adultas. No nos mandes datos de salud.
-            </p>
-            <div style={cardLight}>
-              <MagicLinkForm mode="login" redirectPath="/mi-espacio" />
+          <div className="me-escaparate">
+            <div className="me-hero me-entra-izquierda">
+              <p style={lead}>Tu rincón privado dentro de Quantum.</p>
+              <p style={body}>
+                Mi espacio es solo por invitación. Primero recogemos tu correo en el taller
+                y después te enviamos tu enlace personal. Sin descargar ninguna app.
+              </p>
+              <ol className="me-pasos">
+                <li><strong>1. Tu correo.</strong> Lo dejamos anotado contigo en sala.</li>
+                <li><strong>2. Tu enlace.</strong> Te lo enviamos solo a ti.</li>
+                <li><strong>3. Tu código.</strong> En el taller activas tu espacio.</li>
+              </ol>
+              <p style={body}>
+                Solo personas adultas. Sin diagnósticos ni promesas: tu salud la llevas
+                siempre con tu médico. No nos mandes datos de salud.
+              </p>
+              <p className="me-acciones">
+                <a href="/talleres" className="me-boton">Ver próximos talleres</a>
+                <a href="/login" className="me-boton me-boton-claro">Ya tengo invitación</a>
+              </p>
             </div>
-          </>
+            <figure className="me-foto me-entra-derecha">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/plants/calendula-cientifica.jpg" alt="Olivo mediterráneo en luz dorada" />
+              <figcaption>Raíz, planta y mesa. Tu proceso, por etapas.</figcaption>
+            </figure>
+            <div className="me-correo me-entra-izquierda">
+              <h2>Déjanos tu correo</h2>
+              <p>Para enviarte la invitación cuando vengas a un taller. No se crea ninguna cuenta todavía.</p>
+              <FormularioCorreo
+                asunto="Invitación a Mi espacio"
+                etiqueta="Tu correo, para tu enlace personal."
+                placeholder="Taller al que vendrás (opcional)"
+                boton="Guardar mi correo"
+                modo="lista"
+                source="mi_espacio_invitacion"
+                consentimientoTexto="Acepto que guardéis mi correo para enviarme la invitación a Mi espacio, según la"
+                guardadoTexto="Correo guardado. Te enviaremos tu enlace personal tras el taller."
+              />
+            </div>
+          </div>
         )}
 
         {state.user && state.status !== 'active' && (
@@ -227,7 +249,3 @@ const aviso: React.CSSProperties = {
 };
 const h2: React.CSSProperties = { margin: '48px 0 18px', fontSize: 30, lineHeight: 1.2, color: 'var(--me-text)' };
 const link: React.CSSProperties = { color: 'var(--me-accent)' };
-const cardLight: React.CSSProperties = {
-  background: 'var(--me-surface)', border: '1px solid var(--me-border)', borderRadius: 'var(--me-radius)', padding: '36px 36px 28px',
-  maxWidth: 520, marginTop: 36,
-};

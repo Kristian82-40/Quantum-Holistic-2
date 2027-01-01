@@ -7,15 +7,13 @@ export default function RegistroPage() {
     <main style={s.page}>
       <div style={s.card}>
         <p style={s.label}>Quantum Holistic</p>
-        <h1 style={s.title}>Crear Mi espacio</h1>
+        <h1 style={s.title}>Mi espacio, por invitación</h1>
         <p style={s.intro}>
-          Tu espacio nace vacío, en lista de espera de Quantum Pro.
-          Se activa solo con el código de un taller, que caduca a los 30 días.
-          Sin código no hay fotos ni acompañamiento todavía.
+          Primero recogemos tu correo en el taller y te enviamos tu enlace personal. Después activas tu espacio con el código de sala.
         </p>
         <MagicLinkForm mode="registro" redirectPath="/mi-espacio" />
         <p style={s.footer}>
-          ¿Ya tienes cuenta?{' '}
+          ¿Ya tienes invitación?{' '}
           <a href="/login" style={s.link}>Entra con tu correo</a>
         </p>
       </div>
