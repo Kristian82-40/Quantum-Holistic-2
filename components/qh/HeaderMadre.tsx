@@ -1,8 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-type Seccion='diccionario'|'blog'|'terapeutas'|'talleres'|'mi-espacio'|null;
-const NAV=[['diccionario','Diccionario','Dictionary','/diccionario'],['elaboracion','Elaboración','Making','/#proceso'],['blog','Blog','Blog','/blog'],['terapeutas','Terapeutas','Therapists','/terapeutas'],['talleres','Talleres','Workshops','/talleres'],['mi-espacio','Mi espacio','My space','/mi-espacio']] as const;
+type Seccion='diccionario'|'blog'|'terapeutas'|'talleres'|'mi-espacio'|'oportunidades'|null;
+const NAV=[['diccionario','Diccionario','Dictionary','/diccionario'],['elaboracion','Elaboración','Making','/#proceso'],['blog','Blog','Blog','/blog'],['terapeutas','Terapeutas','Therapists','/terapeutas'],['talleres','Talleres','Workshops','/talleres'],['mi-espacio','Mi espacio','My space','/mi-espacio'],['oportunidades','Oportunidades','Opportunities','/oportunidades']] as const;
 export default function HeaderMadre({activa=null,cta=false}:{activa?:Seccion;cta?:boolean}){
  const [idioma,setIdioma]=useState<'es'|'en'>('es'); const [modo,setModo]=useState<'dia'|'noche'>('dia');
  useEffect(()=>{const i=localStorage.getItem('qh-idioma')==='en'?'en':'es';const m=localStorage.getItem('qh-modo')==='noche'?'noche':'dia';setIdioma(i);setModo(m);aplicar(i,m)},[]);
