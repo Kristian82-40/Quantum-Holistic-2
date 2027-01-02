@@ -19,6 +19,46 @@ export function cleanPostTitle(title: string): string {
 
 export const POSTS: Post[] = [
   {
+    slug:        '2027-01-02-romero-arbusto-florece-invierno-cuida-cocina',
+    cat:         'Herbología',
+    title:       'Romero: el arbusto que florece en invierno y cuida la cocina',
+    excerpt:     'En enero, cuando la huerta descansa, el romero sigue verde y a menudo en flor. Una ramita basta: aroma, química y cocina de temporada, sin humo.',
+    date:        '2 ene 2027',
+    readingTime: '4 min',
+    image_url:   'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Rosmarinus_officinalis133095382.jpg/960px-Rosmarinus_officinalis133095382.jpg',
+    content: `
+<p>Hay plantas de temporada. Y hay plantas que sostienen todas las temporadas. El romero (<em>Salvia rosmarinus</em>, antes <em>Rosmarinus officinalis</em>) es de las segundas: arbusto perenne mediterráneo, de hojas estrechas como agujas, que en pleno invierno sigue verde en el Garraf y en buena parte de la costa, y no pocas veces se llena de flores azuladas o lilas cuando casi nada más florece.</p>
+<p>Cuidar también es esto. Mirar lo que ya está cerca, en el borde del camino, en el jardín o en una maceta al sol. Y usar poco, porque con el romero poco es mucho.</p>
+
+<h2>Lo que hay dentro, sin humo</h2>
+<p>El perfume del romero no es un misterio: es química. Sus hojas guardan aceites esenciales con 1,8-cineol, alcanfor y alfa-pineno, entre otros compuestos volátiles. Son los que se liberan al frotar una ramita entre los dedos y los que perfuman un aceite o un asado.</p>
+<p>También hay compuestos fenólicos como el ácido rosmarínico, y diterpenos como el ácido carnósico y el carnosol, concentrados en la hoja. Nombrarlos no convierte una ramita en medicina, y aquí no prometemos nada: sirve para entender por qué una cantidad pequeña ya se nota en el plato, y por qué el extracto concentrado no es lo mismo que el condimento.</p>
+<p>El conductor importa. Muchos de esos compuestos aromáticos se disuelven mejor en grasa que en agua. Por eso el romero funciona tan bien en aceite de oliva virgen extra: el aceite recoge el aroma y lo reparte por todo el bocado. Producto, refuerzo y conductor, en una sola ramita.</p>
+
+<h2>En la cocina de enero</h2>
+<p>Prueba sencilla, de temporada: patatas o calabaza al horno con aceite de oliva, sal y una ramita de romero entera, retirada antes de servir. O unas alubias blancas cocidas con laurel y, al final, un hilo de aceite en el que ha reposado romero unos minutos fuera del fuego, sin freírlo.</p>
+<p>Si lo picas, que sea muy fino y en poca cantidad: la hoja es dura y su sabor domina. En rama perfuma; picado en exceso, manda. También acompaña bien a la alcachofa, al calçot asado y a los guisos de legumbre de estos días, siempre como fondo, nunca como protagonista gritón.</p>
+<p>En la mirada ayurvédica, los sabores amargo y picante tienen su lugar dentro de una comida completa, en su medida. Lo contamos como legado cultural y culinario, sin promesas médicas ni diagnósticos.</p>
+
+<h2>Reconocerlo y recogerlo bien</h2>
+<p>El romero verdadero tiene hojas lineares, verde oscuro y brillantes por el haz, blanquecinas por el envés, con el borde enrollado. Al frotarlas, el aroma es claro, resinoso e inconfundible. Si una planta parecida no huele así, no la uses en cocina.</p>
+<p>Recoge solo de plantas que conozcas, lejos de carreteras y de tratamientos que desconozcas. Corta puntas tiernas, sin desnudar el arbusto, y deja las flores para las abejas cuando las haya: en invierno, una flor abierta es un recurso escaso.</p>
+
+<h2>Precauciones</h2>
+<p>Usado como condimento, en pequeña cantidad, el romero forma parte de la cocina tradicional mediterránea. Aun así: si tienes alergia a plantas de la familia de las lamiáceas —como la salvia, la menta o el tomillo—, ten precaución y consulta antes.</p>
+<p>Y una distinción importante: la ramita en la olla no es lo mismo que el aceite esencial ni que los extractos concentrados en cápsulas. No ingieras aceite esencial de romero. Si estás embarazada, das el pecho, tomas medicación o tienes epilepsia, consulta con tu médico o farmacéutico antes de usar extractos, suplementos o aceite esencial, también aplicado sobre la piel en cantidad.</p>
+<p>En exceso, el romero puede resultar indigesto y su sabor se vuelve amargo y medicinal: la medida es parte del cuidado. Si notas alguna reacción, suspende su uso y busca consejo profesional.</p>
+<p><em>Este artículo es divulgativo. No sustituye el consejo de un profesional sanitario.</em></p>
+
+<p><small>Fotografía: THOR, «Flowering Rosemary», romero en flor, <a href="https://commons.wikimedia.org/wiki/File:Rosmarinus_officinalis133095382.jpg">Wikimedia Commons</a>, licencia <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</small></p>
+
+<h2>Seguir cuidando, juntos</h2>
+<p>Si quieres recibir las próximas piezas y formar parte de la comunidad que estamos cuidando, apúntate a la lista de espera por correo.</p>
+<p><a href="mailto:hola@quantum-holistic.com?subject=Quantum%20Pro">Apúntate a Quantum Pro</a></p>
+    `.trim(),
+  },
+
+  {
     slug:        '2027-01-01-calcot-enero-huerta-fuego-mesa-compartida',
     cat:         'Herbología',
     title:       'Calçot: enero en la huerta, fuego breve y mesa compartida',
